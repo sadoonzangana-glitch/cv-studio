@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CV Studio — أنشئ سيرتك الذاتية الاحترافية مع AI</title>
-  <meta name="description" content="منشئ السيرة الذاتية الأكثر احترافية في المنطقة العربية، مدعوم بالذكاء الاصطناعي.">
+  <title data-i18n="meta.title">CV Studio — أنشئ سيرتك الذاتية الاحترافية مع AI</title>
+  <meta name="description" data-i18n="meta.desc" content="منشئ السيرة الذاتية الاحترافي مدعوم بالذكاء الاصطناعي.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -24,9 +24,15 @@
     }
     *{box-sizing:border-box;margin:0;padding:0;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
     html{scroll-behavior:smooth}
-    body{font-family:'Cairo','Plus Jakarta Sans',sans-serif;color:var(--slate-900);background:var(--white);overflow-x:hidden}
+    body{font-family:'Cairo','Plus Jakarta Sans',sans-serif;color:var(--slate-900);background:var(--white);overflow-x:hidden;transition:direction .3s}
+    body.lang-en, html[lang="en"] body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+    }
+    body.lang-ar, html[lang="ar"] body {
+      font-family: 'Cairo', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+    }
 
-    /* ========== NAV ========== */
+    /* ===== NAV ===== */
     .nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:0 5%;height:68px;display:flex;align-items:center;justify-content:space-between;background:rgba(255,255,255,.88);backdrop-filter:blur(16px);border-bottom:1px solid rgba(203,213,225,.5);transition:box-shadow .3s}
     .nav.scrolled{box-shadow:var(--shadow-md)}
     .logo{display:flex;align-items:center;gap:10px;text-decoration:none}
@@ -34,26 +40,28 @@
     .logo-txt{font-size:20px;font-weight:900;color:var(--slate-900)}
     .logo-txt em{font-style:normal;color:var(--blue)}
     .nav-links{display:flex;align-items:center;gap:28px;list-style:none}
-    .nav-links a{text-decoration:none;color:var(--slate-700);font-weight:600;font-size:14.5px;transition:color .2s}
+    .nav-links a{text-decoration:none;color:var(--slate-700);font-weight:600;font-size:14.5px;transition:color .2s;cursor:pointer}
     .nav-links a:hover{color:var(--blue)}
+    .nav-right{display:flex;align-items:center;gap:10px}
+    .btn-lang{background:var(--slate-50);color:var(--slate-700);border:1.5px solid var(--slate-200);padding:7px 14px;border-radius:var(--r-sm);font-size:13px;font-weight:800;cursor:pointer;font-family:inherit;transition:all .2s;display:flex;align-items:center;gap:5px}
+    .btn-lang:hover{border-color:var(--blue);color:var(--blue);background:var(--blue-light)}
     .btn-nav{background:var(--blue);color:var(--white);border:none;padding:9px 22px;border-radius:var(--r-sm);font-size:14px;font-weight:800;cursor:pointer;display:flex;align-items:center;gap:7px;font-family:inherit;box-shadow:0 4px 14px rgba(37,99,235,.35);transition:all .2s}
     .btn-nav:hover{background:var(--blue-dark);transform:translateY(-1px)}
 
-    /* ========== PAGES ========== */
+    /* ===== PAGES ===== */
     #lp{display:block}
     #ep{display:none}
 
-    /* ========== HERO ========== */
+    /* ===== HERO ===== */
     .hero{min-height:100vh;padding:110px 5% 80px;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:60px;background:linear-gradient(160deg,#F8FAFF 0%,#F0F4FF 40%,#FAF5FF 100%);position:relative;overflow:hidden}
     .hero::before{content:'';position:absolute;top:-200px;right:-200px;width:600px;height:600px;background:radial-gradient(circle,rgba(37,99,235,.08) 0%,transparent 70%);pointer-events:none}
+    .lang-en .hero::before{right:auto;left:-200px}
     .hero-content{position:relative;z-index:1}
-    .hero-badge{display:inline-flex;align-items:center;gap:7px;background:var(--purple-soft);color:var(--purple);padding:6px 14px;border-radius:50px;font-size:13px;font-weight:700;margin-bottom:24px;border:1px solid rgba(124,58,237,.15)}
-    .hero-badge span{animation:pd 2s infinite}
-    @keyframes pd{0%,100%{opacity:1}50%{opacity:.4}}
     .hero-counter{display:inline-flex;align-items:center;gap:8px;background:var(--white);border:1px solid var(--slate-300);padding:8px 16px;border-radius:50px;font-size:13px;font-weight:700;box-shadow:var(--shadow-sm);margin-bottom:28px}
-    .cdot{width:8px;height:8px;border-radius:50%;background:var(--green);animation:blink 1.5s infinite}
+    .cdot{width:8px;height:8px;border-radius:50%;background:var(--green);animation:blink 1.5s infinite;flex-shrink:0}
     @keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
-    .hero-h1{font-size:clamp(34px,5vw,56px);font-weight:900;line-height:1.15;letter-spacing:-1.5px;margin-bottom:20px}
+    .hero-h1{font-size:clamp(34px,5vw,56px);font-weight:900;line-height:1.2;letter-spacing:-1.5px;margin-bottom:20px}
+    .lang-en .hero-h1{letter-spacing:-1px;line-height:1.15}
     .hero-h1 .hl{color:var(--blue);position:relative;display:inline-block}
     .hero-h1 .hl::after{content:'';position:absolute;bottom:-4px;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--blue),var(--purple));border-radius:2px;animation:ug .8s ease-out .5s both;transform-origin:right}
     @keyframes ug{from{transform:scaleX(0)}to{transform:scaleX(1)}}
@@ -74,6 +82,9 @@
     .cv-mock:nth-child(1){top:0;right:0;transform:rotate(6deg);z-index:1}
     .cv-mock:nth-child(2){top:20px;right:20px;transform:rotate(2deg);z-index:2}
     .cv-mock:nth-child(3){top:40px;right:40px;z-index:3}
+    .lang-en .cv-mock:nth-child(1){right:auto;left:0}
+    .lang-en .cv-mock:nth-child(2){right:auto;left:20px}
+    .lang-en .cv-mock:nth-child(3){right:auto;left:40px}
     .cv-stack:hover .cv-mock:nth-child(1){transform:rotate(10deg) translateY(-10px)}
     .cv-stack:hover .cv-mock:nth-child(2){transform:rotate(4deg) translateY(-5px)}
     .cv-stack:hover .cv-mock:nth-child(3){transform:rotate(0)}
@@ -90,13 +101,13 @@
     .fb.f1{bottom:60px;left:-30px} .fb.f2{top:30px;left:-10px;animation-delay:1.5s}
     @keyframes fy{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
 
-    /* ========== TRUST BAR ========== */
+    /* ===== TRUST BAR ===== */
     .trust{padding:36px 5%;text-align:center;border-top:1px solid var(--slate-100);border-bottom:1px solid var(--slate-100)}
     .trust-lbl{font-size:13px;font-weight:700;color:var(--slate-500);text-transform:uppercase;letter-spacing:1px;margin-bottom:20px}
     .trust-logos{display:flex;justify-content:center;gap:40px;flex-wrap:wrap;opacity:.4;filter:grayscale(1)}
     .tl{font-size:18px;font-weight:800;color:var(--slate-700)}
 
-    /* ========== SECTIONS ========== */
+    /* ===== SECTIONS ===== */
     .sec{padding:90px 5%}
     .stag{display:inline-block;background:var(--blue-light);color:var(--blue);font-size:12.5px;font-weight:800;text-transform:uppercase;letter-spacing:1px;padding:5px 14px;border-radius:50px;margin-bottom:16px}
     .stag.pu{background:var(--purple-soft);color:var(--purple)}
@@ -135,7 +146,8 @@
     /* FEATURES */
     .fz{display:flex;flex-direction:column;gap:80px}
     .fr{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
-    .fr.rv{direction:ltr} .lang-en .fr.rv{direction:rtl}
+    .lang-ar .fr.rv{direction:ltr}
+    .lang-en .fr.rv{direction:rtl}
     .ft{direction:rtl} .lang-en .ft{direction:ltr}
     .ftt{font-size:clamp(22px,3vw,32px);font-weight:900;margin-bottom:14px;line-height:1.3}
     .fds{font-size:15.5px;color:var(--slate-500);line-height:1.8;margin-bottom:24px}
@@ -176,10 +188,10 @@
     .lp-footer{background:var(--slate-900);padding:36px 5%;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px}
     .fc{font-size:13.5px;color:var(--slate-500)} .fc strong{color:var(--slate-300)}
     .fl{display:flex;gap:24px}
-    .fl a{font-size:13px;color:var(--slate-500);text-decoration:none;transition:color .2s}
+    .fl a{font-size:13px;color:var(--slate-500);text-decoration:none;transition:color .2s;cursor:pointer}
     .fl a:hover{color:var(--white)}
 
-    /* ========== EDITOR ========== */
+    /* ===== EDITOR ===== */
     .en{position:sticky;top:0;z-index:200;background:var(--white);border-bottom:1px solid var(--slate-100);box-shadow:var(--shadow-sm);padding:0 24px;height:60px;display:flex;align-items:center;gap:16px}
     .el{display:flex;align-items:center;gap:8px;margin-left:auto}
     .lang-en .el{margin-left:0;margin-right:auto}
@@ -293,16 +305,19 @@
       .cv-wrap{margin:0;padding:0;max-width:100%}
       .cvp{box-shadow:none!important;border-radius:0!important;width:100%!important}
     }
-    /* ANIM */
+    /* ANIMATIONS */
     .fu{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}
     .fu.v{opacity:1;transform:translateY(0)}
+    /* LANG TRANSITION */
+    [data-i18n]{transition:opacity .2s}
+    body.switching [data-i18n]{opacity:0}
     /* RESPONSIVE */
     @media(max-width:900px){
       .hero{grid-template-columns:1fr;padding-top:100px}
       .hero-vis{display:none}
       .steps{grid-template-columns:1fr;gap:16px}
       .fr{grid-template-columns:1fr}
-      .fr.rv{direction:initial}
+      .lang-ar .fr.rv,.lang-en .fr.rv{direction:initial}
       .nav-links{display:none}
       .cvp{grid-template-columns:1fr}
       .cvsb{flex-direction:row;flex-wrap:wrap;padding:20px 16px}
@@ -322,29 +337,31 @@
       <span class="logo-txt">CV <em>Studio</em></span>
     </a>
     <ul class="nav-links">
-      <li><a href="#sec-how">كيف يعمل؟</a></li>
-      <li><a href="#sec-tpl">القوالب</a></li>
-      <li><a href="#sec-feat">المميزات</a></li>
-      <li><a href="#sec-faq">الأسئلة</a></li>
+      <li><a onclick="scrollTo2('sec-how')" data-i18n="nav.how">كيف يعمل؟</a></li>
+      <li><a onclick="scrollTo2('sec-tpl')" data-i18n="nav.tpl">القوالب</a></li>
+      <li><a onclick="scrollTo2('sec-feat')" data-i18n="nav.feat">المميزات</a></li>
+      <li><a onclick="scrollTo2('sec-faq')" data-i18n="nav.faq">الأسئلة</a></li>
     </ul>
-    <button class="btn-nav" onclick="openEditor()">🚀 ابدأ مجاناً</button>
+    <div class="nav-right">
+      <button class="btn-lang" id="siteLangBtn" onclick="toggleSiteLang()">🌐 <span id="siteLangTxt">English</span></button>
+      <button class="btn-nav" onclick="openEditor()" data-i18n="nav.cta">🚀 ابدأ مجاناً</button>
+    </div>
   </nav>
 
   <!-- HERO -->
   <section class="hero">
     <div class="hero-content fu">
-      <div class="hero-badge"><span>●</span> منشئ السيرة الذاتية رقم 1 في العالم العربي</div>
-      <div class="hero-counter"><div class="cdot"></div><span id="cnt">2,847</span> سيرة ذاتية اليوم</div>
-      <h1 class="hero-h1">أنشئ سيرتك الذاتية<br><span class="hl">باحتراف</span> مع قوة AI</h1>
-      <p class="hero-sub">بدون خبرة في التصميم. بدون تعقيدات. معلوماتك + بضع دقائق = سيرة ذاتية تبهر أصحاب العمل.</p>
+      <div class="hero-counter"><div class="cdot"></div><span id="cnt">2,847</span> <span data-i18n="hero.counter">سيرة ذاتية أُنشئت اليوم</span></div>
+      <h1 class="hero-h1" data-i18n="hero.h1.html">أنشئ سيرتك الذاتية<br><span class="hl">باحتراف</span> مع قوة AI</h1>
+      <p class="hero-sub" data-i18n="hero.sub">بدون خبرة في التصميم. بدون تعقيدات. معلوماتك + بضع دقائق = سيرة ذاتية تبهر أصحاب العمل.</p>
       <div class="hero-feats">
-        <div class="hero-feat"><div class="fi b">🤖</div>مساعد AI يكتب عنك باحترافية</div>
-        <div class="hero-feat"><div class="fi p">🎨</div>5 تصاميم احترافية قابلة للتخصيص</div>
-        <div class="hero-feat"><div class="fi g">📄</div>تصدير PDF فوري جاهز للإرسال</div>
+        <div class="hero-feat"><div class="fi b">🤖</div><span data-i18n="hero.feat1">مساعد AI يكتب عنك باحترافية</span></div>
+        <div class="hero-feat"><div class="fi p">🎨</div><span data-i18n="hero.feat2">5 تصاميم احترافية قابلة للتخصيص</span></div>
+        <div class="hero-feat"><div class="fi g">📄</div><span data-i18n="hero.feat3">تصدير PDF فوري جاهز للإرسال</span></div>
       </div>
       <div class="hero-cta">
-        <button class="btn-hero" onclick="openEditor()">🚀 ابدأ الآن — مجاناً</button>
-        <span class="hero-note">⚡ لا يتطلب تسجيل</span>
+        <button class="btn-hero" onclick="openEditor()" data-i18n="hero.btn">🚀 ابدأ الآن — مجاناً</button>
+        <span class="hero-note" data-i18n="hero.note">⚡ لا يتطلب تسجيل</span>
       </div>
     </div>
     <div class="hero-vis">
@@ -352,15 +369,15 @@
         <div class="cv-mock"><div class="mhdr" style="background:linear-gradient(135deg,#0f172a,#1e3a8a)"><div class="mav"></div><div class="mlines"><div class="ml" style="background:rgba(255,255,255,.6);width:70%"></div><div class="ml s" style="background:rgba(255,255,255,.35)"></div></div></div><div class="mbody"><div class="ms"><div class="mst"></div><div class="mt"></div><div class="mt" style="width:80%"></div><div class="mt" style="width:65%"></div></div><div class="ms"><div class="mst"></div><div class="mt"></div><div class="mt" style="width:75%"></div></div></div></div>
         <div class="cv-mock"><div class="mhdr" style="background:linear-gradient(135deg,#581c87,#7c3aed)"><div class="mav"></div><div class="mlines"><div class="ml" style="background:rgba(255,255,255,.6);width:70%"></div><div class="ml s" style="background:rgba(255,255,255,.35)"></div></div></div><div class="mbody"><div class="ms"><div class="mst" style="background:#7c3aed;opacity:.3"></div><div class="mt"></div><div class="mt" style="width:75%"></div></div><div class="ms"><div class="mst" style="background:#7c3aed;opacity:.3"></div><div class="mt"></div><div class="mt" style="width:85%"></div></div></div></div>
         <div class="cv-mock"><div class="mhdr" style="background:linear-gradient(135deg,#1D4ED8,#2563EB)"><div class="mav"></div><div class="mlines"><div class="ml" style="background:rgba(255,255,255,.7);width:70%"></div><div class="ml s" style="background:rgba(255,255,255,.4)"></div></div></div><div class="mbody"><div class="ms"><div class="mst" style="background:#2563EB;opacity:.3"></div><div class="mt"></div><div class="mt" style="width:80%"></div></div><div class="ms"><div class="mst" style="background:#2563EB;opacity:.3"></div><div class="mt"></div><div class="mt" style="width:90%"></div><div class="mt" style="width:70%"></div></div></div></div>
-        <div class="fb f1"><span style="font-size:18px">⚡</span><div><div style="font-size:11px;color:#64748B;font-weight:600">جاهز في</div><div>5 دقائق</div></div></div>
-        <div class="fb f2"><span>✅</span><span>PDF جاهز</span></div>
+        <div class="fb f1"><span style="font-size:18px">⚡</span><div><div style="font-size:11px;color:#64748B;font-weight:600" data-i18n="hero.badge1.sub">جاهز في</div><div data-i18n="hero.badge1.main">5 دقائق</div></div></div>
+        <div class="fb f2"><span>✅</span><span data-i18n="hero.badge2">PDF جاهز</span></div>
       </div>
     </div>
   </section>
 
   <!-- TRUST -->
   <div class="trust">
-    <div class="trust-lbl">موثوق من أصحاب العمل والباحثين عن عمل في</div>
+    <div class="trust-lbl" data-i18n="trust.lbl">موثوق من أصحاب العمل والباحثين عن عمل في</div>
     <div class="trust-logos">
       <span class="tl">Baghdad</span><span class="tl">Basra</span><span class="tl">Erbil</span><span class="tl">Mosul</span><span class="tl">Amman</span><span class="tl">Dubai</span><span class="tl">Riyadh</span>
     </div>
@@ -369,51 +386,96 @@
   <!-- HOW IT WORKS -->
   <section class="sec" id="sec-how">
     <div style="text-align:center;margin-bottom:60px">
-      <div class="stag">خطوات بسيطة</div>
-      <h2 class="sh2">سيرتك الذاتية في 3 خطوات</h2>
-      <p class="ssub" style="margin:0 auto">بدون تعقيد، فقط ثلاث خطوات وسيرتك جاهزة.</p>
+      <div class="stag" data-i18n="how.tag">خطوات بسيطة</div>
+      <h2 class="sh2" data-i18n="how.h2">سيرتك الذاتية في 3 خطوات</h2>
+      <p class="ssub" style="margin:0 auto" data-i18n="how.sub">بدون تعقيد، فقط ثلاث خطوات وسيرتك جاهزة.</p>
     </div>
     <div class="steps">
-      <div class="step fu"><div class="step-n">١</div><div class="step-ico s1">🎨</div><div class="step-t">اختر القالب</div><p class="step-d">اختر من بين 5 قوالب احترافية مصممة لإبهار مسؤولي التوظيف مع ألوان قابلة للتخصيص.</p></div>
-      <div class="step fu" style="transition-delay:.1s"><div class="step-n">٢</div><div class="step-ico s2">✍️</div><div class="step-t">أضف معلوماتك</div><p class="step-d">اكتب بياناتك مباشرة أو استخدم المساعد الذكي ليملأ السيرة تلقائياً من نص بسيط تكتبه.</p></div>
-      <div class="step fu" style="transition-delay:.2s"><div class="step-n">٣</div><div class="step-ico s3">📤</div><div class="step-t">حمّل الـ PDF</div><p class="step-d">اضغط زر واحد واحصل على سيرتك كـ PDF احترافي جاهز للإرسال الفوري.</p></div>
+      <div class="step fu">
+        <div class="step-n" data-i18n="how.s1.num">١</div>
+        <div class="step-ico s1">🎨</div>
+        <div class="step-t" data-i18n="how.s1.t">اختر القالب</div>
+        <p class="step-d" data-i18n="how.s1.d">اختر من بين 5 قوالب احترافية مصممة لإبهار مسؤولي التوظيف مع ألوان قابلة للتخصيص.</p>
+      </div>
+      <div class="step fu" style="transition-delay:.1s">
+        <div class="step-n" data-i18n="how.s2.num">٢</div>
+        <div class="step-ico s2">✍️</div>
+        <div class="step-t" data-i18n="how.s2.t">أضف معلوماتك</div>
+        <p class="step-d" data-i18n="how.s2.d">اكتب بياناتك مباشرة أو استخدم المساعد الذكي ليملأ السيرة تلقائياً من نص بسيط تكتبه.</p>
+      </div>
+      <div class="step fu" style="transition-delay:.2s">
+        <div class="step-n" data-i18n="how.s3.num">٣</div>
+        <div class="step-ico s3">📤</div>
+        <div class="step-t" data-i18n="how.s3.t">حمّل الـ PDF</div>
+        <p class="step-d" data-i18n="how.s3.d">اضغط زر واحد واحصل على سيرتك كـ PDF احترافي جاهز للإرسال الفوري.</p>
+      </div>
     </div>
   </section>
 
   <!-- TEMPLATES -->
   <section class="sec tpl-sec" id="sec-tpl">
-    <div class="stag">القوالب</div>
-    <h2 class="sh2">قوالب مصممة لتبهر</h2>
-    <p class="ssub">كل قالب مختبر مع مسؤولي التوظيف.</p>
+    <div class="stag" data-i18n="tpl.tag">القوالب</div>
+    <h2 class="sh2" data-i18n="tpl.h2">قوالب مصممة لتبهر</h2>
+    <p class="ssub" data-i18n="tpl.sub">كل قالب مختبر مع مسؤولي التوظيف.</p>
     <div class="tpl-scroll">
-      <div class="tc" onclick="openEditorWith('theme-executive')"><div class="tp ts"><div class="tsc" style="background:#0f172a"><div style="width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.15);margin-bottom:12px"></div><div class="tb" style="background:rgba(255,255,255,.4);width:80%"></div><div class="tb" style="background:rgba(255,255,255,.2);width:60%"></div><div style="border-bottom:1px solid rgba(255,255,255,.1);margin:10px 0"></div><div class="tb" style="background:rgba(255,255,255,.2)"></div><div class="tb" style="background:rgba(255,255,255,.2);width:70%"></div></div><div class="tmc" style="color:#1e3a8a"><div style="background:rgba(30,58,138,.08);padding:10px;border-radius:6px;border-right:4px solid #1e3a8a;margin-bottom:12px"><div class="tb l" style="background:#0f172a;width:75%"></div><div class="tb m" style="background:#1e3a8a"></div></div><div class="tb" style="background:#1e3a8a;width:40%;height:7px;margin-bottom:8px"></div><div class="tb w8"></div><div class="tb w6"></div><div class="tsp"></div><div class="tb" style="background:#1e3a8a;width:40%;height:7px;margin-bottom:8px"></div><div class="tb w8"></div><div class="tb w4"></div></div></div><div class="tlbl"><span class="tn">Executive</span><span class="tbg fr">مجاني</span></div></div>
-      <div class="tc" onclick="openEditorWith('theme-tech')"><div class="tp ts"><div class="tsc" style="background:#0D1117"><div style="width:46px;height:46px;border-radius:50%;background:rgba(34,211,238,.2);margin-bottom:12px"></div><div class="tb" style="background:rgba(34,211,238,.5);width:80%"></div><div class="tb" style="background:rgba(34,211,238,.25);width:60%"></div><div style="border-bottom:1px solid rgba(34,211,238,.15);margin:10px 0"></div><div class="tb" style="background:rgba(34,211,238,.25)"></div><div class="tb" style="background:rgba(34,211,238,.25);width:70%"></div></div><div class="tmc" style="background:#0B1120;color:#22D3EE"><div style="background:rgba(34,211,238,.08);padding:10px;border-radius:6px;border-right:4px solid #22D3EE;margin-bottom:12px"><div class="tb l" style="background:#F8FAFC;opacity:.7;width:75%"></div><div class="tb m" style="background:#22D3EE"></div></div><div class="tb" style="background:#22D3EE;width:35%;height:6px;margin-bottom:8px"></div><div class="tb" style="background:rgba(248,250,252,.15)"></div><div class="tb" style="background:rgba(248,250,252,.15);width:80%"></div></div></div><div class="tlbl"><span class="tn">Silicon Tech</span><span class="tbg fr">مجاني</span></div></div>
-      <div class="tc" onclick="openEditorWith('theme-corporate')"><div class="tp tt" style="color:#1e3a8a"><div style="background:#1e3a8a;padding:16px;display:flex;align-items:center;gap:10px"><div style="width:48px;height:48px;border-radius:10px;background:rgba(255,255,255,.25);flex-shrink:0"></div><div style="flex:1"><div class="tb l" style="background:rgba(255,255,255,.7);width:70%"></div><div class="tb m" style="background:rgba(255,255,255,.4)"></div></div></div><div style="padding:14px"><div class="tb" style="background:#1e3a8a;width:35%;height:6px;margin-bottom:8px"></div><div class="tb w8"></div><div class="tb w6"></div><div class="tsp"></div><div class="tb" style="background:#1e3a8a;width:35%;height:6px;margin-bottom:8px"></div><div class="tb w8"></div><div class="tb w4"></div></div></div><div class="tlbl"><span class="tn">Modern Corporate</span><span class="tbg fr">مجاني</span></div></div>
-      <div class="tc" onclick="openEditorWith('theme-dark')"><div class="tp ts"><div class="tsc" style="background:#0f172a"><div style="width:46px;height:46px;border-radius:50%;background:rgba(99,102,241,.3);margin-bottom:12px"></div><div class="tb" style="background:rgba(99,102,241,.5);width:80%"></div><div class="tb" style="background:rgba(99,102,241,.3);width:60%"></div><div style="border-bottom:1px solid rgba(99,102,241,.2);margin:10px 0"></div><div class="tb" style="background:rgba(99,102,241,.3)"></div><div class="tb" style="background:rgba(99,102,241,.3);width:70%"></div></div><div class="tmc" style="background:#0b1120;color:#6366F1"><div style="background:#1E293B;padding:10px;border-radius:6px;margin-bottom:12px"><div class="tb l" style="background:rgba(248,250,252,.8);width:75%"></div><div class="tb m" style="background:rgba(99,102,241,.5)"></div></div><div class="tb" style="background:#6366F1;width:35%;height:6px;margin-bottom:8px"></div><div class="tb" style="background:rgba(248,250,252,.12)"></div><div class="tb" style="background:rgba(248,250,252,.12);width:75%"></div></div></div><div class="tlbl"><span class="tn">Dark Mode Pro</span><span class="tbg fr">مجاني</span></div></div>
-      <div class="tc" onclick="openEditorWith('theme-creative')"><div class="tp ts"><div class="tsc" style="background:linear-gradient(180deg,#7C3AED,#4F46E5)"><div style="width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.2);margin-bottom:12px"></div><div class="tb" style="background:rgba(255,255,255,.5);width:80%"></div><div class="tb" style="background:rgba(255,255,255,.3);width:60%"></div><div style="border-bottom:1px solid rgba(255,255,255,.15);margin:10px 0"></div><div class="tb" style="background:rgba(255,255,255,.3)"></div><div class="tb" style="background:rgba(255,255,255,.3);width:70%"></div></div><div class="tmc" style="color:#7C3AED"><div style="background:rgba(124,58,237,.08);padding:10px;border-radius:6px;border-right:4px solid #7C3AED;margin-bottom:12px"><div class="tb l" style="background:#0f172a;width:75%"></div><div class="tb m" style="background:#7C3AED"></div></div><div class="tb" style="background:#7C3AED;width:35%;height:6px;margin-bottom:8px"></div><div class="tb w8"></div><div class="tb w6"></div></div></div><div class="tlbl"><span class="tn">Creative Purple</span><span class="tbg pr">مميز</span></div></div>
+      <div class="tc" onclick="openEditorWith('theme-executive')"><div class="tp ts"><div class="tsc" style="background:#0f172a"><div style="width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.15);margin-bottom:12px"></div><div class="tb" style="background:rgba(255,255,255,.4);width:80%"></div><div class="tb" style="background:rgba(255,255,255,.2);width:60%"></div><div style="border-bottom:1px solid rgba(255,255,255,.1);margin:10px 0"></div><div class="tb" style="background:rgba(255,255,255,.2)"></div><div class="tb" style="background:rgba(255,255,255,.2);width:70%"></div></div><div class="tmc" style="color:#1e3a8a"><div style="background:rgba(30,58,138,.08);padding:10px;border-radius:6px;border-right:4px solid #1e3a8a;margin-bottom:12px"><div class="tb l" style="background:#0f172a;width:75%"></div><div class="tb m" style="background:#1e3a8a"></div></div><div class="tb" style="background:#1e3a8a;width:40%;height:7px;margin-bottom:8px"></div><div class="tb w8"></div><div class="tb w6"></div><div class="tsp"></div><div class="tb" style="background:#1e3a8a;width:40%;height:7px;margin-bottom:8px"></div><div class="tb w8"></div><div class="tb w4"></div></div></div><div class="tlbl"><span class="tn">Executive</span><span class="tbg fr" data-i18n="tpl.free">مجاني</span></div></div>
+      <div class="tc" onclick="openEditorWith('theme-tech')"><div class="tp ts"><div class="tsc" style="background:#0D1117"><div style="width:46px;height:46px;border-radius:50%;background:rgba(34,211,238,.2);margin-bottom:12px"></div><div class="tb" style="background:rgba(34,211,238,.5);width:80%"></div><div class="tb" style="background:rgba(34,211,238,.25);width:60%"></div><div style="border-bottom:1px solid rgba(34,211,238,.15);margin:10px 0"></div><div class="tb" style="background:rgba(34,211,238,.25)"></div><div class="tb" style="background:rgba(34,211,238,.25);width:70%"></div></div><div class="tmc" style="background:#0B1120;color:#22D3EE"><div style="background:rgba(34,211,238,.08);padding:10px;border-radius:6px;border-right:4px solid #22D3EE;margin-bottom:12px"><div class="tb l" style="background:#F8FAFC;opacity:.7;width:75%"></div><div class="tb m" style="background:#22D3EE"></div></div><div class="tb" style="background:#22D3EE;width:35%;height:6px;margin-bottom:8px"></div><div class="tb" style="background:rgba(248,250,252,.15)"></div><div class="tb" style="background:rgba(248,250,252,.15);width:80%"></div></div></div><div class="tlbl"><span class="tn">Silicon Tech</span><span class="tbg fr" data-i18n="tpl.free">مجاني</span></div></div>
+      <div class="tc" onclick="openEditorWith('theme-corporate')"><div class="tp tt" style="color:#1e3a8a"><div style="background:#1e3a8a;padding:16px;display:flex;align-items:center;gap:10px"><div style="width:48px;height:48px;border-radius:10px;background:rgba(255,255,255,.25);flex-shrink:0"></div><div style="flex:1"><div class="tb l" style="background:rgba(255,255,255,.7);width:70%"></div><div class="tb m" style="background:rgba(255,255,255,.4)"></div></div></div><div style="padding:14px"><div class="tb" style="background:#1e3a8a;width:35%;height:6px;margin-bottom:8px"></div><div class="tb w8"></div><div class="tb w6"></div><div class="tsp"></div><div class="tb" style="background:#1e3a8a;width:35%;height:6px;margin-bottom:8px"></div><div class="tb w8"></div><div class="tb w4"></div></div></div><div class="tlbl"><span class="tn">Corporate</span><span class="tbg fr" data-i18n="tpl.free">مجاني</span></div></div>
+      <div class="tc" onclick="openEditorWith('theme-dark')"><div class="tp ts"><div class="tsc" style="background:#0f172a"><div style="width:46px;height:46px;border-radius:50%;background:rgba(99,102,241,.3);margin-bottom:12px"></div><div class="tb" style="background:rgba(99,102,241,.5);width:80%"></div><div class="tb" style="background:rgba(99,102,241,.3);width:60%"></div><div style="border-bottom:1px solid rgba(99,102,241,.2);margin:10px 0"></div><div class="tb" style="background:rgba(99,102,241,.3)"></div><div class="tb" style="background:rgba(99,102,241,.3);width:70%"></div></div><div class="tmc" style="background:#0b1120;color:#6366F1"><div style="background:#1E293B;padding:10px;border-radius:6px;margin-bottom:12px"><div class="tb l" style="background:rgba(248,250,252,.8);width:75%"></div><div class="tb m" style="background:rgba(99,102,241,.5)"></div></div><div class="tb" style="background:#6366F1;width:35%;height:6px;margin-bottom:8px"></div><div class="tb" style="background:rgba(248,250,252,.12)"></div><div class="tb" style="background:rgba(248,250,252,.12);width:75%"></div></div></div><div class="tlbl"><span class="tn">Dark Mode</span><span class="tbg fr" data-i18n="tpl.free">مجاني</span></div></div>
+      <div class="tc" onclick="openEditorWith('theme-creative')"><div class="tp ts"><div class="tsc" style="background:linear-gradient(180deg,#7C3AED,#4F46E5)"><div style="width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.2);margin-bottom:12px"></div><div class="tb" style="background:rgba(255,255,255,.5);width:80%"></div><div class="tb" style="background:rgba(255,255,255,.3);width:60%"></div><div style="border-bottom:1px solid rgba(255,255,255,.15);margin:10px 0"></div><div class="tb" style="background:rgba(255,255,255,.3)"></div><div class="tb" style="background:rgba(255,255,255,.3);width:70%"></div></div><div class="tmc" style="color:#7C3AED"><div style="background:rgba(124,58,237,.08);padding:10px;border-radius:6px;border-right:4px solid #7C3AED;margin-bottom:12px"><div class="tb l" style="background:#0f172a;width:75%"></div><div class="tb m" style="background:#7C3AED"></div></div><div class="tb" style="background:#7C3AED;width:35%;height:6px;margin-bottom:8px"></div><div class="tb w8"></div><div class="tb w6"></div></div></div><div class="tlbl"><span class="tn">Creative</span><span class="tbg pr" data-i18n="tpl.premium">مميز</span></div></div>
     </div>
-    <div style="text-align:center;margin-top:36px"><button class="btn-hero" onclick="openEditor()" style="margin:0 auto">🚀 جرب القوالب مجاناً</button></div>
+    <div style="text-align:center;margin-top:36px"><button class="btn-hero" onclick="openEditor()" style="margin:0 auto" data-i18n="tpl.btn">🚀 جرب القوالب مجاناً</button></div>
   </section>
 
   <!-- FEATURES -->
   <section class="sec" id="sec-feat">
     <div style="text-align:center;margin-bottom:70px">
-      <div class="stag pu">مميزات حصرية</div>
-      <h2 class="sh2">أدوات تجعل سيرتك تتميز</h2>
-      <p class="ssub" style="margin:0 auto">كل ما تحتاجه لإنشاء سيرة ذاتية تفتح لك الأبواب.</p>
+      <div class="stag pu" data-i18n="feat.tag">مميزات حصرية</div>
+      <h2 class="sh2" data-i18n="feat.h2">أدوات تجعل سيرتك تتميز</h2>
+      <p class="ssub" style="margin:0 auto" data-i18n="feat.sub">كل ما تحتاجه لإنشاء سيرة ذاتية تفتح لك الأبواب.</p>
     </div>
     <div class="fz">
+      <!-- Feature 1 -->
       <div class="fr fu">
-        <div class="ft"><div class="stag pu">🤖 ذكاء اصطناعي</div><h3 class="ftt">المساعد الذكي يكتب عنك</h3><p class="fds">الصق أي نص عشوائي عن نفسك وسيقوم المساعد بتنظيمه وملء السيرة تلقائياً.</p><div class="fps"><div class="fp"><div class="chk">✓</div>تحليل النص التلقائي وتعبئة الحقول</div><div class="fp"><div class="chk">✓</div>توليد نبذة مهنية احترافية</div><div class="fp"><div class="chk">✓</div>اقتراح مهارات حسب مجال العمل</div></div></div>
-        <div class="fv"><div class="wbox"><div class="wtit">🤖 مقترحات المساعد الذكي</div><p style="font-size:12px;color:#94A3B8;margin-bottom:12px">مجال: خدمة العملاء</p><div class="spr"><span class="sp">SLA Tracking</span><span class="sp">CRM</span><span class="sp">KPI Analysis</span><span class="sp">Team Leadership</span><span class="sp">Zendesk</span></div><div style="margin-top:14px;padding:10px;background:#F5F3FF;border-radius:8px;font-size:12px;color:#7C3AED;font-weight:600">+ اضغط على أي مهارة لإضافتها →</div></div></div>
+        <div class="ft">
+          <div class="stag pu" data-i18n="feat.f1.tag">🤖 ذكاء اصطناعي</div>
+          <h3 class="ftt" data-i18n="feat.f1.h">المساعد الذكي يكتب عنك</h3>
+          <p class="fds" data-i18n="feat.f1.d">الصق أي نص عشوائي عن نفسك وسيقوم المساعد بتنظيمه وملء السيرة تلقائياً.</p>
+          <div class="fps">
+            <div class="fp"><div class="chk">✓</div><span data-i18n="feat.f1.p1">تحليل النص التلقائي وتعبئة الحقول</span></div>
+            <div class="fp"><div class="chk">✓</div><span data-i18n="feat.f1.p2">توليد نبذة مهنية احترافية</span></div>
+            <div class="fp"><div class="chk">✓</div><span data-i18n="feat.f1.p3">اقتراح مهارات حسب مجال العمل</span></div>
+          </div>
+        </div>
+        <div class="fv"><div class="wbox"><div class="wtit" data-i18n="feat.f1.wt">🤖 مقترحات المساعد الذكي</div><p style="font-size:12px;color:#94A3B8;margin-bottom:12px" data-i18n="feat.f1.ws">مجال: خدمة العملاء</p><div class="spr"><span class="sp">SLA Tracking</span><span class="sp">CRM</span><span class="sp">KPI Analysis</span><span class="sp">Team Leadership</span><span class="sp">Zendesk</span></div><div style="margin-top:14px;padding:10px;background:#F5F3FF;border-radius:8px;font-size:12px;color:#7C3AED;font-weight:600" data-i18n="feat.f1.wa">+ اضغط على أي مهارة لإضافتها →</div></div></div>
       </div>
+      <!-- Feature 2 -->
       <div class="fr rv fu">
-        <div class="fv"><div class="wbox"><div class="sc-hdr">📊 تقييم سيرتك</div><div class="sc-circ"><div class="sc-num">94<span style="font-size:14px">/100</span></div></div><div class="sc-items"><div class="sc-item"><span style="width:60px;font-size:11px">الملخص</span><div class="sc-bg"><div class="sc-fill" style="width:96%"></div></div><span style="font-size:11px;font-weight:700">96%</span></div><div class="sc-item"><span style="width:60px;font-size:11px">الخبرات</span><div class="sc-bg"><div class="sc-fill" style="width:90%"></div></div><span style="font-size:11px;font-weight:700">90%</span></div><div class="sc-item"><span style="width:60px;font-size:11px">المهارات</span><div class="sc-bg"><div class="sc-fill" style="width:100%"></div></div><span style="font-size:11px;font-weight:700">100%</span></div></div><div style="margin-top:12px;text-align:center;font-size:12px;font-weight:700;color:#10B981">✨ جاهزة للإرسال!</div></div></div>
-        <div class="ft"><div class="stag">📝 تحرير مباشر</div><h3 class="ftt">حرر كل شيء بضغطة واحدة</h3><p class="fds">انقر مباشرة على أي نص في السيرة وعدّله فوراً. بدون أي برنامج إضافي.</p><div class="fps"><div class="fp"><div class="chk">✓</div>تحرير مباشر على الصفحة</div><div class="fp"><div class="chk">✓</div>إضافة وحذف وتكرار الأقسام</div><div class="fp"><div class="chk">✓</div>تحكم كامل في الصورة الشخصية</div></div></div>
+        <div class="fv"><div class="wbox"><div class="sc-hdr" data-i18n="feat.f2.wt">📊 تقييم سيرتك</div><div class="sc-circ"><div class="sc-num">94<span style="font-size:14px">/100</span></div></div><div class="sc-items"><div class="sc-item"><span style="width:60px;font-size:11px" data-i18n="feat.f2.r1">الملخص</span><div class="sc-bg"><div class="sc-fill" style="width:96%"></div></div><span style="font-size:11px;font-weight:700">96%</span></div><div class="sc-item"><span style="width:60px;font-size:11px" data-i18n="feat.f2.r2">الخبرات</span><div class="sc-bg"><div class="sc-fill" style="width:90%"></div></div><span style="font-size:11px;font-weight:700">90%</span></div><div class="sc-item"><span style="width:60px;font-size:11px" data-i18n="feat.f2.r3">المهارات</span><div class="sc-bg"><div class="sc-fill" style="width:100%"></div></div><span style="font-size:11px;font-weight:700">100%</span></div></div><div style="margin-top:12px;text-align:center;font-size:12px;font-weight:700;color:#10B981" data-i18n="feat.f2.done">✨ جاهزة للإرسال!</div></div></div>
+        <div class="ft">
+          <div class="stag" data-i18n="feat.f2.tag">📝 تحرير مباشر</div>
+          <h3 class="ftt" data-i18n="feat.f2.h">حرر كل شيء بضغطة واحدة</h3>
+          <p class="fds" data-i18n="feat.f2.d">انقر مباشرة على أي نص في السيرة وعدّله فوراً. بدون أي برنامج إضافي.</p>
+          <div class="fps">
+            <div class="fp"><div class="chk">✓</div><span data-i18n="feat.f2.p1">تحرير مباشر على الصفحة</span></div>
+            <div class="fp"><div class="chk">✓</div><span data-i18n="feat.f2.p2">إضافة وحذف وتكرار الأقسام</span></div>
+            <div class="fp"><div class="chk">✓</div><span data-i18n="feat.f2.p3">تحكم كامل في الصورة الشخصية</span></div>
+          </div>
+        </div>
       </div>
+      <!-- Feature 3 -->
       <div class="fr fu">
-        <div class="ft"><div class="stag">🌐 متعدد اللغات</div><h3 class="ftt">عربي وإنجليزي بضغطة زر</h3><p class="fds">التبديل بين العربية والإنجليزية فوري. السيرة تتكيف تلقائياً مع الاتجاه والتنسيق.</p><div class="fps"><div class="fp"><div class="chk">✓</div>RTL و LTR تلقائي</div><div class="fp"><div class="chk">✓</div>خطوط مُحسَّنة للعربية</div><div class="fp"><div class="chk">✓</div>مناسب للسوق المحلي والدولي</div></div></div>
-        <div class="fv"><div class="wbox"><div style="display:flex;gap:8px;margin-bottom:16px"><div style="flex:1;background:var(--blue);color:var(--white);text-align:center;padding:8px;border-radius:8px;font-size:13px;font-weight:800">🇮🇶 عربي</div><div style="flex:1;background:var(--slate-100);color:var(--slate-500);text-align:center;padding:8px;border-radius:8px;font-size:13px;font-weight:700">🌍 English</div></div><div style="text-align:right;direction:rtl;padding:12px;background:var(--slate-50);border-radius:10px;border-right:3px solid var(--blue)"><div style="font-size:15px;font-weight:900">سعدون محسن عزيز</div><div style="font-size:12px;color:var(--blue);margin-top:3px;font-weight:700">مشرف خدمة العملاء</div><div style="font-size:11px;color:var(--slate-400);margin-top:6px">📍 بغداد، العراق | 📞 +964 ...</div></div></div></div>
+        <div class="ft">
+          <div class="stag" data-i18n="feat.f3.tag">🌐 متعدد اللغات</div>
+          <h3 class="ftt" data-i18n="feat.f3.h">عربي وإنجليزي بضغطة زر</h3>
+          <p class="fds" data-i18n="feat.f3.d">التبديل بين العربية والإنجليزية فوري. السيرة تتكيف تلقائياً مع الاتجاه والتنسيق.</p>
+          <div class="fps">
+            <div class="fp"><div class="chk">✓</div><span data-i18n="feat.f3.p1">RTL و LTR تلقائي</span></div>
+            <div class="fp"><div class="chk">✓</div><span data-i18n="feat.f3.p2">خطوط مُحسَّنة للعربية والإنجليزية</span></div>
+            <div class="fp"><div class="chk">✓</div><span data-i18n="feat.f3.p3">مناسب للسوق المحلي والدولي</span></div>
+          </div>
+        </div>
+        <div class="fv"><div class="wbox"><div style="display:flex;gap:8px;margin-bottom:16px"><div style="flex:1;background:var(--blue);color:var(--white);text-align:center;padding:8px;border-radius:8px;font-size:13px;font-weight:800">🇮🇶 عربي</div><div style="flex:1;background:var(--slate-100);color:var(--slate-500);text-align:center;padding:8px;border-radius:8px;font-size:13px;font-weight:700">🌍 English</div></div><div style="text-align:right;direction:rtl;padding:12px;background:var(--slate-50);border-radius:10px;border-right:3px solid var(--blue)"><div style="font-size:15px;font-weight:900">Sadoon Mohsen Aziz</div><div style="font-size:12px;color:var(--blue);margin-top:3px;font-weight:700">Customer Care Supervisor</div><div style="font-size:11px;color:var(--slate-400);margin-top:6px">📍 Baghdad, Iraq | 📞 +964 ...</div></div></div></div>
       </div>
     </div>
   </section>
@@ -421,29 +483,33 @@
   <!-- FAQ -->
   <section class="sec" id="sec-faq" style="background:var(--slate-50)">
     <div style="max-width:700px;margin:0 auto">
-      <div class="stag">الأسئلة الشائعة</div>
-      <h2 class="sh2">أسئلة تدور في بالك؟</h2>
-      <p class="ssub">إجابات واضحة للأسئلة الأكثر تكراراً.</p>
+      <div class="stag" data-i18n="faq.tag">الأسئلة الشائعة</div>
+      <h2 class="sh2" data-i18n="faq.h2">أسئلة تدور في بالك؟</h2>
+      <p class="ssub" data-i18n="faq.sub">إجابات واضحة للأسئلة الأكثر تكراراً.</p>
       <div class="faq-l">
-        <div class="fi-wrap" onclick="faq(this)"><div class="fq">هل CV Studio مجاني تماماً؟<div class="fa-arrow">+</div></div><div class="fa"><div class="fa-in">نعم، CV Studio مجاني بالكامل. يمكنك إنشاء سيرتك وتحميلها كـ PDF دون أي رسوم.</div></div></div>
-        <div class="fi-wrap" onclick="faq(this)"><div class="fq">هل أحتاج لإنشاء حساب؟<div class="fa-arrow">+</div></div><div class="fa"><div class="fa-in">لا! لا حاجة لأي تسجيل. افتح الموقع واشرع في بناء سيرتك مباشرة.</div></div></div>
-        <div class="fi-wrap" onclick="faq(this)"><div class="fq">هل السيرة قابلة للطباعة بجودة عالية؟<div class="fa-arrow">+</div></div><div class="fa"><div class="fa-in">نعم، السيرة مُحسَّنة للطباعة بتنسيق A4 عالي الجودة. يمكنك حفظها كـ PDF مباشرة.</div></div></div>
-        <div class="fi-wrap" onclick="faq(this)"><div class="fq">كيف يعمل المساعد الذكي؟<div class="fa-arrow">+</div></div><div class="fa"><div class="fa-in">يحلل المساعد النص الذي تكتبه عن نفسك، يستخرج المعلومات ويملأ الحقول تلقائياً، ويقترح مهارات حسب مجالك.</div></div></div>
-        <div class="fi-wrap" onclick="faq(this)"><div class="fq">هل يمكنني تغيير التصميم بعد الإنشاء؟<div class="fa-arrow">+</div></div><div class="fa"><div class="fa-in">بالتأكيد! التبديل بين التصاميم والألوان في أي وقت دون فقدان بياناتك.</div></div></div>
+        <div class="fi-wrap" onclick="faq(this)"><div class="fq"><span data-i18n="faq.q1">هل CV Studio مجاني تماماً؟</span><div class="fa-arrow">+</div></div><div class="fa"><div class="fa-in" data-i18n="faq.a1">نعم، CV Studio مجاني بالكامل. يمكنك إنشاء سيرتك وتحميلها كـ PDF دون أي رسوم.</div></div></div>
+        <div class="fi-wrap" onclick="faq(this)"><div class="fq"><span data-i18n="faq.q2">هل أحتاج لإنشاء حساب؟</span><div class="fa-arrow">+</div></div><div class="fa"><div class="fa-in" data-i18n="faq.a2">لا! لا حاجة لأي تسجيل. افتح الموقع واشرع في بناء سيرتك مباشرة.</div></div></div>
+        <div class="fi-wrap" onclick="faq(this)"><div class="fq"><span data-i18n="faq.q3">هل السيرة قابلة للطباعة بجودة عالية؟</span><div class="fa-arrow">+</div></div><div class="fa"><div class="fa-in" data-i18n="faq.a3">نعم، السيرة مُحسَّنة للطباعة بتنسيق A4 عالي الجودة. يمكنك حفظها كـ PDF مباشرة.</div></div></div>
+        <div class="fi-wrap" onclick="faq(this)"><div class="fq"><span data-i18n="faq.q4">كيف يعمل المساعد الذكي؟</span><div class="fa-arrow">+</div></div><div class="fa"><div class="fa-in" data-i18n="faq.a4">يحلل المساعد النص الذي تكتبه، يستخرج المعلومات ويملأ الحقول تلقائياً، ويقترح مهارات حسب مجالك.</div></div></div>
+        <div class="fi-wrap" onclick="faq(this)"><div class="fq"><span data-i18n="faq.q5">هل يمكنني تغيير التصميم بعد الإنشاء؟</span><div class="fa-arrow">+</div></div><div class="fa"><div class="fa-in" data-i18n="faq.a5">بالتأكيد! التبديل بين التصاميم والألوان في أي وقت دون فقدان بياناتك.</div></div></div>
       </div>
     </div>
   </section>
 
   <!-- CTA -->
   <section class="lp-cta">
-    <h2>جاهز تبني سيرتك الذاتية؟</h2>
-    <p>أكثر من 50,000 سيرة ذاتية تم إنشاؤها. انضم إليهم الآن.</p>
-    <button class="btn-w" onclick="openEditor()">🚀 ابدأ الآن — مجاناً تماماً</button>
+    <h2 data-i18n="cta.h2">جاهز تبني سيرتك الذاتية؟</h2>
+    <p data-i18n="cta.sub">أكثر من 50,000 سيرة ذاتية تم إنشاؤها. انضم إليهم الآن.</p>
+    <button class="btn-w" onclick="openEditor()" data-i18n="cta.btn">🚀 ابدأ الآن — مجاناً تماماً</button>
   </section>
 
   <footer class="lp-footer">
-    <div class="fc">صنع بـ ❤️ — <strong>CV Studio</strong> © 2026</div>
-    <div class="fl"><a href="#sec-how">كيف يعمل</a><a href="#sec-tpl">القوالب</a><a href="#sec-faq">الأسئلة</a></div>
+    <div class="fc"><span data-i18n="footer.copy">صنع بـ ❤️ —</span> <strong>CV Studio</strong> © 2026</div>
+    <div class="fl">
+      <a onclick="scrollTo2('sec-how')" data-i18n="nav.how">كيف يعمل</a>
+      <a onclick="scrollTo2('sec-tpl')" data-i18n="nav.tpl">القوالب</a>
+      <a onclick="scrollTo2('sec-faq')" data-i18n="nav.faq">الأسئلة</a>
+    </div>
   </footer>
 
 </div><!-- #lp -->
@@ -451,52 +517,75 @@
 <!-- ===== EDITOR PAGE ===== -->
 <div id="ep">
   <div class="en">
-    <button class="eback" onclick="goHome()">← الرئيسية</button>
-    <div style="flex:1;display:flex;align-items:center;justify-content:center"><span style="font-size:12px;font-weight:600;color:var(--slate-400)">انقر على أي نص في السيرة لتعديله مباشرة ✏️</span></div>
+    <button class="eback" onclick="goHome()" data-i18n="editor.back">← الرئيسية</button>
+    <button class="btn-lang" id="edLangBtn" onclick="toggleSiteLang()" style="margin:0 8px">🌐 <span id="edLangTxt">English</span></button>
+    <div style="flex:1;display:flex;align-items:center;justify-content:center"><span style="font-size:12px;font-weight:600;color:var(--slate-400)" data-i18n="editor.hint">انقر على أي نص في السيرة لتعديله مباشرة ✏️</span></div>
     <div class="el"><div class="eli">📄</div><span class="elt">CV <em>Studio</em></span></div>
   </div>
   <div class="ectl">
-    <div class="cg"><span class="clbl">🌐 اللغة:</span><button class="cp active" id="bLAr" onclick="sLang('ar',this)">العربية</button><button class="cp" id="bLEn" onclick="sLang('en',this)">English</button></div>
-    <div class="cg"><span class="clbl">🎨 القالب:</span><button class="cp active" id="bT1" onclick="sTheme('theme-executive',this)">Executive</button><button class="cp" id="bT2" onclick="sTheme('theme-tech',this)">Silicon Tech</button><button class="cp" id="bT3" onclick="sTheme('theme-corporate',this)">Corporate</button><button class="cp" id="bT4" onclick="sTheme('theme-dark',this)">Dark</button><button class="cp" id="bT5" onclick="sTheme('theme-creative',this)">Creative</button></div>
-    <div class="clrp"><div class="cd active" style="background:#1e3a8a" onclick="sClr('#1e3a8a','30,58,138','#0f172a',this)"></div><div class="cd" style="background:#0f766e" onclick="sClr('#0f766e','15,118,110','#042f2e',this)"></div><div class="cd" style="background:#831843" onclick="sClr('#831843','131,24,67','#3b071a',this)"></div><div class="cd" style="background:#334155" onclick="sClr('#334155','51,65,85','#0f172a',this)"></div><div class="cd" style="background:#581c87" onclick="sClr('#581c87','88,28,135','#2e0854',this)"></div><div class="cd" style="background:#b45309" onclick="sClr('#b45309','180,83,9','#451a03',this)"></div><input type="color" id="cclr" onchange="sCclr(this)" title="لون مخصص" style="width:20px;height:20px;border:none;cursor:pointer;border-radius:50%;background:none"></div>
-    <div class="cg"><button class="btn-ai" onclick="openAI()">🤖 المساعد الذكي</button><button class="btn-pdf" onclick="window.print()">📄 Save PDF</button></div>
+    <div class="cg">
+      <span class="clbl" data-i18n="editor.cv.lang">🌐 لغة السيرة:</span>
+      <button class="cp active" id="bLAr" onclick="sLang('ar',this)" data-i18n="editor.cv.ar">العربية</button>
+      <button class="cp" id="bLEn" onclick="sLang('en',this)" data-i18n="editor.cv.en">English</button>
+    </div>
+    <div class="cg">
+      <span class="clbl" data-i18n="editor.theme">🎨 القالب:</span>
+      <button class="cp active" id="bT1" onclick="sTheme('theme-executive',this)">Executive</button>
+      <button class="cp" id="bT2" onclick="sTheme('theme-tech',this)">Silicon Tech</button>
+      <button class="cp" id="bT3" onclick="sTheme('theme-corporate',this)">Corporate</button>
+      <button class="cp" id="bT4" onclick="sTheme('theme-dark',this)">Dark</button>
+      <button class="cp" id="bT5" onclick="sTheme('theme-creative',this)">Creative</button>
+    </div>
+    <div class="clrp">
+      <div class="cd active" style="background:#1e3a8a" onclick="sClr('#1e3a8a','30,58,138','#0f172a',this)"></div>
+      <div class="cd" style="background:#0f766e" onclick="sClr('#0f766e','15,118,110','#042f2e',this)"></div>
+      <div class="cd" style="background:#831843" onclick="sClr('#831843','131,24,67','#3b071a',this)"></div>
+      <div class="cd" style="background:#334155" onclick="sClr('#334155','51,65,85','#0f172a',this)"></div>
+      <div class="cd" style="background:#581c87" onclick="sClr('#581c87','88,28,135','#2e0854',this)"></div>
+      <div class="cd" style="background:#b45309" onclick="sClr('#b45309','180,83,9','#451a03',this)"></div>
+      <input type="color" id="cclr" onchange="sCclr(this)" title="Custom color" style="width:20px;height:20px;border:none;cursor:pointer;border-radius:50%;background:none">
+    </div>
+    <div class="cg">
+      <button class="btn-ai" onclick="openAI()" data-i18n="editor.ai">🤖 المساعد الذكي</button>
+      <button class="btn-pdf" onclick="window.print()" data-i18n="editor.pdf">📄 Save PDF</button>
+    </div>
   </div>
   <div class="phbar">
-    <strong style="color:var(--slate-700)">🖼️ الصورة:</strong>
-    <label>🔍 تكبير: <input type="range" id="zR" min=".5" max="2.5" step=".05" value="1" oninput="upPh()"></label>
-    <label>↔️ أفقي: <input type="range" id="xR" min="-100" max="100" value="0" oninput="upPh()"></label>
-    <label>↕️ عمودي: <input type="range" id="yR" min="-100" max="100" value="0" oninput="upPh()"></label>
-    <button class="bmini" onclick="rstPh()">إعادة ضبط</button>
+    <strong style="color:var(--slate-700)" data-i18n="editor.photo">🖼️ الصورة:</strong>
+    <label><span data-i18n="editor.zoom">🔍 تكبير:</span> <input type="range" id="zR" min=".5" max="2.5" step=".05" value="1" oninput="upPh()"></label>
+    <label><span data-i18n="editor.posX">↔️ أفقي:</span> <input type="range" id="xR" min="-100" max="100" value="0" oninput="upPh()"></label>
+    <label><span data-i18n="editor.posY">↕️ عمودي:</span> <input type="range" id="yR" min="-100" max="100" value="0" oninput="upPh()"></label>
+    <button class="bmini" onclick="rstPh()" data-i18n="editor.reset">إعادة ضبط</button>
     <input type="file" id="imgUp" accept="image/*" style="display:none" onchange="ldImg(event)">
-    <button class="bmini pr" onclick="document.getElementById('imgUp').click()">تغيير الصورة 📷</button>
+    <button class="bmini pr" onclick="document.getElementById('imgUp').click()" data-i18n="editor.changePhoto">تغيير الصورة 📷</button>
   </div>
   <div class="cv-wrap">
     <div class="cvp">
       <aside class="cvsb">
         <div class="phwrap" onclick="document.getElementById('imgUp').click()">
           <img id="pImg" src="" alt="" style="display:none">
-          <div class="phph" id="pPh"><span style="font-size:36px">👤</span><br><span>اضغط لتحميل صورتك</span></div>
+          <div class="phph" id="pPh"><span style="font-size:36px">👤</span><br><span data-i18n="editor.uploadPhoto">اضغط لتحميل صورتك</span></div>
         </div>
         <div>
-          <h3 class="sbt" contenteditable="true">المهارات الأساسية</h3>
+          <h3 class="sbt" contenteditable="true" data-i18n="cv.skills">المهارات الأساسية</h3>
           <div class="skl" id="skillsList">
-            <div class="ei"><div class="iact"><button class="ab cl" onclick="cln(this)">📋</button><button class="ab dl" onclick="dl(this)">🗑️</button></div><div class="eb" contenteditable="true" style="font-size:13px">• إدارة عمليات خدمة العملاء ودعم المستفيدين</div></div>
+            <div class="ei"><div class="iact"><button class="ab cl" onclick="cln(this)">📋</button><button class="ab dl" onclick="dl(this)">🗑️</button></div><div class="eb" contenteditable="true" style="font-size:13px">• إدارة عمليات خدمة العملاء</div></div>
             <div class="ei"><div class="iact"><button class="ab cl" onclick="cln(this)">📋</button><button class="ab dl" onclick="dl(this)">🗑️</button></div><div class="eb" contenteditable="true" style="font-size:13px">• الإشراف على الفرق وتدريب الموظفين</div></div>
-            <div class="ei"><div class="iact"><button class="ab cl" onclick="cln(this)">📋</button><button class="ab dl" onclick="dl(this)">🗑️</button></div><div class="eb" contenteditable="true" style="font-size:13px">• متابعة مؤشرات الأداء الرئيسية (KPIs &amp; SLA)</div></div>
-            <div class="ei"><div class="iact"><button class="ab cl" onclick="cln(this)">📋</button><button class="ab dl" onclick="dl(this)">🗑️</button></div><div class="eb" contenteditable="true" style="font-size:13px">• أتمتة التقارير ولوحات البيانات</div></div>
+            <div class="ei"><div class="iact"><button class="ab cl" onclick="cln(this)">📋</button><button class="ab dl" onclick="dl(this)">🗑️</button></div><div class="eb" contenteditable="true" style="font-size:13px">• KPIs &amp; SLA Tracking</div></div>
+            <div class="ei"><div class="iact"><button class="ab cl" onclick="cln(this)">📋</button><button class="ab dl" onclick="dl(this)">🗑️</button></div><div class="eb" contenteditable="true" style="font-size:13px">• أتمتة التقارير</div></div>
           </div>
-          <button class="addb" onclick="addSkill()">➕ إضافة مهارة</button>
+          <button class="addb" onclick="addSkill()" data-i18n="cv.addSkill">➕ إضافة مهارة</button>
         </div>
         <div>
-          <h3 class="sbt" contenteditable="true">اللغات</h3>
-          <div class="skl">
+          <h3 class="sbt" contenteditable="true" data-i18n="cv.languages">اللغات</h3>
+          <div class="skl" id="languagesList">
             <div class="ei"><div class="iact"><button class="ab dl" onclick="dl(this)">🗑️</button></div><div class="eb" contenteditable="true" style="font-size:13px"><strong>العربية:</strong> اللغة الأم</div></div>
-            <div class="ei"><div class="iact"><button class="ab dl" onclick="dl(this)">🗑️</button></div><div class="eb" contenteditable="true" style="font-size:13px"><strong>الإنجليزية:</strong> مستوى مهني متقدم</div></div>
+            <div class="ei"><div class="iact"><button class="ab dl" onclick="dl(this)">🗑️</button></div><div class="eb" contenteditable="true" style="font-size:13px"><strong>الإنجليزية:</strong> مستوى مهني</div></div>
           </div>
         </div>
         <div>
-          <h3 class="sbt" contenteditable="true">التواصل</h3>
-          <div class="skl">
+          <h3 class="sbt" contenteditable="true" data-i18n="cv.contact">التواصل</h3>
+          <div class="skl" id="contactList">
             <div class="ei"><div class="iact"><button class="ab dl" onclick="dl(this)">🗑️</button></div><div class="eb" contenteditable="true" style="font-size:12.5px">🔗 linkedin.com/in/sadoon</div></div>
           </div>
         </div>
@@ -510,22 +599,22 @@
           </div>
         </div>
         <div>
-          <h3 class="stit"><span>👤</span><span contenteditable="true">الملخص المهني</span></h3>
-          <div class="eb" id="sumEl" contenteditable="true" style="font-size:13.5px;line-height:1.75;color:#334155">مشرف خدمة عملاء بخبرة واسعة في قيادة فرق الدعم وخدمات الزبائن، تحسين اتفاقيات مستوى الخدمة (SLA)، وتطوير لوحات تقارير تشغيلية مؤتمتة لتحليل ضغط العمل ورفع كفاءة الأداء ورضا العملاء.</div>
+          <h3 class="stit"><span>👤</span><span contenteditable="true" data-i18n="cv.summary">الملخص المهني</span></h3>
+          <div class="eb" id="sumEl" contenteditable="true" style="font-size:13.5px;line-height:1.75;color:#334155">مشرف خدمة عملاء بخبرة واسعة في قيادة فرق الدعم، تحسين اتفاقيات مستوى الخدمة (SLA)، وتطوير لوحات تقارير تشغيلية مؤتمتة لتحليل ضغط العمل ورفع كفاءة الأداء.</div>
         </div>
         <div>
-          <h3 class="stit"><span>💼</span><span contenteditable="true">الخبرات المهنية والمشاريع</span></h3>
+          <h3 class="stit"><span>💼</span><span contenteditable="true" data-i18n="cv.exp">الخبرات المهنية والمشاريع</span></h3>
           <div class="expl" id="expList">
             <div class="ei">
-              <div class="iact"><button class="ab mg" onclick="enh(this)">🪄 حسّن</button><button class="ab cl" onclick="cln(this)">📋</button><button class="ab dl" onclick="dl(this)">🗑️</button></div>
+              <div class="iact"><button class="ab mg" onclick="enh(this)">🪄 <span data-i18n="cv.enhance">حسّن</span></button><button class="ab cl" onclick="cln(this)">📋</button><button class="ab dl" onclick="dl(this)">🗑️</button></div>
               <div class="jh"><div><span class="jr eb" contenteditable="true">مشرف خدمة العملاء الواردة</span><span style="color:#94a3b8;margin:0 4px">—</span><span class="jco eb" contenteditable="true">زين كاش (ZainCash)</span></div><div class="jd eb" contenteditable="true">مايو 2024 – الحالي</div></div>
-              <ul class="buls eb" contenteditable="true"><li>الإشراف المباشر على فريق يضم أكثر من 20 موظفاً وتوزيع المهام على قنوات الاتصال والدردشة.</li><li>بناء لوحات بيانات تشغيلية وتتبّع مؤشرات الأداء الحية لتوزيع ضغط العمل بكفاءة.</li><li>حل الشكاوى الحرجة وتنسيق الإجراءات مع الأقسام التقنية والمالية.</li></ul>
+              <ul class="buls eb" contenteditable="true"><li>الإشراف المباشر على فريق يضم أكثر من 20 موظفاً.</li><li>بناء لوحات بيانات تشغيلية وتتبّع مؤشرات الأداء.</li><li>حل الشكاوى الحرجة والتنسيق مع الأقسام المختلفة.</li></ul>
             </div>
           </div>
-          <button class="addb" onclick="addExp()">➕ إضافة خبرة أو مشروع</button>
+          <button class="addb" onclick="addExp()" data-i18n="cv.addExp">➕ إضافة خبرة أو مشروع</button>
         </div>
         <div>
-          <h3 class="stit"><span>🎓</span><span contenteditable="true">التعليم والمؤهلات</span></h3>
+          <h3 class="stit"><span>🎓</span><span contenteditable="true" data-i18n="cv.edu">التعليم والمؤهلات</span></h3>
           <div class="expl" id="eduList">
             <div class="ei">
               <div class="iact"><button class="ab cl" onclick="cln(this)">📋</button><button class="ab dl" onclick="dl(this)">🗑️</button></div>
@@ -533,7 +622,7 @@
               <div class="buls eb" contenteditable="true">جامعة بغداد</div>
             </div>
           </div>
-          <button class="addb" onclick="addEdu()">➕ إضافة مؤهل تعليمي</button>
+          <button class="addb" onclick="addEdu()" data-i18n="cv.addEdu">➕ إضافة مؤهل تعليمي</button>
         </div>
       </main>
     </div>
@@ -543,54 +632,599 @@
 <!-- AI MODAL -->
 <div class="mov" id="aiOv" onclick="cAIOut(event)">
   <div class="mod">
-    <div class="mhd"><div style="display:flex;align-items:center;gap:10px"><span style="font-size:24px">🤖</span><div><h3 style="font-size:16px;font-weight:800">وكيل الـ CV الذكي</h3><span style="font-size:11px;opacity:.8">مساعدك الشخصي لسيرة ذاتية احترافية</span></div></div><button onclick="cAI()" style="background:rgba(255,255,255,.15);border:none;color:#fff;width:32px;height:32px;border-radius:50%;font-size:16px;cursor:pointer">✕</button></div>
-    <div class="mtabs"><button class="mtab active" onclick="swTab('p',this)">🪄 ملء سحري</button><button class="mtab" onclick="swTab('s',this)">⚡ مهارات</button><button class="mtab" onclick="swTab('su',this)">✍️ نبذة</button></div>
-    <div class="mbody" id="tP"><p style="font-size:13.5px;color:#475569;line-height:1.7">الصق أي نص عشوائي عنك وسيقوم المساعد بتنظيمه وتعبئة السيرة فوراً:</p><textarea class="ata" id="rawT" placeholder="مثال: اسمي علي، تلفوني 0770..., ايميلي ali@gmail.com..."></textarea><button class="agb" onclick="pFill()">🚀 تحليل وتعبئة السيرة الآن</button></div>
-    <div class="mbody" id="tS" style="display:none"><p style="font-size:13.5px;color:#475569">اختر مجالك المهني:</p><select id="domS" onchange="sugSkl()" style="width:100%;padding:10px 14px;border-radius:10px;border:1.5px solid #CBD5E1;font-family:inherit;font-size:14px;outline:none"><option value="cc">خدمة العملاء (Customer Care)</option><option value="da">تحليل البيانات (Data &amp; BI)</option><option value="it">تقنية المعلومات (IT &amp; Tech)</option><option value="sm">المبيعات والتسويق (Sales)</option><option value="mg">الإدارة والقيادة (Management)</option></select><div class="pg" id="sGrid"></div><span style="font-size:11.5px;color:#94A3B8">اضغط على أي مهارة لإضافتها مباشرة.</span></div>
-    <div class="mbody" id="tSu" style="display:none"><p style="font-size:13.5px;color:#475569">اختر أسلوب النبذة:</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="mtab" onclick="gSum('ex')" style="flex:initial;background:var(--white);border:1.5px solid #CBD5E1">👔 تنفيذي</button><button class="mtab" onclick="gSum('rs')" style="flex:initial;background:var(--white);border:1.5px solid #CBD5E1">📊 نتائج</button><button class="mtab" onclick="gSum('mo')" style="flex:initial;background:var(--white);border:1.5px solid #CBD5E1">⚡ عصري</button></div><div id="sumOut" style="background:#F8FAFC;border:1.5px solid #E2E8F0;padding:16px;border-radius:10px;font-size:13.5px;line-height:1.75;color:#1e293b;min-height:80px">اضغط على أحد الأنماط أعلاه.</div><button class="agb" onclick="aSum()">✅ تطبيق في السيرة</button></div>
+    <div class="mhd"><div style="display:flex;align-items:center;gap:10px"><span style="font-size:24px">🤖</span><div><h3 style="font-size:16px;font-weight:800" data-i18n="ai.title">وكيل الـ CV الذكي</h3><span style="font-size:11px;opacity:.8" data-i18n="ai.sub">مساعدك الشخصي لسيرة ذاتية احترافية</span></div></div><button onclick="cAI()" style="background:rgba(255,255,255,.15);border:none;color:#fff;width:32px;height:32px;border-radius:50%;font-size:16px;cursor:pointer">✕</button></div>
+    <div class="mtabs">
+      <button class="mtab active" onclick="swTab('p',this)" data-i18n="ai.tab1">🪄 ملء سحري</button>
+      <button class="mtab" onclick="swTab('s',this)" data-i18n="ai.tab2">⚡ مهارات</button>
+      <button class="mtab" onclick="swTab('su',this)" data-i18n="ai.tab3">✍️ نبذة</button>
+    </div>
+    <div class="mbody" id="tP">
+      <p style="font-size:13.5px;color:#475569;line-height:1.7" data-i18n="ai.parse.hint">الصق أي نص عشوائي عنك وسيقوم المساعد بتنظيمه وتعبئة السيرة فوراً:</p>
+      <textarea class="ata" id="rawT" data-i18n-placeholder="ai.parse.ph" placeholder="مثال: اسمي علي، تلفوني 0770..., ايميلي ali@gmail.com..."></textarea>
+      <button class="agb" onclick="pFill()" data-i18n="ai.parse.btn">🚀 تحليل وتعبئة السيرة الآن</button>
+    </div>
+    <div class="mbody" id="tS" style="display:none">
+      <p style="font-size:13.5px;color:#475569" data-i18n="ai.skills.hint">اختر مجالك المهني:</p>
+      <select id="domS" onchange="sugSkl()" style="width:100%;padding:10px 14px;border-radius:10px;border:1.5px solid #CBD5E1;font-family:inherit;font-size:14px;outline:none">
+        <option value="cc" data-i18n="ai.skills.cc">خدمة العملاء (Customer Care)</option>
+        <option value="da" data-i18n="ai.skills.da">تحليل البيانات (Data &amp; BI)</option>
+        <option value="it" data-i18n="ai.skills.it">تقنية المعلومات (IT &amp; Tech)</option>
+        <option value="sm" data-i18n="ai.skills.sm">المبيعات والتسويق (Sales)</option>
+        <option value="mg" data-i18n="ai.skills.mg">الإدارة والقيادة (Management)</option>
+      </select>
+      <div class="pg" id="sGrid"></div>
+      <span style="font-size:11.5px;color:#94A3B8" data-i18n="ai.skills.tip">اضغط على أي مهارة لإضافتها مباشرة.</span>
+    </div>
+    <div class="mbody" id="tSu" style="display:none">
+      <p style="font-size:13.5px;color:#475569" data-i18n="ai.sum.hint">اختر أسلوب النبذة:</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="mtab" onclick="gSum('ex')" style="flex:initial;background:var(--white);border:1.5px solid #CBD5E1" data-i18n="ai.sum.ex">👔 تنفيذي</button>
+        <button class="mtab" onclick="gSum('rs')" style="flex:initial;background:var(--white);border:1.5px solid #CBD5E1" data-i18n="ai.sum.rs">📊 نتائج</button>
+        <button class="mtab" onclick="gSum('mo')" style="flex:initial;background:var(--white);border:1.5px solid #CBD5E1" data-i18n="ai.sum.mo">⚡ عصري</button>
+      </div>
+      <div id="sumOut" style="background:#F8FAFC;border:1.5px solid #E2E8F0;padding:16px;border-radius:10px;font-size:13.5px;line-height:1.75;color:#1e293b;min-height:80px" data-i18n="ai.sum.placeholder">اضغط على أحد الأنماط أعلاه.</div>
+      <button class="agb" onclick="aSum()" data-i18n="ai.sum.apply">✅ تطبيق في السيرة</button>
+    </div>
   </div>
 </div>
 
 <script>
-// NAV
-window.addEventListener('scroll',()=>{document.getElementById('mainNav')?.classList.toggle('scrolled',scrollY>20)});
+// ===== I18N DATA =====
+const i18n = {
+  ar: {
+    "meta.title": "CV Studio — أنشئ سيرتك الذاتية الاحترافية مع AI",
+    "meta.desc": "منشئ السيرة الذاتية الاحترافي مدعوم بالذكاء الاصطناعي",
+    "nav.how": "كيف يعمل؟",
+    "nav.tpl": "القوالب",
+    "nav.feat": "المميزات",
+    "nav.faq": "الأسئلة",
+    "nav.cta": "🚀 ابدأ مجاناً",
+    "hero.counter": "سيرة ذاتية أُنشئت اليوم",
+    "hero.h1.html": 'أنشئ سيرتك الذاتية<br><span class="hl">باحتراف</span> مع قوة AI',
+    "hero.sub": "بدون خبرة في التصميم. بدون تعقيدات. معلوماتك + بضع دقائق = سيرة ذاتية تبهر أصحاب العمل.",
+    "hero.feat1": "مساعد AI يكتب عنك باحترافية",
+    "hero.feat2": "5 تصاميم احترافية قابلة للتخصيص",
+    "hero.feat3": "تصدير PDF فوري جاهز للإرسال",
+    "hero.btn": "🚀 ابدأ الآن — مجاناً",
+    "hero.note": "⚡ لا يتطلب تسجيل",
+    "hero.badge1.sub": "جاهز في",
+    "hero.badge1.main": "5 دقائق",
+    "hero.badge2": "PDF جاهز",
+    "trust.lbl": "موثوق من أصحاب العمل والباحثين عن عمل في",
+    "how.tag": "خطوات بسيطة",
+    "how.h2": "سيرتك الذاتية في 3 خطوات",
+    "how.sub": "بدون تعقيد، فقط ثلاث خطوات وسيرتك جاهزة.",
+    "how.s1.num": "١", "how.s1.t": "اختر القالب", "how.s1.d": "اختر من بين 5 قوالب احترافية مصممة لإبهار مسؤولي التوظيف مع ألوان قابلة للتخصيص.",
+    "how.s2.num": "٢", "how.s2.t": "أضف معلوماتك", "how.s2.d": "اكتب بياناتك مباشرة أو استخدم المساعد الذكي ليملأ السيرة تلقائياً من نص بسيط تكتبه.",
+    "how.s3.num": "٣", "how.s3.t": "حمّل الـ PDF", "how.s3.d": "اضغط زر واحد واحصل على سيرتك كـ PDF احترافي جاهز للإرسال الفوري.",
+    "tpl.tag": "القوالب", "tpl.h2": "قوالب مصممة لتبهر", "tpl.sub": "كل قالب مختبر مع مسؤولي التوظيف.",
+    "tpl.free": "مجاني", "tpl.premium": "مميز", "tpl.btn": "🚀 جرب القوالب مجاناً",
+    "feat.tag": "مميزات حصرية", "feat.h2": "أدوات تجعل سيرتك تتميز", "feat.sub": "كل ما تحتاجه لإنشاء سيرة ذاتية تفتح لك الأبواب.",
+    "feat.f1.tag": "🤖 ذكاء اصطناعي", "feat.f1.h": "المساعد الذكي يكتب عنك",
+    "feat.f1.d": "الصق أي نص عشوائي عن نفسك وسيقوم المساعد بتنظيمه وملء السيرة تلقائياً.",
+    "feat.f1.p1": "تحليل النص التلقائي وتعبئة الحقول", "feat.f1.p2": "توليد نبذة مهنية احترافية", "feat.f1.p3": "اقتراح مهارات حسب مجال العمل",
+    "feat.f1.wt": "🤖 مقترحات المساعد الذكي", "feat.f1.ws": "مجال: خدمة العملاء", "feat.f1.wa": "+ اضغط على أي مهارة لإضافتها →",
+    "feat.f2.tag": "📝 تحرير مباشر", "feat.f2.h": "حرر كل شيء بضغطة واحدة",
+    "feat.f2.d": "انقر مباشرة على أي نص في السيرة وعدّله فوراً. بدون أي برنامج إضافي.",
+    "feat.f2.p1": "تحرير مباشر على الصفحة", "feat.f2.p2": "إضافة وحذف وتكرار الأقسام", "feat.f2.p3": "تحكم كامل في الصورة الشخصية",
+    "feat.f2.wt": "📊 تقييم سيرتك", "feat.f2.r1": "الملخص", "feat.f2.r2": "الخبرات", "feat.f2.r3": "المهارات", "feat.f2.done": "✨ جاهزة للإرسال!",
+    "feat.f3.tag": "🌐 متعدد اللغات", "feat.f3.h": "عربي وإنجليزي بضغطة زر",
+    "feat.f3.d": "التبديل بين العربية والإنجليزية فوري. السيرة تتكيف تلقائياً مع الاتجاه والتنسيق.",
+    "feat.f3.p1": "RTL و LTR تلقائي", "feat.f3.p2": "خطوط مُحسَّنة للعربية والإنجليزية", "feat.f3.p3": "مناسب للسوق المحلي والدولي",
+    "faq.tag": "الأسئلة الشائعة", "faq.h2": "أسئلة تدور في بالك؟", "faq.sub": "إجابات واضحة للأسئلة الأكثر تكراراً.",
+    "faq.q1": "هل CV Studio مجاني تماماً؟", "faq.a1": "نعم، CV Studio مجاني بالكامل. يمكنك إنشاء سيرتك وتحميلها كـ PDF دون أي رسوم.",
+    "faq.q2": "هل أحتاج لإنشاء حساب؟", "faq.a2": "لا! لا حاجة لأي تسجيل. افتح الموقع واشرع في بناء سيرتك مباشرة.",
+    "faq.q3": "هل السيرة قابلة للطباعة بجودة عالية؟", "faq.a3": "نعم، السيرة مُحسَّنة للطباعة بتنسيق A4 عالي الجودة. يمكنك حفظها كـ PDF مباشرة.",
+    "faq.q4": "كيف يعمل المساعد الذكي؟", "faq.a4": "يحلل المساعد النص الذي تكتبه، يستخرج المعلومات ويملأ الحقول تلقائياً، ويقترح مهارات حسب مجالك.",
+    "faq.q5": "هل يمكنني تغيير التصميم بعد الإنشاء؟", "faq.a5": "بالتأكيد! التبديل بين التصاميم والألوان في أي وقت دون فقدان بياناتك.",
+    "cta.h2": "جاهز تبني سيرتك الذاتية؟", "cta.sub": "أكثر من 50,000 سيرة ذاتية تم إنشاؤها. انضم إليهم الآن.", "cta.btn": "🚀 ابدأ الآن — مجاناً تماماً",
+    "footer.copy": "صنع بـ ❤️ —",
+    "editor.back": "← الرئيسية", "editor.hint": "انقر على أي نص في السيرة لتعديله مباشرة ✏️",
+    "editor.cv.lang": "🌐 لغة السيرة:", "editor.cv.ar": "العربية", "editor.cv.en": "English",
+    "editor.theme": "🎨 القالب:", "editor.ai": "🤖 المساعد الذكي", "editor.pdf": "📄 Save PDF",
+    "editor.photo": "🖼️ الصورة:", "editor.zoom": "🔍 تكبير:", "editor.posX": "↔️ أفقي:", "editor.posY": "↕️ عمودي:",
+    "editor.reset": "إعادة ضبط", "editor.changePhoto": "تغيير الصورة 📷", "editor.uploadPhoto": "اضغط لتحميل صورتك",
+    "cv.skills": "المهارات الأساسية", "cv.languages": "اللغات", "cv.contact": "التواصل",
+    "cv.summary": "الملخص المهني", "cv.exp": "الخبرات المهنية والمشاريع", "cv.edu": "التعليم والمؤهلات",
+    "cv.addSkill": "➕ إضافة مهارة", "cv.addExp": "➕ إضافة خبرة أو مشروع", "cv.addEdu": "➕ إضافة مؤهل تعليمي",
+    "cv.enhance": "حسّن",
+    "ai.title": "وكيل الـ CV الذكي", "ai.sub": "مساعدك الشخصي لسيرة ذاتية احترافية",
+    "ai.tab1": "🪄 ملء سحري", "ai.tab2": "⚡ مهارات", "ai.tab3": "✍️ نبذة",
+    "ai.parse.hint": "الصق أي نص عشوائي عنك وسيقوم المساعد بتنظيمه وتعبئة السيرة فوراً:",
+    "ai.parse.ph": "مثال: اسمي علي، تلفوني 0770..., ايميلي ali@gmail.com...",
+    "ai.parse.btn": "🚀 تحليل وتعبئة السيرة الآن",
+    "ai.skills.hint": "اختر مجالك المهني:", "ai.skills.tip": "اضغط على أي مهارة لإضافتها مباشرة.",
+    "ai.skills.cc": "خدمة العملاء (Customer Care)", "ai.skills.da": "تحليل البيانات (Data & BI)",
+    "ai.skills.it": "تقنية المعلومات (IT & Tech)", "ai.skills.sm": "المبيعات والتسويق (Sales)", "ai.skills.mg": "الإدارة والقيادة (Management)",
+    "ai.sum.hint": "اختر أسلوب النبذة:", "ai.sum.placeholder": "اضغط على أحد الأنماط أعلاه.",
+    "ai.sum.ex": "👔 تنفيذي", "ai.sum.rs": "📊 نتائج", "ai.sum.mo": "⚡ عصري", "ai.sum.apply": "✅ تطبيق في السيرة"
+  },
+  en: {
+    "meta.title": "CV Studio — Build Your Professional CV with AI",
+    "meta.desc": "The most professional AI-powered resume builder.",
+    "nav.how": "How it Works",
+    "nav.tpl": "Templates",
+    "nav.feat": "Features",
+    "nav.faq": "FAQ",
+    "nav.cta": "🚀 Start Free",
+    "hero.counter": "CVs created today",
+    "hero.h1.html": 'Build Your CV<br><span class="hl">Professionally</span> with AI Power',
+    "hero.sub": "No design experience needed. No hassle. Your info + a few minutes = a CV that impresses employers.",
+    "hero.feat1": "AI assistant writes for you professionally",
+    "hero.feat2": "5 professional designs, fully customizable",
+    "hero.feat3": "Instant PDF export ready to send",
+    "hero.btn": "🚀 Start Now — Free",
+    "hero.note": "⚡ No registration required",
+    "hero.badge1.sub": "Ready in",
+    "hero.badge1.main": "5 minutes",
+    "hero.badge2": "PDF ready",
+    "trust.lbl": "Trusted by employers and job seekers in",
+    "how.tag": "Simple Steps",
+    "how.h2": "Your CV in 3 Steps",
+    "how.sub": "No complexity — just three steps and your CV is ready.",
+    "how.s1.num": "1", "how.s1.t": "Choose a Template", "how.s1.d": "Pick from 5 professional templates designed to impress recruiters, with customizable colors.",
+    "how.s2.num": "2", "how.s2.t": "Add Your Info", "how.s2.d": "Type your details directly or let the AI assistant auto-fill your CV from a simple text you write.",
+    "how.s3.num": "3", "how.s3.t": "Download PDF", "how.s3.d": "One click and get your CV as a professional PDF ready to send instantly.",
+    "tpl.tag": "Templates", "tpl.h2": "Templates Designed to Impress", "tpl.sub": "Every template tested with real recruiters.",
+    "tpl.free": "Free", "tpl.premium": "Premium", "tpl.btn": "🚀 Try Templates Free",
+    "feat.tag": "Exclusive Features", "feat.h2": "Tools That Make Your CV Stand Out", "feat.sub": "Everything you need to create a CV that opens doors.",
+    "feat.f1.tag": "🤖 Artificial Intelligence", "feat.f1.h": "AI Assistant Writes For You",
+    "feat.f1.d": "Paste any random text about yourself and the assistant will organize it and fill your CV automatically.",
+    "feat.f1.p1": "Automatic text parsing and field filling", "feat.f1.p2": "Generate professional summary", "feat.f1.p3": "Suggest skills by field",
+    "feat.f1.wt": "🤖 AI Skill Suggestions", "feat.f1.ws": "Field: Customer Service", "feat.f1.wa": "+ Click any skill to add it →",
+    "feat.f2.tag": "📝 Live Editing", "feat.f2.h": "Edit Everything with One Click",
+    "feat.f2.d": "Click directly on any text in the CV and edit it instantly. No extra software needed.",
+    "feat.f2.p1": "Live inline editing", "feat.f2.p2": "Add, delete and duplicate sections", "feat.f2.p3": "Full profile photo control",
+    "feat.f2.wt": "📊 CV Score", "feat.f2.r1": "Summary", "feat.f2.r2": "Experience", "feat.f2.r3": "Skills", "feat.f2.done": "✨ Ready to send!",
+    "feat.f3.tag": "🌐 Multilingual", "feat.f3.h": "Arabic & English with One Click",
+    "feat.f3.d": "Switch between Arabic and English instantly. The CV adapts automatically to direction and formatting.",
+    "feat.f3.p1": "Automatic RTL & LTR", "feat.f3.p2": "Fonts optimized for both languages", "feat.f3.p3": "Suitable for local and international markets",
+    "faq.tag": "FAQ", "faq.h2": "Questions on Your Mind?", "faq.sub": "Clear answers to the most common questions.",
+    "faq.q1": "Is CV Studio completely free?", "faq.a1": "Yes, CV Studio is 100% free. You can create your CV and download it as a PDF with no fees.",
+    "faq.q2": "Do I need to create an account?", "faq.a2": "No! No registration needed. Open the site and start building your CV right away.",
+    "faq.q3": "Is the CV printable in high quality?", "faq.a3": "Yes, the CV is optimized for A4 high-quality printing. You can save it as PDF directly from your browser.",
+    "faq.q4": "How does the AI assistant work?", "faq.a4": "The assistant analyzes the text you write about yourself, extracts key info, fills the fields automatically, and suggests skills for your field.",
+    "faq.q5": "Can I change the design after creating my CV?", "faq.a5": "Absolutely! Switch between designs and colors anytime without losing your data.",
+    "cta.h2": "Ready to Build Your CV?", "cta.sub": "Over 50,000 CVs created. Join them now.", "cta.btn": "🚀 Start Now — Completely Free",
+    "footer.copy": "Made with ❤️ —",
+    "editor.back": "← Home", "editor.hint": "Click any text in the CV to edit it directly ✏️",
+    "editor.cv.lang": "🌐 CV Language:", "editor.cv.ar": "العربية", "editor.cv.en": "English",
+    "editor.theme": "🎨 Template:", "editor.ai": "🤖 AI Assistant", "editor.pdf": "📄 Save PDF",
+    "editor.photo": "🖼️ Photo:", "editor.zoom": "🔍 Zoom:", "editor.posX": "↔️ Horizontal:", "editor.posY": "↕️ Vertical:",
+    "editor.reset": "Reset", "editor.changePhoto": "Change Photo 📷", "editor.uploadPhoto": "Click to upload your photo",
+    "cv.skills": "Core Skills", "cv.languages": "Languages", "cv.contact": "Social Links",
+    "cv.summary": "Professional Summary", "cv.exp": "Work Experience & Projects", "cv.edu": "Education & Qualifications",
+    "cv.addSkill": "➕ Add Skill", "cv.addExp": "➕ Add Experience or Project", "cv.addEdu": "➕ Add Education",
+    "cv.enhance": "Enhance",
+    "ai.title": "AI CV Agent", "ai.sub": "Your personal assistant for a professional CV",
+    "ai.tab1": "🪄 Magic Fill", "ai.tab2": "⚡ Skills", "ai.tab3": "✍️ Summary",
+    "ai.parse.hint": "Paste any text about yourself and the assistant will organize it and fill your CV instantly:",
+    "ai.parse.ph": "Example: My name is Ali, phone 0770..., email ali@gmail.com...",
+    "ai.parse.btn": "🚀 Analyze & Fill CV Now",
+    "ai.skills.hint": "Select your professional field:", "ai.skills.tip": "Click any skill to add it directly.",
+    "ai.skills.cc": "Customer Care", "ai.skills.da": "Data & BI",
+    "ai.skills.it": "IT & Tech", "ai.skills.sm": "Sales & Marketing", "ai.skills.mg": "Management & Leadership",
+    "ai.sum.hint": "Choose a summary style:", "ai.sum.placeholder": "Click one of the styles above.",
+    "ai.sum.ex": "👔 Executive", "ai.sum.rs": "📊 Results-driven", "ai.sum.mo": "⚡ Modern", "ai.sum.apply": "✅ Apply to CV"
+  }
+};
+
+// ===== CURRENT SITE LANG (separate from CV lang) =====
+let siteLang = 'ar';
+
+function applyI18n(lang) {
+  document.body.classList.add('switching');
+  setTimeout(() => {
+    // Update all data-i18n elements
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const key = el.getAttribute('data-i18n');
+      const val = i18n[lang][key];
+      if (!val) return;
+      if (key.endsWith('.html')) {
+        el.innerHTML = val;
+      } else {
+        el.textContent = val;
+      }
+    });
+    // Placeholders
+    document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+      const key = el.getAttribute('data-i18n-placeholder');
+      const val = i18n[lang][key];
+      if (val) el.placeholder = val;
+    });
+    // Meta
+    const metaTitle = i18n[lang]['meta.title'];
+    const metaDesc = i18n[lang]['meta.desc'];
+    if (metaTitle) document.title = metaTitle;
+    if (metaDesc) document.querySelector('meta[name="description"]')?.setAttribute('content', metaDesc);
+    // Lang toggle button
+    document.getElementById('siteLangTxt').textContent = lang === 'ar' ? 'English' : 'عربي';
+    const edTxt = document.getElementById('edLangTxt');
+    if (edTxt) edTxt.textContent = lang === 'ar' ? 'English' : 'عربي';
+    // Site direction
+    if (lang === 'ar') {
+      document.documentElement.setAttribute('lang', 'ar');
+      document.documentElement.setAttribute('dir', 'rtl');
+      document.body.classList.remove('lang-en');
+      document.body.classList.add('lang-ar');
+    } else {
+      document.documentElement.setAttribute('lang', 'en');
+      document.documentElement.setAttribute('dir', 'ltr');
+      document.body.classList.remove('lang-ar');
+      document.body.classList.add('lang-en');
+    }
+    document.body.classList.remove('switching');
+  }, 180);
+}
+
+function toggleSiteLang() {
+  siteLang = siteLang === 'ar' ? 'en' : 'ar';
+  try { localStorage.setItem('siteLang', siteLang); } catch(e){}
+  applyI18n(siteLang);
+  // Also sync CV language if inside editor or if opened
+  const ep = document.getElementById('ep');
+  if (ep && ep.style.display === 'block') {
+    sLang(siteLang);
+  }
+}
+
+// ===== NAV =====
+window.addEventListener('scroll', () => {
+  document.getElementById('mainNav')?.classList.toggle('scrolled', scrollY > 20);
+});
+function scrollTo2(id) {
+  document.getElementById(id)?.scrollIntoView({behavior:'smooth'});
+}
 // COUNTER
-let ct=2847;setInterval(()=>{if(Math.random()>.6){ct+=Math.floor(Math.random()*3)+1;const e=document.getElementById('cnt');if(e)e.textContent=ct.toLocaleString('ar-EG');}},3500);
+let ct = 2847;
+setInterval(() => {
+  if (Math.random() > .6) {
+    ct += Math.floor(Math.random() * 3) + 1;
+    const e = document.getElementById('cnt');
+    if (e) e.textContent = siteLang === 'ar' ? ct.toLocaleString('ar-EG') : ct.toLocaleString('en');
+  }
+}, 3500);
 // FADE UP
-const ob=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('v')}),{threshold:.12});
-document.querySelectorAll('.fu').forEach(e=>ob.observe(e));
+const ob = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.classList.add('v'); }), {threshold:.12});
+document.querySelectorAll('.fu').forEach(e => ob.observe(e));
 // FAQ
-function faq(i){const o=i.classList.contains('open');document.querySelectorAll('.fi-wrap').forEach(x=>x.classList.remove('open'));if(!o)i.classList.add('open');}
-// NAV
-function openEditor(){document.getElementById('lp').style.display='none';document.getElementById('ep').style.display='block';scrollTo(0,0);}
-function openEditorWith(t){openEditor();const m={'theme-executive':'bT1','theme-tech':'bT2','theme-corporate':'bT3','theme-dark':'bT4','theme-creative':'bT5'};sTheme(t,document.getElementById(m[t]));}
-function goHome(){document.getElementById('ep').style.display='none';document.getElementById('lp').style.display='block';scrollTo(0,0);}
-// EDITOR
-function sTheme(t,b){document.body.classList.remove('theme-executive','theme-tech','theme-corporate','theme-dark','theme-creative');document.body.classList.add(t);document.querySelectorAll('.cp[id^="bT"]').forEach(x=>x.classList.remove('active'));if(b)b.classList.add('active');}
-function sLang(l,b){document.querySelectorAll('.cp[id^="bL"]').forEach(x=>x.classList.remove('active'));if(b)b.classList.add('active');if(l==='ar'){document.body.classList.remove('lang-en');document.body.classList.add('lang-ar');document.documentElement.setAttribute('dir','rtl');document.documentElement.setAttribute('lang','ar');}else{document.body.classList.remove('lang-ar');document.body.classList.add('lang-en');document.documentElement.setAttribute('dir','ltr');document.documentElement.setAttribute('lang','en');}}
-function sClr(p,r,s,el){document.documentElement.style.setProperty('--cv-primary',p);document.documentElement.style.setProperty('--cv-rgb',r);if(s)document.documentElement.style.setProperty('--cv-sidebar',s);document.querySelectorAll('.cd').forEach(d=>d.classList.remove('active'));if(el&&el.classList.contains('cd'))el.classList.add('active');}
-function sCclr(i){const h=i.value,r=parseInt(h.slice(1,3),16),g=parseInt(h.slice(3,5),16),b=parseInt(h.slice(5,7),16);sClr(h,`${r},${g},${b}`,h,null);document.querySelectorAll('.cd').forEach(d=>d.classList.remove('active'));}
-function dl(b){const i=b.closest('.ei');if(i&&confirm('حذف؟')){i.style.cssText='opacity:0;transform:translateX(-10px);transition:all .2s';setTimeout(()=>i.remove(),200);}}
-function cln(b){const i=b.closest('.ei');if(i){const c=i.cloneNode(true);c.style.cssText='opacity:0;transition:all .2s';i.after(c);requestAnimationFrame(()=>{c.style.opacity='1';});}}
-function addExp(){const l=document.getElementById('expList'),ar=document.body.classList.contains('lang-ar'),d=document.createElement('div');d.className='ei';d.style.cssText='opacity:0;transform:translateY(-8px);transition:all .25s';d.innerHTML=`<div class="iact"><button class="ab mg" onclick="enh(this)">🪄 حسّن</button><button class="ab cl" onclick="cln(this)">📋</button><button class="ab dl" onclick="dl(this)">🗑️</button></div><div class="jh"><div><span class="jr eb" contenteditable="true">${ar?'المسمى الوظيفي':'Job Title'}</span><span style="color:#94a3b8;margin:0 4px">—</span><span class="jco eb" contenteditable="true">${ar?'اسم الشركة':'Company Name'}</span></div><div class="jd eb" contenteditable="true">2024 – Present</div></div><ul class="buls eb" contenteditable="true"><li>${ar?'اكتب إنجازاتك هنا...':'Key achievement here...'}</li></ul>`;l.appendChild(d);requestAnimationFrame(()=>{d.style.opacity='1';d.style.transform='translateY(0)';});}
-function addSkill(t){const l=document.getElementById('skillsList'),ar=document.body.classList.contains('lang-ar'),tx=t||(ar?'• مهارة جديدة':'• New Skill'),d=document.createElement('div');d.className='ei';d.style.cssText='opacity:0;transition:all .2s';d.innerHTML=`<div class="iact"><button class="ab cl" onclick="cln(this)">📋</button><button class="ab dl" onclick="dl(this)">🗑️</button></div><div class="eb" contenteditable="true" style="font-size:13px">${tx}</div>`;l.appendChild(d);requestAnimationFrame(()=>{d.style.opacity='1';});}
-function addEdu(){const l=document.getElementById('eduList'),ar=document.body.classList.contains('lang-ar'),d=document.createElement('div');d.className='ei';d.style.cssText='opacity:0;transform:translateY(-8px);transition:all .25s';d.innerHTML=`<div class="iact"><button class="ab cl" onclick="cln(this)">📋</button><button class="ab dl" onclick="dl(this)">🗑️</button></div><div class="jh"><span class="jr eb" contenteditable="true">${ar?'اسم الشهادة':'Degree Title'}</span><div class="jd eb" contenteditable="true">2024</div></div><div class="buls eb" contenteditable="true">${ar?'الجامعة':'University'}</div>`;l.appendChild(d);requestAnimationFrame(()=>{d.style.opacity='1';d.style.transform='translateY(0)';});}
-function ldImg(e){const f=e.target.files[0];if(f){const r=new FileReader();r.onload=ev=>{const i=document.getElementById('pImg');i.src=ev.target.result;i.style.display='block';document.getElementById('pPh').style.display='none';};r.readAsDataURL(f);}}
-function upPh(){const z=document.getElementById('zR').value,x=document.getElementById('xR').value,y=document.getElementById('yR').value;document.getElementById('pImg').style.transform=`scale(${z}) translate(${x}px,${y}px)`;}
-function rstPh(){['zR','xR','yR'].forEach(id=>document.getElementById(id).value=id==='zR'?1:0);upPh();}
-// AI
-function openAI(){document.getElementById('aiOv').style.display='flex';sugSkl();}
-function cAI(){document.getElementById('aiOv').style.display='none';}
-function cAIOut(e){if(e.target.id==='aiOv')cAI();}
-function swTab(t,b){document.querySelectorAll('.mtabs .mtab').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById('tP').style.display=t==='p'?'flex':'none';document.getElementById('tS').style.display=t==='s'?'flex':'none';document.getElementById('tSu').style.display=t==='su'?'flex':'none';}
-function pFill(){const tx=document.getElementById('rawT').value;if(!tx.trim()){alert('الرجاء إدخال نص أولاً!');return;}const em=tx.match(/([a-zA-Z0-9._-]+@[a-zA-Z0-9._-]+\.[a-zA-Z0-9_-]+)/),ph=tx.match(/(\+?\d[\d -]{7,}\d)/),ls=tx.split('\n').map(l=>l.trim()).filter(l=>l.length>0);if(ls.length>0){let fl=ls[0].replace(/اسمي|أنا|name is|i am/gi,'').replace(/[:\-]/g,'').trim();if(fl.length<35)document.querySelector('.cname').innerText=fl;}let cs='';if(tx.includes('بغداد')||tx.toLowerCase().includes('baghdad'))cs+='📍 بغداد، العراق | ';if(ph)cs+='📞 '+ph[0]+' | ';if(em)cs+='✉️ '+em[0];if(cs)document.querySelector('.ccon').innerText=cs;const sl=ls.find(l=>l.length>40&&!l.includes('@'));if(sl){const el=document.getElementById('sumEl');if(el)el.innerText=sl;}alert('✨ تم تحليل النص وتحديث السيرة بنجاح!');cAI();}
-const skD={cc:['Customer Relationship Management','SLA & KPI Tracking','Escalation Management','Call Quality Assurance','Workforce Management','Zendesk & Freshdesk','Conflict Resolution','CSAT Optimization'],da:['Data Analysis & Visualization','SQL Query Optimization','Power BI & Tableau','Advanced Excel (VBA)','Python for Data','KPI Dashboard Automation','Reporting Pipelines','Google Data Studio'],it:['JavaScript / TypeScript','React & Modern Frontend','Node.js & REST APIs','Git & CI/CD','Cloud Architecture','Database Optimization','System Troubleshooting','Docker & DevOps'],sm:['B2B & B2C Sales Strategy','Lead Generation','Contract Negotiation','Account Management','Market Research','Cold Outreach','Revenue Optimization','CRM Proficiency'],mg:['Strategic Team Leadership','Performance Coaching','Agile & Scrum','Cross-functional Coordination','Budgeting & Cost Reduction','Process Automation','Change Management','OKR Planning']};
-function sugSkl(){const d=document.getElementById('domS').value,g=document.getElementById('sGrid');g.innerHTML='';(skD[d]||skD.cc).forEach(s=>{const p=document.createElement('div');p.className='ap';p.textContent='+ '+s;p.onclick=()=>{addSkill('• '+s);p.style.cssText='background:#DCFCE7;border-color:#86EFAC;color:#15803D';p.textContent='✓ تمت الإضافة';};g.appendChild(p);});}
-const sT={ex:{ar:'مشرف وقائد عمليات ذو خبرة استراتيجية في تحسين كفاءة الأداء، إدارة فرق العمل المتعددة، وتصميم لوحات التقارير المؤتمتة لضمان أعلى معايير الجودة والالتزام باتفاقيات الخدمة (SLA).',en:'Results-driven Operations & Customer Care Supervisor with extensive track record in leading high-performing teams, optimizing operational workflows, and implementing automated KPI reporting systems.'},rs:{ar:'أخصائي عمليات موجه للنتائج، ساهم في رفع مؤشرات رضا العملاء بنسبة 25% وتقليص وقت الاستجابة، مع خبرة متقدمة في أتمتة تدفقات البيانات.',en:'Metrics-focused professional with proven record of elevating CSAT scores by 25% and streamlining operational pipelines through data automation and proactive team coaching.'},mo:{ar:'قائد عمليات عصري يجمع الإشراف الفعال مع أدوات الذكاء الاصطناعي وأتمتة التقارير لخلق بيئة عمل سريعة ومرنة وعالية الإنتاجية.',en:'Modern operational leader leveraging AI-assisted automation, real-time analytics, and agile team management to elevate operational efficiency and customer experience.'}};
-let sS='';
-function gSum(t){const ar=document.body.classList.contains('lang-ar');sS=ar?sT[t].ar:sT[t].en;document.getElementById('sumOut').innerText=sS;}
-function aSum(){if(!sS)gSum('ex');const el=document.getElementById('sumEl');if(el)el.innerText=sS;alert('✅ تم تطبيق النبذة المهنية!');cAI();}
-function enh(b){const i=b.closest('.ei'),ul=i?.querySelector('.buls');if(ul){const ar=document.body.classList.contains('lang-ar');ul.innerHTML=ar?'<li>قيادة وتوجيه فريق العمل لرفع كفاءة الاستجابة ومطابقة معايير الجودة بنسبة 98%.</li><li>تطوير لوحات تحكم تفاعلية لرصد مؤشرات الأداء الحية وتوزيع المهام تلقائياً.</li><li>إدارة وحل المشكلات المعقدة والتنسيق مع الإدارات لتحقيق أعلى درجات الرضا.</li>':'<li>Spearheaded a high-performance team, consistently exceeding SLA targets by 15%.</li><li>Engineered automated performance dashboards, cutting manual reporting time by 40%.</li><li>Resolved high-stake escalations and collaborated cross-departmentally to drive improvements.</li>';b.textContent='✓ تم!';setTimeout(()=>{b.textContent='🪄 حسّن';},2000);}}
+function faq(i) {
+  const o = i.classList.contains('open');
+  document.querySelectorAll('.fi-wrap').forEach(x => x.classList.remove('open'));
+  if (!o) i.classList.add('open');
+}
+// PAGE NAV
+function openEditor() {
+  document.getElementById('lp').style.display = 'none';
+  document.getElementById('ep').style.display = 'block';
+  scrollTo(0, 0);
+  if (siteLang === 'en' && currentCvLang !== 'en') {
+    sLang('en');
+  }
+}
+function openEditorWith(t) {
+  openEditor();
+  const m = {'theme-executive':'bT1','theme-tech':'bT2','theme-corporate':'bT3','theme-dark':'bT4','theme-creative':'bT5'};
+  sTheme(t, document.getElementById(m[t]));
+}
+function goHome() {
+  document.getElementById('ep').style.display = 'none';
+  document.getElementById('lp').style.display = 'block';
+  scrollTo(0, 0);
+}
+// EDITOR CONTROLS
+function sTheme(t, b) {
+  document.body.classList.remove('theme-executive','theme-tech','theme-corporate','theme-dark','theme-creative');
+  document.body.classList.add(t);
+  document.querySelectorAll('.cp[id^="bT"]').forEach(x => x.classList.remove('active'));
+  if (b) b.classList.add('active');
+}
+// CV language (separate from site language)
+
+const cvSamples = {
+  ar: {
+    name: "سعدون محسن عزيز",
+    title: "مشرف خدمة العملاء | إدارة العمليات وأتمتة التقارير",
+    contact: '<span>📍 بغداد، العراق</span><span>|</span><span>📞 +964 781 533 3321</span><span>|</span><span>✉️ sadoonzangana@gmail.com</span>',
+    skills: [
+      "• إدارة عمليات خدمة العملاء والارتقاء بالتجربة",
+      "• الإشراف على الفرق وتدريب وتطوير الكوادر",
+      "• متابعة مؤشرات الأداء (KPIs & SLA Tracking)",
+      "• أتمتة التقارير واللوحات التشغيلية"
+    ],
+    languages: [
+      "<strong>العربية:</strong> اللغة الأم",
+      "<strong>الإنجليزية:</strong> مستوى مهني متقدم"
+    ],
+    social: "🔗 linkedin.com/in/sadoon",
+    summary: "مشرف خدمة عملاء بخبرة واسعة في قيادة فرق الدعم، تحسين اتفاقيات مستوى الخدمة (SLA)، وتطوير لوحات تقارير تشغيلية مؤتمتة لتحليل ضغط العمل ورفع كفاءة الأداء.",
+    experiences: [
+      {
+        role: "مشرف خدمة العملاء الواردة",
+        company: "زين كاش (ZainCash)",
+        period: "مايو 2024 – الحالي",
+        bullets: [
+          "الإشراف المباشر على فريق يضم أكثر من 20 موظفاً وضمان جودة الرد وسرعة المعالجة.",
+          "بناء لوحات بيانات تشغيلية وتتبّع مؤشرات الأداء (SLA & CSAT) بصورة يومية.",
+          "حل الشكاوى الحرجة للعملاء والتنسيق الفعّال مع الأقسام والفرق الفنية."
+        ]
+      }
+    ],
+    educations: [
+      {
+        degree: "بكالوريوس في إدارة الأعمال / تكنولوجيا المعلومات",
+        school: "جامعة بغداد",
+        period: "2019 – 2023"
+      }
+    ]
+  },
+  en: {
+    name: "Saadoun Mohsen Aziz",
+    title: "Customer Operations Supervisor | Process & Reporting Automation",
+    contact: '<span>📍 Baghdad, Iraq</span><span>|</span><span>📞 +964 781 533 3321</span><span>|</span><span>✉️ sadoonzangana@gmail.com</span>',
+    skills: [
+      "• Customer Operations & Experience Management",
+      "• Team Supervision, Coaching & Staff Onboarding",
+      "• KPI & SLA Performance Tracking & Analytics",
+      "• Operational Reporting & Workflow Automation"
+    ],
+    languages: [
+      "<strong>Arabic:</strong> Native Proficiency",
+      "<strong>English:</strong> Full Professional Proficiency"
+    ],
+    social: "🔗 linkedin.com/in/sadoon",
+    summary: "Experienced Customer Operations Supervisor with proven track record in leading support teams, exceeding SLA benchmarks, and engineering automated operational dashboards to optimize workforce efficiency and customer satisfaction.",
+    experiences: [
+      {
+        role: "Inbound Customer Service Supervisor",
+        company: "ZainCash Telecom",
+        period: "May 2024 – Present",
+        bullets: [
+          "Directly supervised and mentored a team of 20+ support agents with 98% SLA compliance.",
+          "Built daily operational BI dashboards to track CSAT, call volume, and resolution rates.",
+          "Resolved high-priority escalations and coordinated with cross-functional technical teams."
+        ]
+      }
+    ],
+    educations: [
+      {
+        degree: "B.Sc. in Business Administration / Information Technology",
+        school: "University of Baghdad",
+        period: "2019 – 2023"
+      }
+    ]
+  }
+};
+
+let currentCvLang = 'ar';
+
+function loadCvSample(l) {
+  currentCvLang = l;
+  const s = cvSamples[l];
+  if (!s) return;
+  const cname = document.querySelector('.cname');
+  if (cname) cname.innerText = s.name;
+  const ctit = document.querySelector('.ctit');
+  if (ctit) ctit.innerText = s.title;
+  const ccon = document.querySelector('.ccon');
+  if (ccon) ccon.innerHTML = s.contact;
+  const sumEl = document.getElementById('sumEl');
+  if (sumEl) sumEl.innerText = s.summary;
+
+  // Skills
+  const sList = document.getElementById('skillsList');
+  if (sList) {
+    sList.innerHTML = '';
+    s.skills.forEach(sk => {
+      const d = document.createElement('div');
+      d.className = 'ei';
+      d.innerHTML = `<div class="iact"><button class="ab cl" onclick="cln(this)">📋</button><button class="ab dl" onclick="dl(this)">🗑️</button></div><div class="eb" contenteditable="true" style="font-size:13px">${sk}</div>`;
+      sList.appendChild(d);
+    });
+  }
+
+  // Languages
+  const langBox = document.getElementById('languagesList');
+  if (langBox) {
+    langBox.innerHTML = '';
+    s.languages.forEach(lg => {
+      const d = document.createElement('div');
+      d.className = 'ei';
+      d.innerHTML = `<div class="iact"><button class="ab dl" onclick="dl(this)">🗑️</button></div><div class="eb" contenteditable="true" style="font-size:13px">${lg}</div>`;
+      langBox.appendChild(d);
+    });
+  }
+
+  // Social / Contact in sidebar
+  const contactBox = document.getElementById('contactList');
+  if (contactBox) {
+    contactBox.innerHTML = `
+      <div class="ei"><div class="iact"><button class="ab dl" onclick="dl(this)">🗑️</button></div><div class="eb" contenteditable="true" style="font-size:12.5px">${s.social}</div></div>
+    `;
+  }
+
+  // Experiences
+  const expList = document.getElementById('expList');
+  if (expList) {
+    expList.innerHTML = '';
+    s.experiences.forEach(exp => {
+      const d = document.createElement('div');
+      d.className = 'ei';
+      const bulsHtml = exp.bullets.map(b => `<li>${b}</li>`).join('');
+      const enhanceTxt = l === 'ar' ? 'حسّن' : 'Enhance';
+      d.innerHTML = `
+        <div class="iact"><button class="ab mg" onclick="enh(this)">🪄 <span data-i18n="cv.enhance">${enhanceTxt}</span></button><button class="ab cl" onclick="cln(this)">📋</button><button class="ab dl" onclick="dl(this)">🗑️</button></div>
+        <div class="jh"><div><span class="jr eb" contenteditable="true">${exp.role}</span><span style="color:#94a3b8;margin:0 4px">—</span><span class="jco eb" contenteditable="true">${exp.company}</span></div><div class="jd eb" contenteditable="true">${exp.period}</div></div>
+        <ul class="buls eb" contenteditable="true">${bulsHtml}</ul>
+      `;
+      expList.appendChild(d);
+    });
+  }
+
+  // Educations
+  const eduList = document.getElementById('eduList');
+  if (eduList) {
+    eduList.innerHTML = '';
+    s.educations.forEach(edu => {
+      const d = document.createElement('div');
+      d.className = 'ei';
+      d.innerHTML = `
+        <div class="iact"><button class="ab cl" onclick="cln(this)">📋</button><button class="ab dl" onclick="dl(this)">🗑️</button></div>
+        <div class="jh"><span class="jr eb" contenteditable="true">${edu.degree}</span><div class="jd eb" contenteditable="true">${edu.period}</div></div>
+        <div class="buls eb" contenteditable="true">${edu.school}</div>
+      `;
+      eduList.appendChild(d);
+    });
+  }
+}
+
+function sLang(l, b, preserve = false) {
+  document.querySelectorAll('.cp[id^="bL"]').forEach(x => x.classList.remove('active'));
+  if (b) {
+    b.classList.add('active');
+  } else {
+    const targetBtn = l === 'ar' ? document.getElementById('bLAr') : document.getElementById('bLEn');
+    if (targetBtn) targetBtn.classList.add('active');
+  }
+  const cvp = document.querySelector('.cvp');
+  if (l === 'ar') {
+    if (cvp) { cvp.style.direction = 'rtl'; cvp.style.textAlign = 'right'; }
+    document.body.classList.remove('lang-en'); document.body.classList.add('lang-ar');
+    document.documentElement.setAttribute('dir','rtl'); document.documentElement.setAttribute('lang','ar');
+  } else {
+    if (cvp) { cvp.style.direction = 'ltr'; cvp.style.textAlign = 'left'; }
+    document.body.classList.remove('lang-ar'); document.body.classList.add('lang-en');
+    document.documentElement.setAttribute('dir','ltr'); document.documentElement.setAttribute('lang','en');
+  }
+  if (!preserve) {
+    loadCvSample(l);
+  }
+}
+function sClr(p, r, s, el) {
+  document.documentElement.style.setProperty('--cv-primary', p);
+  document.documentElement.style.setProperty('--cv-rgb', r);
+  if (s) document.documentElement.style.setProperty('--cv-sidebar', s);
+  document.querySelectorAll('.cd').forEach(d => d.classList.remove('active'));
+  if (el && el.classList.contains('cd')) el.classList.add('active');
+}
+function sCclr(i) {
+  const h = i.value, r = parseInt(h.slice(1,3),16), g = parseInt(h.slice(3,5),16), b = parseInt(h.slice(5,7),16);
+  sClr(h, `${r},${g},${b}`, h, null);
+  document.querySelectorAll('.cd').forEach(d => d.classList.remove('active'));
+}
+function dl(b) {
+  const i = b.closest('.ei');
+  if (i && confirm(siteLang === 'ar' ? 'حذف؟' : 'Delete this item?')) {
+    i.style.cssText = 'opacity:0;transform:translateX(-10px);transition:all .2s';
+    setTimeout(() => i.remove(), 200);
+  }
+}
+function cln(b) {
+  const i = b.closest('.ei');
+  if (i) { const c = i.cloneNode(true); c.style.cssText = 'opacity:0;transition:all .2s'; i.after(c); requestAnimationFrame(() => { c.style.opacity = '1'; }); }
+}
+function addExp() {
+  const l = document.getElementById('expList'), ar = siteLang === 'ar', d = document.createElement('div');
+  d.className = 'ei'; d.style.cssText = 'opacity:0;transform:translateY(-8px);transition:all .25s';
+  d.innerHTML = `<div class="iact"><button class="ab mg" onclick="enh(this)">🪄 <span>${ar?'حسّن':'Enhance'}</span></button><button class="ab cl" onclick="cln(this)">📋</button><button class="ab dl" onclick="dl(this)">🗑️</button></div><div class="jh"><div><span class="jr eb" contenteditable="true">${ar?'المسمى الوظيفي':'Job Title'}</span><span style="color:#94a3b8;margin:0 4px">—</span><span class="jco eb" contenteditable="true">${ar?'اسم الشركة':'Company Name'}</span></div><div class="jd eb" contenteditable="true">2024 – Present</div></div><ul class="buls eb" contenteditable="true"><li>${ar?'اكتب إنجازاتك هنا...':'Key achievement here...'}</li></ul>`;
+  l.appendChild(d); requestAnimationFrame(() => { d.style.opacity = '1'; d.style.transform = 'translateY(0)'; });
+}
+function addSkill(t) {
+  const l = document.getElementById('skillsList'), ar = siteLang === 'ar', tx = t || (ar ? '• مهارة جديدة' : '• New Skill'), d = document.createElement('div');
+  d.className = 'ei'; d.style.cssText = 'opacity:0;transition:all .2s';
+  d.innerHTML = `<div class="iact"><button class="ab cl" onclick="cln(this)">📋</button><button class="ab dl" onclick="dl(this)">🗑️</button></div><div class="eb" contenteditable="true" style="font-size:13px">${tx}</div>`;
+  l.appendChild(d); requestAnimationFrame(() => { d.style.opacity = '1'; });
+}
+function addEdu() {
+  const l = document.getElementById('eduList'), ar = siteLang === 'ar', d = document.createElement('div');
+  d.className = 'ei'; d.style.cssText = 'opacity:0;transform:translateY(-8px);transition:all .25s';
+  d.innerHTML = `<div class="iact"><button class="ab cl" onclick="cln(this)">📋</button><button class="ab dl" onclick="dl(this)">🗑️</button></div><div class="jh"><span class="jr eb" contenteditable="true">${ar?'اسم الشهادة':'Degree Title'}</span><div class="jd eb" contenteditable="true">2024</div></div><div class="buls eb" contenteditable="true">${ar?'الجامعة':'University'}</div>`;
+  l.appendChild(d); requestAnimationFrame(() => { d.style.opacity = '1'; d.style.transform = 'translateY(0)'; });
+}
+function ldImg(e) {
+  const f = e.target.files[0];
+  if (f) { const r = new FileReader(); r.onload = ev => { const i = document.getElementById('pImg'); i.src = ev.target.result; i.style.display = 'block'; document.getElementById('pPh').style.display = 'none'; }; r.readAsDataURL(f); }
+}
+function upPh() {
+  const z = document.getElementById('zR').value, x = document.getElementById('xR').value, y = document.getElementById('yR').value;
+  document.getElementById('pImg').style.transform = `scale(${z}) translate(${x}px,${y}px)`;
+}
+function rstPh() { ['zR','xR','yR'].forEach(id => document.getElementById(id).value = id === 'zR' ? 1 : 0); upPh(); }
+// AI MODAL
+function openAI() { document.getElementById('aiOv').style.display = 'flex'; sugSkl(); }
+function cAI() { document.getElementById('aiOv').style.display = 'none'; }
+function cAIOut(e) { if (e.target.id === 'aiOv') cAI(); }
+function swTab(t, b) {
+  document.querySelectorAll('.mtabs .mtab').forEach(x => x.classList.remove('active')); b.classList.add('active');
+  document.getElementById('tP').style.display = t === 'p' ? 'flex' : 'none';
+  document.getElementById('tS').style.display = t === 's' ? 'flex' : 'none';
+  document.getElementById('tSu').style.display = t === 'su' ? 'flex' : 'none';
+}
+function pFill() {
+  const tx = document.getElementById('rawT').value;
+  if (!tx.trim()) { alert(siteLang === 'ar' ? 'الرجاء إدخال نص أولاً!' : 'Please enter some text first!'); return; }
+  const em = tx.match(/([a-zA-Z0-9._-]+@[a-zA-Z0-9._-]+\.[a-zA-Z0-9_-]+)/), ph = tx.match(/(\+?\d[\d -]{7,}\d)/), ls = tx.split('\n').map(l => l.trim()).filter(l => l.length > 0);
+  if (ls.length > 0) { let fl = ls[0].replace(/اسمي|أنا|name is|i am|my name is/gi,'').replace(/[:\-]/g,'').trim(); if (fl.length < 35) document.querySelector('.cname').innerText = fl; }
+  let cs = '';
+  if (tx.includes('بغداد') || tx.toLowerCase().includes('baghdad')) cs += '📍 Baghdad, Iraq | ';
+  if (ph) cs += '📞 ' + ph[0] + ' | '; if (em) cs += '✉️ ' + em[0];
+  if (cs) document.querySelector('.ccon').innerText = cs;
+  const sl = ls.find(l => l.length > 40 && !l.includes('@'));
+  if (sl) { const el = document.getElementById('sumEl'); if (el) el.innerText = sl; }
+  alert(siteLang === 'ar' ? '✨ تم تحليل النص وتحديث السيرة بنجاح!' : '✨ Text analyzed and CV updated successfully!');
+  cAI();
+}
+const skD = {
+  cc: ['Customer Relationship Management','SLA & KPI Tracking','Escalation Management','Call Quality Assurance','Workforce Management','Zendesk & Freshdesk','Conflict Resolution','CSAT Optimization'],
+  da: ['Data Analysis & Visualization','SQL Query Optimization','Power BI & Tableau','Advanced Excel (VBA)','Python for Data','KPI Dashboard Automation','Reporting Pipelines','Google Data Studio'],
+  it: ['JavaScript / TypeScript','React & Modern Frontend','Node.js & REST APIs','Git & CI/CD','Cloud Architecture','Database Optimization','System Troubleshooting','Docker & DevOps'],
+  sm: ['B2B & B2C Sales Strategy','Lead Generation','Contract Negotiation','Account Management','Market Research','Cold Outreach','Revenue Optimization','CRM Proficiency'],
+  mg: ['Strategic Team Leadership','Performance Coaching','Agile & Scrum','Cross-functional Coordination','Budgeting & Cost Reduction','Process Automation','Change Management','OKR Planning']
+};
+function sugSkl() {
+  const d = document.getElementById('domS').value, g = document.getElementById('sGrid');
+  g.innerHTML = '';
+  (skD[d] || skD.cc).forEach(s => { const p = document.createElement('div'); p.className = 'ap'; p.textContent = '+ ' + s; p.onclick = () => { addSkill('• ' + s); p.style.cssText = 'background:#DCFCE7;border-color:#86EFAC;color:#15803D'; p.textContent = '✓ ' + (siteLang === 'ar' ? 'تمت الإضافة' : 'Added'); }; g.appendChild(p); });
+}
+const sT = {
+  ex: { ar: 'مشرف وقائد عمليات ذو خبرة استراتيجية في تحسين كفاءة الأداء، إدارة فرق العمل المتعددة، وتصميم لوحات التقارير المؤتمتة لضمان أعلى معايير الجودة.', en: 'Results-driven Operations & Customer Care Supervisor with extensive track record in leading high-performing teams, optimizing operational workflows, and implementing automated KPI reporting systems.' },
+  rs: { ar: 'أخصائي عمليات موجه للنتائج، ساهم في رفع مؤشرات رضا العملاء بنسبة 25% وتقليص وقت الاستجابة، مع خبرة متقدمة في أتمتة تدفقات البيانات.', en: 'Metrics-focused professional with proven record of elevating CSAT scores by 25% and streamlining operational pipelines through data automation and proactive team coaching.' },
+  mo: { ar: 'قائد عمليات عصري يجمع الإشراف الفعال مع أدوات الذكاء الاصطناعي وأتمتة التقارير لخلق بيئة عمل سريعة ومرنة وعالية الإنتاجية.', en: 'Modern operational leader leveraging AI-assisted automation, real-time analytics, and agile team management to elevate operational efficiency and customer experience.' }
+};
+let sS = '';
+function gSum(t) { const ar = document.body.classList.contains('lang-ar'); sS = ar ? sT[t].ar : sT[t].en; document.getElementById('sumOut').innerText = sS; }
+function aSum() { if (!sS) gSum('ex'); const el = document.getElementById('sumEl'); if (el) el.innerText = sS; alert(siteLang === 'ar' ? '✅ تم تطبيق النبذة المهنية!' : '✅ Summary applied to CV!'); cAI(); }
+function enh(b) {
+  const i = b.closest('.ei'), ul = i?.querySelector('.buls');
+  if (ul) {
+    const ar = document.body.classList.contains('lang-ar');
+    ul.innerHTML = ar ? '<li>قيادة وتوجيه فريق العمل لرفع كفاءة الاستجابة بنسبة 98%.</li><li>تطوير لوحات تحكم تفاعلية لرصد مؤشرات الأداء الحية.</li><li>إدارة وحل المشكلات المعقدة والتنسيق مع الإدارات المختلفة.</li>' : '<li>Spearheaded a high-performance team, consistently exceeding SLA targets by 15%.</li><li>Engineered automated dashboards, cutting manual reporting time by 40%.</li><li>Resolved high-stake escalations and collaborated cross-departmentally.</li>';
+    b.querySelector('span').textContent = '✓';
+    setTimeout(() => { b.querySelector('span').textContent = ar ? 'حسّن' : 'Enhance'; }, 2000);
+  }
+}
+
+// Initialize language and view from URL hash, query, or localStorage
+try {
+  const urlP = new URLSearchParams(window.location.search);
+  const hash = window.location.hash.replace('#', '').toLowerCase();
+  const isEn = hash.includes('en') || urlP.get('lang') === 'en' || (!hash.includes('ar') && localStorage.getItem('siteLang') === 'en');
+  if (isEn) {
+    siteLang = 'en';
+    applyI18n('en');
+    sLang('en');
+  } else {
+    siteLang = 'ar';
+    applyI18n('ar');
+    sLang('ar');
+  }
+  if (hash.includes('editor')) {
+    openEditor();
+    if (isEn) sLang('en');
+    else sLang('ar');
+  }
+} catch(e){}
+
 </script>
 </body>
 </html>
