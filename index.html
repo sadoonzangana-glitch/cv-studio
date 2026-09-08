@@ -314,13 +314,21 @@
     .theme-nordic .cvsb .eb { color: #334155 !important; }
     .theme-nordic .cvsb .addb { border-color: #CBD5E1; color: #64748B; }
 
-    /* 6. Creative Portfolio (theme-creative) - Modern Gradient & Pill Badges */
-    .theme-creative .cvsb { background: linear-gradient(180deg, #7C3AED 0%, #4F46E5 100%) !important; color: #FFFFFF !important; }
-    .theme-creative .phwrap { border-radius: 50% !important; box-shadow: 0 0 0 4px rgba(255,255,255,.3); }
-    .theme-creative .hban { background: var(--purple-soft) !important; border: 2px solid var(--purple) !important; border-radius: 16px !important; }
-    .theme-creative .cname { color: #581C87 !important; }
-    .theme-creative .ctit { color: var(--purple) !important; font-weight: 800; }
-    .theme-creative #skillsList .eb { background: rgba(255,255,255,.18); border-radius: 20px; padding: 4px 10px; margin: 3px 0; }
+    /* 6. Adeline Palmerston Style (theme-adeline) - Yellow Curve & Modern Agency */
+    .theme-adeline .cvp { background: #FFFFFF !important; display: grid !important; grid-template-columns: 290px 1fr !important; position: relative; }
+    .theme-adeline .cvsb { background: #FFFFFF !important; color: #1E293B !important; border-right: 1.5px solid #F1F5F9; padding: 30px 24px !important; }
+    .lang-en.theme-adeline .cvsb { border-right: none; border-left: 1.5px solid #F1F5F9; }
+    .theme-adeline .phwrap { width: 140px !important; height: 140px !important; border-radius: 50% !important; margin: 0 auto 24px auto !important; box-shadow: 0 0 0 8px #FBBF24, 0 0 0 16px rgba(251, 191, 36, 0.25) !important; background: #0F172A; }
+    .theme-adeline .cvsb .sbt { color: #0F172A !important; font-size: 14px; font-weight: 800; display: flex; align-items: center; gap: 8px; margin-bottom: 12px; border-bottom: 2px solid #FBBF24; padding-bottom: 4px; }
+    .theme-adeline .cvsb .eb { color: #475569 !important; font-size: 13px; }
+    .theme-adeline .hban { background: transparent !important; border: none !important; padding: 10px 0 20px 0 !important; border-bottom: 2px solid #F1F5F9 !important; margin-bottom: 20px; }
+    .theme-adeline .cname { font-size: 32px !important; font-weight: 900 !important; color: #0F172A !important; letter-spacing: -0.5px; }
+    .theme-adeline .ctit { font-size: 14px !important; color: #64748B !important; font-weight: 600 !important; }
+    .theme-adeline .expl .ei { border-right: 2.5px solid #0F172A !important; padding-right: 18px !important; position: relative; margin-bottom: 20px; }
+    .theme-adeline .expl .ei::before { content: ''; position: absolute; right: -6px; top: 6px; width: 10px; height: 10px; border-radius: 50%; background: #FBBF24; box-shadow: 0 0 0 2px #0F172A; }
+    .lang-en.theme-adeline .expl .ei { border-right: none !important; border-left: 2.5px solid #0F172A !important; padding-left: 18px !important; }
+    .lang-en.theme-adeline .expl .ei::before { right: auto; left: -6px; }
+    .theme-adeline .jd { font-weight: 800; color: #0F172A; }
 
     /* 7. Corporate Luxe (theme-corporate) - Deep Navy / Emerald & Gold Accents */
     .theme-corporate .cvsb { background: #0B2545 !important; color: #EEF4F8 !important; border-right: 3px solid #134074; }
@@ -330,22 +338,31 @@
     .theme-corporate .sbt { color: #8DA9C4 !important; border-bottom: 1px solid rgba(255,255,255,.15); padding-bottom: 4px; }
     .theme-corporate .jco { color: #0B2545 !important; font-weight: 800; }
 
-    /* 8. Swiss Compact (theme-swiss) - Information Grid Cards & High Density */
-    .theme-swiss .cvsb { background: #F1F5F9 !important; color: #0F172A !important; border-right: 1.5px solid #CBD5E1; }
-    .lang-en.theme-swiss .cvsb { border-right: none; border-left: 1.5px solid #CBD5E1; }
-    .theme-swiss .cvsb .sbt { color: #0F172A !important; font-weight: 800; }
-    .theme-swiss .cvsb .eb { color: #334155 !important; }
-    .theme-swiss .cvsb .addb { border-color: #94A3B8; color: #475569; }
-    .theme-swiss .hban { background: #FFFFFF !important; border: 2px solid var(--cv-primary) !important; border-radius: 12px !important; box-shadow: 0 2px 8px rgba(0,0,0,.04); }
-    .theme-swiss .expl .ei { background: #F8FAFC !important; border: 1.5px solid #E2E8F0 !important; border-radius: 10px !important; padding: 14px 16px !important; box-shadow: 0 1px 3px rgba(0,0,0,.03); margin-bottom: 12px; }
+    /* 8. Adnan Ackerman Style (theme-ackerman) - Brutalist Boxed Magazine Studio */
+    .theme-ackerman .cvp { background: #FAF8F5 !important; display: grid !important; grid-template-columns: 280px 1fr !important; border: 2px solid #0F172A; }
+    .theme-ackerman .cvsb { background: transparent !important; color: #0F172A !important; border-right: 2px solid #0F172A; padding: 30px 22px !important; }
+    .lang-en.theme-ackerman .cvsb { border-right: none; border-left: 2px solid #0F172A; }
+    .theme-ackerman .phwrap { width: 155px !important; height: 180px !important; border-radius: 4px !important; border: 2px solid #0F172A !important; background: #F59E0B !important; margin: 0 auto 20px auto !important; box-shadow: 5px 5px 0px #0F172A !important; }
+    .theme-ackerman .sbt, .theme-ackerman .stit { color: #0F172A !important; border: 2px solid #0F172A !important; padding: 5px 12px !important; display: inline-block !important; text-transform: uppercase !important; font-size: 13px !important; font-weight: 900 !important; letter-spacing: 1px !important; margin-bottom: 14px !important; background: #FFFFFF; box-shadow: 3px 3px 0px #0F172A; }
+    .theme-ackerman .hban { background: transparent !important; border: none !important; padding: 10px 0 20px 0 !important; }
+    .theme-ackerman .cname { display: inline-block !important; border: 2px solid #0F172A !important; padding: 6px 20px !important; font-size: 28px !important; font-weight: 900 !important; letter-spacing: 2px !important; background: #FFFFFF; box-shadow: 4px 4px 0px #0F172A; margin-bottom: 10px; }
+    .theme-ackerman .ctit { display: inline-block !important; background: #F59E0B !important; color: #0F172A !important; border: 2px solid #0F172A !important; padding: 5px 14px !important; font-size: 12.5px !important; font-weight: 900 !important; text-transform: uppercase; box-shadow: 3px 3px 0px #0F172A; }
+    .theme-ackerman .expl .ei { background: #FFFFFF !important; border: 2px solid #0F172A !important; padding: 14px !important; margin-bottom: 12px !important; box-shadow: 3px 3px 0px #0F172A; }
 
-    /* 9. Modern Timeline (theme-timeline) - Connected Timeline Milestones */
-    .theme-timeline .cvsb { background: #1E293B !important; color: #F8FAFC !important; }
-    .theme-timeline .expl .ei { border-right: 3px solid var(--cv-primary) !important; padding-right: 20px; position: relative; margin-bottom: 18px; }
-    .theme-timeline .expl .ei::before { content: ''; position: absolute; right: -7px; top: 12px; width: 11px; height: 11px; border-radius: 50%; background: var(--cv-primary); border: 2px solid #FFFFFF; box-shadow: 0 0 0 2px var(--cv-primary); }
-    .lang-en.theme-timeline .expl .ei { border-right: none !important; border-left: 3px solid var(--cv-primary) !important; padding-left: 20px; }
-    .lang-en.theme-timeline .expl .ei::before { right: auto; left: -7px; }
-    .theme-timeline .jd { background: rgba(var(--cv-rgb), .12); padding: 3px 10px; border-radius: 50px; font-weight: 700; color: var(--cv-primary); }
+    /* 9. Yonne Steve Style (theme-yonne) - Terracotta Editorial French Fashion */
+    .theme-yonne .cvp { background: #F8F5EE !important; display: grid !important; grid-template-columns: 280px 1fr !important; border-left: 4px solid #C85A32; }
+    .lang-ar.theme-yonne .cvp { border-left: none; border-right: 4px solid #C85A32; }
+    .theme-yonne .cvsb { background: transparent !important; color: #1F2421 !important; padding: 30px 22px !important; border-right: 1px solid #E5DFD5; }
+    .lang-en.theme-yonne .cvsb { border-right: none; border-left: 1px solid #E5DFD5; }
+    .theme-yonne .phwrap { width: 160px !important; height: 200px !important; border-radius: 4px !important; border: 2px solid #1F2421 !important; margin: 0 auto 24px auto !important; box-shadow: 4px 4px 0px rgba(200,90,50,.3); }
+    .theme-yonne .hban { background: #EAE5DC !important; border-radius: 8px !important; padding: 22px 26px !important; border: none !important; margin-bottom: 24px; position: relative; }
+    .theme-yonne .cname { font-family: Georgia, 'Times New Roman', serif !important; font-size: 34px !important; font-weight: 700 !important; color: #C85A32 !important; margin-bottom: 4px; }
+    .theme-yonne .ctit { font-size: 13.5px !important; color: #475569 !important; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; }
+    .theme-yonne .sbt, .theme-yonne .stit { font-family: Georgia, 'Times New Roman', serif !important; color: #C85A32 !important; font-size: 15px !important; font-weight: 700 !important; border-bottom: 2px solid #C85A32; padding-bottom: 4px; margin-bottom: 14px; }
+    .theme-yonne .jd { font-family: Georgia, serif; color: #C85A32; font-weight: 700; }
+    .theme-yonne .jd::before { content: '{ '; }
+    .theme-yonne .jd::after { content: ' }'; }
+    .theme-yonne .expl .ei { border-bottom: 1px dashed #D5CFC5; padding-bottom: 14px; margin-bottom: 14px; }
 
     /* 10. Clean Two-Column (theme-twocolumn) - Minimalist Dual White Columns */
     .theme-twocolumn .cvsb { background: #FFFFFF !important; color: #0F172A !important; border-right: 1.5px solid #E2E8F0; padding: 30px 24px; }
@@ -381,12 +398,67 @@
 
     /* PRINT */
     @page{size:A4 portrait;margin:0mm}
-    @media print{
-      body{background:var(--white)!important;padding:0!important}
-      #lp,.en,.ectl,.phbar,.iact,.addb,.mov{display:none!important}
-      #ep{display:block!important}
-      .cv-wrap{margin:0;padding:0;max-width:100%}
-      .cvp{box-shadow:none!important;border-radius:0!important;width:100%!important}
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+    @media print {
+      *, *::before, *::after {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+        color-adjust: exact !important;
+      }
+      html, body {
+        width: 210mm !important;
+        min-height: 297mm !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #FFFFFF !important;
+        overflow: visible !important;
+      }
+      #lp, .nav, .en, .ectl, .phbar, .iact, .addb, .mov, #atsNotice, .ats-notice-banner {
+        display: none !important;
+      }
+      #ep {
+        display: block !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+      .cv-wrap {
+        padding: 0 !important;
+        margin: 0 !important;
+        max-width: 100% !important;
+        width: 100% !important;
+      }
+      .cvp {
+        width: 210mm !important;
+        min-height: 297mm !important;
+        box-shadow: none !important;
+        border-radius: 0 !important;
+        page-break-after: avoid;
+        page-break-inside: avoid;
+        overflow: hidden !important;
+      }
+      .theme-executive .cvp, .theme-tech .cvp, .theme-corporate .cvp,
+      .theme-adeline .cvp, .theme-ackerman .cvp, .theme-yonne .cvp,
+      .theme-nordic .cvp, .theme-twocolumn .cvp {
+        display: grid !important;
+      }
+      .theme-executive .cvsb, .theme-tech .cvsb, .theme-corporate .cvsb,
+      .theme-adeline .cvsb, .theme-ackerman .cvsb, .theme-yonne .cvsb,
+      .theme-nordic .cvsb, .theme-twocolumn .cvsb {
+        display: flex !important;
+        flex-direction: column !important;
+        flex-wrap: nowrap !important;
+      }
+      .theme-ats .cvp, .theme-harvard .cvp {
+        display: flex !important;
+        flex-direction: column !important;
+      }
+      .theme-ats .cvsb, .theme-harvard .cvsb {
+        display: grid !important;
+        grid-template-columns: 1.2fr 1fr 1fr !important;
+      }
     }
     /* ANIMATIONS */
     .fu{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}
@@ -394,8 +466,8 @@
     /* LANG TRANSITION */
     [data-i18n]{transition:opacity .2s}
     body.switching [data-i18n]{opacity:0}
-    /* RESPONSIVE */
-    @media(max-width:900px){
+    /* RESPONSIVE - SCREEN ONLY SO IT NEVER INTERFERES WITH PRINT */
+    @media screen and (max-width:900px){
       .hero{grid-template-columns:1fr;padding-top:100px}
       .hero-vis{display:none}
       .steps{grid-template-columns:1fr;gap:16px}
@@ -558,13 +630,13 @@
         <div class="tlbl"><span class="tn">🌐 Nordic Header</span><span class="tbdg" style="background:#F0FDF4;color:#16A34A" data-i18n="tpl.new">جديد</span></div>
       </div>
 
-      <!-- 6. Creative Studio -->
-      <div class="tc tpl-item" data-cat="photo" onclick="openEditorWith('theme-creative')">
+      <!-- 6. Adeline Agency -->
+      <div class="tc tpl-item" data-cat="photo" onclick="openEditorWith('theme-adeline')">
         <div class="tp ts">
-          <div class="tsc" style="background:linear-gradient(180deg,#7C3AED,#4F46E5)"><div style="width:42px;height:42px;border-radius:50%;border:2px solid rgba(255,255,255,.4);background:rgba(255,255,255,.2);margin-bottom:10px"></div><div style="display:flex;flex-wrap:wrap;gap:3px"><div style="background:rgba(255,255,255,.25);height:12px;width:30px;border-radius:10px"></div><div style="background:rgba(255,255,255,.25);height:12px;width:36px;border-radius:10px"></div></div></div>
-          <div class="tmc"><div style="background:#F5F3FF;padding:8px;border-radius:10px;border:1.5px solid #7C3AED;margin-bottom:8px"><div class="tb l" style="background:#581C87;width:70%"></div><div class="tb m" style="background:#7C3AED"></div></div><div class="tb" style="background:#7C3AED;width:40%;height:6px"></div><div class="tb w8"></div><div class="tb w5"></div></div>
+          <div class="tsc" style="background:#FFFFFF;border-right:1.5px solid #F1F5F9"><div style="width:42px;height:42px;border-radius:50%;border:3px solid #FBBF24;background:#0F172A;margin-bottom:10px"></div><div class="tb" style="background:#0F172A;width:70%"></div><div class="tb" style="background:#64748B"></div></div>
+          <div class="tmc"><div style="border-bottom:2px solid #F1F5F9;padding-bottom:6px;margin-bottom:8px"><div class="tb l" style="background:#0F172A;width:75%"></div><div class="tb m" style="background:#64748B;width:45%"></div></div><div style="border-right:2px solid #0F172A;padding-right:8px;margin-bottom:6px"><div class="tb" style="background:#FBBF24;width:40%;height:6px"></div><div class="tb w8"></div></div></div>
         </div>
-        <div class="tlbl"><span class="tn">🎨 Creative Studio</span><span class="tbdg" style="background:#FAF5FF;color:#7E22CE">Creative</span></div>
+        <div class="tlbl"><span class="tn">🟡 Adeline Palmerston</span><span class="tbdg" style="background:#FEF3C7;color:#D97706">Agency</span></div>
       </div>
 
       <!-- 7. Corporate Luxe -->
@@ -576,22 +648,22 @@
         <div class="tlbl"><span class="tn">💎 Corporate Luxe</span><span class="tbdg" style="background:#F0FDF4;color:#16A34A" data-i18n="tpl.new">جديد</span></div>
       </div>
 
-      <!-- 8. Swiss Compact -->
-      <div class="tc tpl-item" data-cat="photo" onclick="openEditorWith('theme-swiss')">
-        <div class="tp ts">
-          <div class="tsc" style="background:#F1F5F9;border-right:1px solid #CBD5E1"><div style="width:38px;height:38px;border-radius:6px;background:#CBD5E1;margin-bottom:10px"></div><div class="tb" style="background:#64748B"></div><div class="tb" style="background:#64748B;width:70%"></div></div>
-          <div class="tmc"><div style="border:1.5px solid #E2E8F0;border-radius:6px;padding:6px;margin-bottom:6px"><div class="tb l" style="background:#0F172A"></div></div><div style="background:#F8FAFC;border:1px solid #E2E8F0;border-radius:6px;padding:6px"><div class="tb w8"></div><div class="tb w6"></div></div></div>
+      <!-- 8. Adnan Ackerman -->
+      <div class="tc tpl-item" data-cat="photo" onclick="openEditorWith('theme-ackerman')">
+        <div class="tp ts" style="background:#FAF8F5;border:1.5px solid #0F172A">
+          <div class="tsc" style="background:#FAF8F5;border-right:1.5px solid #0F172A"><div style="width:38px;height:44px;border-radius:2px;border:1.5px solid #0F172A;background:#F59E0B;box-shadow:2px 2px 0px #0F172A;margin-bottom:8px"></div><div style="border:1px solid #0F172A;padding:2px;background:#FFF"><div class="tb s" style="background:#0F172A"></div></div></div>
+          <div class="tmc"><div style="display:flex;flex-direction:column;gap:4px;margin-bottom:8px"><div style="border:1.5px solid #0F172A;padding:3px;background:#FFF;width:60%"><div class="tb l" style="background:#0F172A"></div></div><div style="border:1.5px solid #0F172A;padding:2px;background:#F59E0B;width:45%"><div class="tb s" style="background:#0F172A"></div></div></div><div style="border:1.5px solid #0F172A;padding:4px;background:#FFF"><div class="tb w8"></div></div></div>
         </div>
-        <div class="tlbl"><span class="tn">📐 Swiss Compact</span><span class="tbdg" style="background:#F1F5F9;color:#475569">Compact</span></div>
+        <div class="tlbl"><span class="tn">📦 Adnan Ackerman</span><span class="tbdg" style="background:#FEF3C7;color:#B45309">Brutalist</span></div>
       </div>
 
-      <!-- 9. Timeline Pro -->
-      <div class="tc tpl-item" data-cat="photo" onclick="openEditorWith('theme-timeline')">
-        <div class="tp ts">
-          <div class="tsc" style="background:#1E293B"><div style="width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.2);margin-bottom:10px"></div><div class="tb" style="background:#94A3B8"></div></div>
-          <div class="tmc"><div style="padding:6px 0;margin-bottom:6px"><div class="tb l" style="background:#0F172A"></div></div><div style="border-right:2px solid #2563EB;padding-right:8px;margin-bottom:6px"><div style="background:#EFF6FF;height:12px;width:40px;border-radius:10px;margin-bottom:3px"></div><div class="tb w8"></div></div><div style="border-right:2px solid #2563EB;padding-right:8px"><div style="background:#EFF6FF;height:12px;width:40px;border-radius:10px;margin-bottom:3px"></div><div class="tb w6"></div></div></div>
+      <!-- 9. Yonne Steve -->
+      <div class="tc tpl-item" data-cat="photo" onclick="openEditorWith('theme-yonne')">
+        <div class="tp ts" style="background:#F8F5EE;border-left:3px solid #C85A32">
+          <div class="tsc" style="background:#F8F5EE;border-right:1px solid #E5DFD5"><div style="width:38px;height:48px;border-radius:2px;border:1px solid #1F2421;background:#EAE5DC;margin-bottom:8px"></div><div class="tb s" style="background:#C85A32"></div></div>
+          <div class="tmc"><div style="background:#EAE5DC;border-radius:4px;padding:6px;margin-bottom:8px"><div class="tb l" style="background:#C85A32;width:70%"></div><div class="tb s" style="background:#64748B"></div></div><div style="border-bottom:1px dashed #D5CFC5;padding-bottom:4px"><div class="tb" style="background:#C85A32;width:40%;height:5px"></div><div class="tb w8"></div></div></div>
         </div>
-        <div class="tlbl"><span class="tn">⏳ Timeline Pro</span><span class="tbdg" style="background:#F0FDF4;color:#16A34A" data-i18n="tpl.new">جديد</span></div>
+        <div class="tlbl"><span class="tn">🏛️ Yonne Steve</span><span class="tbdg" style="background:#FFF1F2;color:#BE123C">Editorial</span></div>
       </div>
 
       <!-- 10. Clean Two-Column -->
@@ -715,10 +787,10 @@
       <button class="cp" id="bT3" onclick="sTheme('theme-tech',this)">⚡ Silicon Tech</button>
       <button class="cp" id="bT4" onclick="sTheme('theme-harvard',this)">🏛️ Harvard <span class="tpl-pill-nophoto" data-i18n="tpl.nophoto">بدون صورة</span></button>
       <button class="cp" id="bT5" onclick="sTheme('theme-nordic',this)">🌐 Nordic Header</button>
-      <button class="cp" id="bT6" onclick="sTheme('theme-creative',this)">🎨 Creative</button>
+      <button class="cp" id="bT6" onclick="sTheme('theme-adeline',this)">🟡 Adeline (Creative)</button>
       <button class="cp" id="bT7" onclick="sTheme('theme-corporate',this)">💎 Corporate</button>
-      <button class="cp" id="bT8" onclick="sTheme('theme-swiss',this)">📐 Swiss</button>
-      <button class="cp" id="bT9" onclick="sTheme('theme-timeline',this)">⏳ Timeline</button>
+      <button class="cp" id="bT8" onclick="sTheme('theme-ackerman',this)">📦 Ackerman (Studio)</button>
+      <button class="cp" id="bT9" onclick="sTheme('theme-yonne',this)">🏛️ Yonne (Editorial)</button>
       <button class="cp" id="bT10" onclick="sTheme('theme-twocolumn',this)">⚖️ Clean Dual</button>
     </div>
     <div class="clrp">
@@ -1110,8 +1182,8 @@ function openEditorWith(t) {
   openEditor();
   const m = {
     'theme-executive':'bT1', 'theme-ats':'bT2', 'theme-tech':'bT3', 'theme-harvard':'bT4',
-    'theme-nordic':'bT5', 'theme-creative':'bT6', 'theme-corporate':'bT7', 'theme-swiss':'bT8',
-    'theme-timeline':'bT9', 'theme-twocolumn':'bT10'
+    'theme-nordic':'bT5', 'theme-adeline':'bT6', 'theme-corporate':'bT7', 'theme-ackerman':'bT8',
+    'theme-yonne':'bT9', 'theme-twocolumn':'bT10'
   };
   sTheme(t, document.getElementById(m[t]));
 }
@@ -1123,8 +1195,8 @@ function goHome() {
 // EDITOR CONTROLS
 const allThemes = [
   'theme-executive', 'theme-ats', 'theme-tech', 'theme-harvard',
-  'theme-nordic', 'theme-creative', 'theme-corporate', 'theme-swiss',
-  'theme-timeline', 'theme-twocolumn'
+  'theme-nordic', 'theme-adeline', 'theme-corporate', 'theme-ackerman',
+  'theme-yonne', 'theme-twocolumn'
 ];
 
 function sTheme(t, b) {
@@ -1136,8 +1208,8 @@ function sTheme(t, b) {
   } else {
     const tMap = {
       'theme-executive':'bT1', 'theme-ats':'bT2', 'theme-tech':'bT3', 'theme-harvard':'bT4',
-      'theme-nordic':'bT5', 'theme-creative':'bT6', 'theme-corporate':'bT7', 'theme-swiss':'bT8',
-      'theme-timeline':'bT9', 'theme-twocolumn':'bT10'
+      'theme-nordic':'bT5', 'theme-adeline':'bT6', 'theme-corporate':'bT7', 'theme-ackerman':'bT8',
+      'theme-yonne':'bT9', 'theme-twocolumn':'bT10'
     };
     const btn = document.getElementById(tMap[t]);
     if (btn) btn.classList.add('active');
