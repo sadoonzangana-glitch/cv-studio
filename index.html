@@ -263,21 +263,104 @@
     .lang-ar .buls{padding-right:16px} .lang-en .buls{padding-left:16px}
 
     /* CV THEMES */
-    .theme-tech .cvsb{background:#0D1117}
-    .theme-tech .stit{color:#22D3EE;border-bottom-color:rgba(34,211,238,.2)}
-    .theme-tech .ctit,.theme-tech .jco{color:#22D3EE}
-    .theme-tech .hban{background:rgba(34,211,238,.05);border-color:#22D3EE}
-    .theme-corporate .cvsb{background:var(--cv-primary)}
-    .theme-corporate .sbt{color:rgba(255,255,255,.6)}
-    .theme-dark .cvp,.theme-dark .cvm{background:#0B1120}
-    .theme-dark .hban{background:#1E293B}
-    .theme-dark .cname,.theme-dark .jr{color:#F8FAFC}
-    .theme-dark .buls{color:#94A3B8}
-    .theme-dark .jd{background:#1E293B;border-color:#334155;color:#64748B}
-    .theme-dark .stit{border-bottom-color:#1E293B}
-    .theme-creative .cvsb{background:linear-gradient(180deg,#7C3AED 0%,#4F46E5 100%)}
-    .theme-creative .stit,.theme-creative .ctit,.theme-creative .jco{color:var(--purple)}
-    .theme-creative .hban{background:var(--purple-soft);border-color:var(--purple)}
+    
+    /* ========== 10 PROFESSIONAL DISTINCT THEMES ========== */
+    
+    /* 1. Executive Pro (theme-executive) - Dark Sidebar, Classic Prestige */
+    .theme-executive .cvsb { background: #0F172A; color: #F8FAFC; }
+    .theme-executive .hban { background: rgba(var(--cv-rgb), .06); border-right: 5px solid var(--cv-primary); }
+    .lang-en.theme-executive .hban { border-right: none; border-left: 5px solid var(--cv-primary); }
+
+    /* 2. ATS Clean (theme-ats) - NO PHOTO, Single Column, Pure ATS Friendly */
+    .theme-ats .phwrap { display: none !important; }
+    .theme-ats .cvp { display: flex !important; flex-direction: column !important; max-width: 850px; margin: 0 auto; min-height: 1120px; }
+    .theme-ats .cvm { order: 1 !important; padding: 32px 42px 12px 42px !important; }
+    .theme-ats .hban { background: transparent !important; border: none !important; border-bottom: 2px solid var(--cv-primary) !important; border-radius: 0 !important; text-align: center !important; padding: 10px 0 20px 0 !important; margin-bottom: 20px; }
+    .theme-ats .ccon { justify-content: center !important; gap: 12px; }
+    .theme-ats .stit { border-bottom: 1.5px solid var(--slate-200); padding-bottom: 6px; }
+    .theme-ats .cvsb { order: 2 !important; background: transparent !important; color: var(--slate-800) !important; padding: 18px 42px 35px 42px !important; border-top: 2px solid var(--slate-200); border-bottom: none !important; display: grid !important; grid-template-columns: 1.2fr 1fr 1fr; gap: 24px; }
+    .theme-ats .cvsb .sbt { color: var(--cv-primary) !important; font-size: 13.5px; font-weight: 800; border-bottom: 2px solid var(--cv-primary); padding-bottom: 4px; margin-bottom: 10px; }
+    .theme-ats .cvsb .eb { color: var(--slate-700) !important; font-size: 13px; }
+    .theme-ats .cvsb .addb { border-color: var(--slate-300); color: var(--slate-600); }
+
+    /* 3. Silicon Tech (theme-tech) - Terminal & Code Badges, Timeline Accents */
+    .theme-tech .cvsb { background: #0D1117 !important; color: #C9D1D9 !important; }
+    .theme-tech .ctit, .theme-tech .jco { color: #22D3EE !important; }
+    .theme-tech .hban { background: rgba(34, 211, 238, .06) !important; border-color: #22D3EE !important; border-radius: 8px; }
+    .theme-tech #skillsList .eb { display: inline-block; background: rgba(34, 211, 238, .12); color: #22D3EE !important; border: 1px solid rgba(34, 211, 238, .3); border-radius: 6px; padding: 3px 8px; font-size: 12px; margin: 2px 0; }
+    .lang-ar.theme-tech .expl .ei { border-right: 2.5px solid #22D3EE !important; padding-right: 16px; margin-right: 4px; }
+    .lang-en.theme-tech .expl .ei { border-right: none !important; border-left: 2.5px solid #22D3EE !important; padding-left: 16px; margin-left: 4px; }
+
+    /* 4. Harvard Classic (theme-harvard) - NO PHOTO, Traditional Academic & Legal */
+    .theme-harvard .phwrap { display: none !important; }
+    .theme-harvard .cvp { display: flex !important; flex-direction: column !important; max-width: 850px; margin: 0 auto; min-height: 1120px; font-family: 'Times New Roman', Georgia, 'Cairo', serif !important; }
+    .theme-harvard .cvm { order: 1 !important; padding: 32px 42px 12px 42px !important; }
+    .theme-harvard .hban { background: transparent !important; border: none !important; text-align: center !important; border-bottom: 3px double #0F172A !important; border-radius: 0 !important; padding: 10px 0 18px 0 !important; margin-bottom: 20px; }
+    .theme-harvard .cname { font-family: Georgia, 'Times New Roman', serif !important; font-size: 32px; letter-spacing: 1px; }
+    .theme-harvard .ccon { justify-content: center !important; font-family: 'Cairo', 'Plus Jakarta Sans', sans-serif; font-size: 12.5px; gap: 12px; }
+    .theme-harvard .stit { border-bottom: 1px solid #0F172A; padding-bottom: 4px; font-family: Georgia, serif; text-transform: uppercase; letter-spacing: .5px; }
+    .theme-harvard .cvsb { order: 2 !important; background: transparent !important; color: #0F172A !important; padding: 18px 42px 35px 42px !important; border-top: 2px double #0F172A; border-bottom: none !important; display: grid !important; grid-template-columns: 1.2fr 1fr 1fr; gap: 24px; }
+    .theme-harvard .cvsb .sbt { color: #0F172A !important; text-transform: uppercase; letter-spacing: 1px; font-size: 13.5px; font-weight: 800; border-bottom: 1px solid #475569; padding-bottom: 4px; margin-bottom: 10px; }
+    .theme-harvard .cvsb .eb { color: #1E293B !important; font-size: 13px; }
+
+    /* 5. Nordic Header (theme-nordic) - Full Width Top Banner with 2 Columns below */
+    .theme-nordic .hban { background: var(--cv-primary) !important; color: #FFFFFF !important; border-radius: 12px !important; padding: 26px 30px !important; border: none !important; box-shadow: 0 4px 16px rgba(var(--cv-rgb), .25); margin-bottom: 18px; }
+    .theme-nordic .hban .cname { color: #FFFFFF !important; }
+    .theme-nordic .hban .ctit { color: rgba(255,255,255,.9) !important; }
+    .theme-nordic .hban .ccon { color: rgba(255,255,255,.8) !important; }
+    .theme-nordic .cvsb { background: #F8FAFC !important; color: #0F172A !important; border-right: 1.5px solid #E2E8F0; }
+    .lang-en.theme-nordic .cvsb { border-right: none; border-left: 1.5px solid #E2E8F0; }
+    .theme-nordic .cvsb .sbt { color: var(--cv-primary) !important; border-bottom: 2px solid rgba(var(--cv-rgb), .2); padding-bottom: 4px; }
+    .theme-nordic .cvsb .eb { color: #334155 !important; }
+    .theme-nordic .cvsb .addb { border-color: #CBD5E1; color: #64748B; }
+
+    /* 6. Creative Portfolio (theme-creative) - Modern Gradient & Pill Badges */
+    .theme-creative .cvsb { background: linear-gradient(180deg, #7C3AED 0%, #4F46E5 100%) !important; color: #FFFFFF !important; }
+    .theme-creative .phwrap { border-radius: 50% !important; box-shadow: 0 0 0 4px rgba(255,255,255,.3); }
+    .theme-creative .hban { background: var(--purple-soft) !important; border: 2px solid var(--purple) !important; border-radius: 16px !important; }
+    .theme-creative .cname { color: #581C87 !important; }
+    .theme-creative .ctit { color: var(--purple) !important; font-weight: 800; }
+    .theme-creative #skillsList .eb { background: rgba(255,255,255,.18); border-radius: 20px; padding: 4px 10px; margin: 3px 0; }
+
+    /* 7. Corporate Luxe (theme-corporate) - Deep Navy / Emerald & Gold Accents */
+    .theme-corporate .cvsb { background: #0B2545 !important; color: #EEF4F8 !important; border-right: 3px solid #134074; }
+    .lang-en.theme-corporate .cvsb { border-right: none; border-left: 3px solid #134074; }
+    .theme-corporate .hban { background: #EEF4F8 !important; border-right: 6px solid #0B2545 !important; }
+    .lang-en.theme-corporate .hban { border-right: none; border-left: 6px solid #0B2545 !important; }
+    .theme-corporate .sbt { color: #8DA9C4 !important; border-bottom: 1px solid rgba(255,255,255,.15); padding-bottom: 4px; }
+    .theme-corporate .jco { color: #0B2545 !important; font-weight: 800; }
+
+    /* 8. Swiss Compact (theme-swiss) - Information Grid Cards & High Density */
+    .theme-swiss .cvsb { background: #F1F5F9 !important; color: #0F172A !important; border-right: 1.5px solid #CBD5E1; }
+    .lang-en.theme-swiss .cvsb { border-right: none; border-left: 1.5px solid #CBD5E1; }
+    .theme-swiss .cvsb .sbt { color: #0F172A !important; font-weight: 800; }
+    .theme-swiss .cvsb .eb { color: #334155 !important; }
+    .theme-swiss .cvsb .addb { border-color: #94A3B8; color: #475569; }
+    .theme-swiss .hban { background: #FFFFFF !important; border: 2px solid var(--cv-primary) !important; border-radius: 12px !important; box-shadow: 0 2px 8px rgba(0,0,0,.04); }
+    .theme-swiss .expl .ei { background: #F8FAFC !important; border: 1.5px solid #E2E8F0 !important; border-radius: 10px !important; padding: 14px 16px !important; box-shadow: 0 1px 3px rgba(0,0,0,.03); margin-bottom: 12px; }
+
+    /* 9. Modern Timeline (theme-timeline) - Connected Timeline Milestones */
+    .theme-timeline .cvsb { background: #1E293B !important; color: #F8FAFC !important; }
+    .theme-timeline .expl .ei { border-right: 3px solid var(--cv-primary) !important; padding-right: 20px; position: relative; margin-bottom: 18px; }
+    .theme-timeline .expl .ei::before { content: ''; position: absolute; right: -7px; top: 12px; width: 11px; height: 11px; border-radius: 50%; background: var(--cv-primary); border: 2px solid #FFFFFF; box-shadow: 0 0 0 2px var(--cv-primary); }
+    .lang-en.theme-timeline .expl .ei { border-right: none !important; border-left: 3px solid var(--cv-primary) !important; padding-left: 20px; }
+    .lang-en.theme-timeline .expl .ei::before { right: auto; left: -7px; }
+    .theme-timeline .jd { background: rgba(var(--cv-rgb), .12); padding: 3px 10px; border-radius: 50px; font-weight: 700; color: var(--cv-primary); }
+
+    /* 10. Clean Two-Column (theme-twocolumn) - Minimalist Dual White Columns */
+    .theme-twocolumn .cvsb { background: #FFFFFF !important; color: #0F172A !important; border-right: 1.5px solid #E2E8F0; padding: 30px 24px; }
+    .lang-en.theme-twocolumn .cvsb { border-right: none; border-left: 1.5px solid #E2E8F0; }
+    .theme-twocolumn .cvsb .sbt { color: var(--cv-primary) !important; border-bottom: 2px solid rgba(var(--cv-rgb), .2); padding-bottom: 4px; }
+    .theme-twocolumn .cvsb .eb { color: #334155 !important; }
+    .theme-twocolumn .cvsb .addb { border-color: #CBD5E1; color: #64748B; }
+    .theme-twocolumn .hban { background: transparent !important; border: none !important; border-bottom: 2px solid #E2E8F0 !important; border-radius: 0 !important; padding: 10px 0 20px 0 !important; }
+    .theme-twocolumn .stit { border-bottom: 1.5px solid #E2E8F0; padding-bottom: 6px; }
+
+    /* ATS Notice Banner */
+    .ats-notice-banner { background: #FEF3C7; border: 1.5px solid #FCD34D; color: #92400E; padding: 10px 18px; border-radius: 8px; font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 8px; margin: 10px 0 16px 0; }
+    .tpl-pill-nophoto { background: #FEF2F2; color: #DC2626; border: 1px solid #FECACA; font-size: 10.5px; padding: 2px 7px; border-radius: 20px; font-weight: 700; margin-left: 4px; }
+    .lang-en .tpl-pill-nophoto { margin-left: 0; margin-right: 4px; }
+
 
     /* AI MODAL */
     .mov{position:fixed;inset:0;background:rgba(15,23,42,.65);backdrop-filter:blur(6px);z-index:1000;display:none;align-items:center;justify-content:center;padding:20px}
@@ -415,19 +498,116 @@
   <!-- TEMPLATES -->
   <section class="sec tpl-sec" id="sec-tpl">
     <div class="stag" data-i18n="tpl.tag">القوالب</div>
-    <h2 class="sh2" data-i18n="tpl.h2">قوالب مصممة لتبهر</h2>
-    <p class="ssub" data-i18n="tpl.sub">كل قالب مختبر مع مسؤولي التوظيف.</p>
-    <div class="tpl-scroll">
-      <div class="tc" onclick="openEditorWith('theme-executive')"><div class="tp ts"><div class="tsc" style="background:#0f172a"><div style="width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.15);margin-bottom:12px"></div><div class="tb" style="background:rgba(255,255,255,.4);width:80%"></div><div class="tb" style="background:rgba(255,255,255,.2);width:60%"></div><div style="border-bottom:1px solid rgba(255,255,255,.1);margin:10px 0"></div><div class="tb" style="background:rgba(255,255,255,.2)"></div><div class="tb" style="background:rgba(255,255,255,.2);width:70%"></div></div><div class="tmc" style="color:#1e3a8a"><div style="background:rgba(30,58,138,.08);padding:10px;border-radius:6px;border-right:4px solid #1e3a8a;margin-bottom:12px"><div class="tb l" style="background:#0f172a;width:75%"></div><div class="tb m" style="background:#1e3a8a"></div></div><div class="tb" style="background:#1e3a8a;width:40%;height:7px;margin-bottom:8px"></div><div class="tb w8"></div><div class="tb w6"></div><div class="tsp"></div><div class="tb" style="background:#1e3a8a;width:40%;height:7px;margin-bottom:8px"></div><div class="tb w8"></div><div class="tb w4"></div></div></div><div class="tlbl"><span class="tn">Executive</span><span class="tbg fr" data-i18n="tpl.free">مجاني</span></div></div>
-      <div class="tc" onclick="openEditorWith('theme-tech')"><div class="tp ts"><div class="tsc" style="background:#0D1117"><div style="width:46px;height:46px;border-radius:50%;background:rgba(34,211,238,.2);margin-bottom:12px"></div><div class="tb" style="background:rgba(34,211,238,.5);width:80%"></div><div class="tb" style="background:rgba(34,211,238,.25);width:60%"></div><div style="border-bottom:1px solid rgba(34,211,238,.15);margin:10px 0"></div><div class="tb" style="background:rgba(34,211,238,.25)"></div><div class="tb" style="background:rgba(34,211,238,.25);width:70%"></div></div><div class="tmc" style="background:#0B1120;color:#22D3EE"><div style="background:rgba(34,211,238,.08);padding:10px;border-radius:6px;border-right:4px solid #22D3EE;margin-bottom:12px"><div class="tb l" style="background:#F8FAFC;opacity:.7;width:75%"></div><div class="tb m" style="background:#22D3EE"></div></div><div class="tb" style="background:#22D3EE;width:35%;height:6px;margin-bottom:8px"></div><div class="tb" style="background:rgba(248,250,252,.15)"></div><div class="tb" style="background:rgba(248,250,252,.15);width:80%"></div></div></div><div class="tlbl"><span class="tn">Silicon Tech</span><span class="tbg fr" data-i18n="tpl.free">مجاني</span></div></div>
-      <div class="tc" onclick="openEditorWith('theme-corporate')"><div class="tp tt" style="color:#1e3a8a"><div style="background:#1e3a8a;padding:16px;display:flex;align-items:center;gap:10px"><div style="width:48px;height:48px;border-radius:10px;background:rgba(255,255,255,.25);flex-shrink:0"></div><div style="flex:1"><div class="tb l" style="background:rgba(255,255,255,.7);width:70%"></div><div class="tb m" style="background:rgba(255,255,255,.4)"></div></div></div><div style="padding:14px"><div class="tb" style="background:#1e3a8a;width:35%;height:6px;margin-bottom:8px"></div><div class="tb w8"></div><div class="tb w6"></div><div class="tsp"></div><div class="tb" style="background:#1e3a8a;width:35%;height:6px;margin-bottom:8px"></div><div class="tb w8"></div><div class="tb w4"></div></div></div><div class="tlbl"><span class="tn">Corporate</span><span class="tbg fr" data-i18n="tpl.free">مجاني</span></div></div>
-      <div class="tc" onclick="openEditorWith('theme-dark')"><div class="tp ts"><div class="tsc" style="background:#0f172a"><div style="width:46px;height:46px;border-radius:50%;background:rgba(99,102,241,.3);margin-bottom:12px"></div><div class="tb" style="background:rgba(99,102,241,.5);width:80%"></div><div class="tb" style="background:rgba(99,102,241,.3);width:60%"></div><div style="border-bottom:1px solid rgba(99,102,241,.2);margin:10px 0"></div><div class="tb" style="background:rgba(99,102,241,.3)"></div><div class="tb" style="background:rgba(99,102,241,.3);width:70%"></div></div><div class="tmc" style="background:#0b1120;color:#6366F1"><div style="background:#1E293B;padding:10px;border-radius:6px;margin-bottom:12px"><div class="tb l" style="background:rgba(248,250,252,.8);width:75%"></div><div class="tb m" style="background:rgba(99,102,241,.5)"></div></div><div class="tb" style="background:#6366F1;width:35%;height:6px;margin-bottom:8px"></div><div class="tb" style="background:rgba(248,250,252,.12)"></div><div class="tb" style="background:rgba(248,250,252,.12);width:75%"></div></div></div><div class="tlbl"><span class="tn">Dark Mode</span><span class="tbg fr" data-i18n="tpl.free">مجاني</span></div></div>
-      <div class="tc" onclick="openEditorWith('theme-creative')"><div class="tp ts"><div class="tsc" style="background:linear-gradient(180deg,#7C3AED,#4F46E5)"><div style="width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.2);margin-bottom:12px"></div><div class="tb" style="background:rgba(255,255,255,.5);width:80%"></div><div class="tb" style="background:rgba(255,255,255,.3);width:60%"></div><div style="border-bottom:1px solid rgba(255,255,255,.15);margin:10px 0"></div><div class="tb" style="background:rgba(255,255,255,.3)"></div><div class="tb" style="background:rgba(255,255,255,.3);width:70%"></div></div><div class="tmc" style="color:#7C3AED"><div style="background:rgba(124,58,237,.08);padding:10px;border-radius:6px;border-right:4px solid #7C3AED;margin-bottom:12px"><div class="tb l" style="background:#0f172a;width:75%"></div><div class="tb m" style="background:#7C3AED"></div></div><div class="tb" style="background:#7C3AED;width:35%;height:6px;margin-bottom:8px"></div><div class="tb w8"></div><div class="tb w6"></div></div></div><div class="tlbl"><span class="tn">Creative</span><span class="tbg pr" data-i18n="tpl.premium">مميز</span></div></div>
+    <h2 class="sh2" data-i18n="tpl.h2">10 قوالب احترافية مصممة لتبهر مسؤولي التوظيف</h2>
+    <p class="ssub" data-i18n="tpl.sub">مختبرة ومعتمدة من خبراء التوظيف وأنظمة الفرز الآلي ATS.</p>
+    
+    <!-- GALLERY CATEGORY FILTERS -->
+    <div style="display:flex;justify-content:center;gap:10px;margin-bottom:28px;flex-wrap:wrap">
+      <button class="cp active" onclick="filterTpls('all',this)" data-i18n="tpl.filter.all">🌟 الكل (10)</button>
+      <button class="cp" onclick="filterTpls('photo',this)" data-i18n="tpl.filter.photo">📸 مع صورة (8)</button>
+      <button class="cp" onclick="filterTpls('nophoto',this)" data-i18n="tpl.filter.nophoto">🚫 بدون صورة - ATS (2)</button>
     </div>
-    <div style="text-align:center;margin-top:36px"><button class="btn-hero" onclick="openEditor()" style="margin:0 auto" data-i18n="tpl.btn">🚀 جرب القوالب مجاناً</button></div>
-  </section>
 
-  <!-- FEATURES -->
+    <div class="tpl-scroll" id="tplGrid">
+      <!-- 1. Executive Pro -->
+      <div class="tc tpl-item" data-cat="photo" onclick="openEditorWith('theme-executive')">
+        <div class="tp ts">
+          <div class="tsc" style="background:#0F172A"><div style="width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.2);margin-bottom:10px"></div><div class="tb" style="background:rgba(255,255,255,.5);width:80%"></div><div class="tb" style="background:rgba(255,255,255,.3);width:60%"></div><div style="border-bottom:1px solid rgba(255,255,255,.1);margin:8px 0"></div><div class="tb" style="background:rgba(255,255,255,.3)"></div><div class="tb" style="background:rgba(255,255,255,.3);width:70%"></div></div>
+          <div class="tmc"><div style="background:rgba(30,58,138,.08);padding:8px;border-radius:6px;border-right:4px solid #1E3A8A;margin-bottom:10px"><div class="tb l" style="background:#0F172A;width:70%"></div><div class="tb m" style="background:#1E3A8A"></div></div><div class="tb" style="background:#1E3A8A;width:40%;height:6px;margin-bottom:6px"></div><div class="tb w8"></div><div class="tb w6"></div><div class="tsp"></div><div class="tb" style="background:#1E3A8A;width:40%;height:6px;margin-bottom:6px"></div><div class="tb w8"></div></div>
+        </div>
+        <div class="tlbl"><span class="tn">👔 Executive Pro</span><span class="tbdg" style="background:#EFF6FF;color:#1D4ED8" data-i18n="tpl.pop">الأكثر طلباً</span></div>
+      </div>
+
+      <!-- 2. ATS Clean (No Photo) -->
+      <div class="tc tpl-item" data-cat="nophoto" onclick="openEditorWith('theme-ats')">
+        <div class="tp" style="background:#FFFFFF;padding:16px;display:flex;flex-direction:column;gap:8px">
+          <div style="text-align:center;border-bottom:2px solid #2563EB;padding-bottom:8px"><div class="tb l" style="background:#0F172A;width:60%;margin:0 auto 4px auto"></div><div class="tb m" style="background:#2563EB;width:40%;margin:0 auto 6px auto"></div><div class="tb s" style="background:#94A3B8;width:75%;margin:0 auto"></div></div>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;padding-bottom:6px;border-bottom:1px solid #E2E8F0"><div class="tb" style="background:#64748B"></div><div class="tb" style="background:#64748B"></div><div class="tb" style="background:#64748B"></div></div>
+          <div class="tb" style="background:#2563EB;width:35%;height:6px"></div><div class="tb w8"></div><div class="tb w6"></div>
+          <div class="tsp"></div><div class="tb" style="background:#2563EB;width:35%;height:6px"></div><div class="tb w8"></div><div class="tb w5"></div>
+        </div>
+        <div class="tlbl"><span class="tn">📄 ATS Clean</span><span class="tbdg" style="background:#FEF2F2;color:#DC2626" data-i18n="tpl.nophoto">بدون صورة</span></div>
+      </div>
+
+      <!-- 3. Silicon Tech -->
+      <div class="tc tpl-item" data-cat="photo" onclick="openEditorWith('theme-tech')">
+        <div class="tp ts">
+          <div class="tsc" style="background:#0D1117"><div style="width:42px;height:42px;border-radius:50%;background:#22D3EE;opacity:.25;margin-bottom:10px"></div><div style="display:flex;flex-wrap:wrap;gap:3px"><div style="background:rgba(34,211,238,.2);height:12px;width:28px;border-radius:3px"></div><div style="background:rgba(34,211,238,.2);height:12px;width:34px;border-radius:3px"></div><div style="background:rgba(34,211,238,.2);height:12px;width:24px;border-radius:3px"></div></div></div>
+          <div class="tmc"><div style="background:rgba(34,211,238,.07);padding:8px;border-radius:6px;border-right:3px solid #22D3EE;margin-bottom:8px"><div class="tb l" style="background:#0F172A;width:75%"></div><div class="tb m" style="background:#22D3EE"></div></div><div style="border-right:2px solid #22D3EE;padding-right:8px;margin-bottom:6px"><div class="tb" style="background:#0F172A;width:50%"></div><div class="tb w8"></div></div><div style="border-right:2px solid #22D3EE;padding-right:8px"><div class="tb" style="background:#0F172A;width:50%"></div><div class="tb w6"></div></div></div>
+        </div>
+        <div class="tlbl"><span class="tn">⚡ Silicon Tech</span><span class="tbdg" style="background:#ECFEFF;color:#0891B2">IT & Tech</span></div>
+      </div>
+
+      <!-- 4. Harvard Classic (No Photo) -->
+      <div class="tc tpl-item" data-cat="nophoto" onclick="openEditorWith('theme-harvard')">
+        <div class="tp" style="background:#FAFAFA;padding:16px;display:flex;flex-direction:column;gap:8px;border:1px solid #E2E8F0">
+          <div style="text-align:center;border-bottom:3px double #0F172A;padding-bottom:8px"><div class="tb l" style="background:#0F172A;width:55%;height:9px;margin:0 auto 4px auto"></div><div class="tb s" style="background:#475569;width:70%;margin:0 auto"></div></div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;border-bottom:1px solid #CBD5E1;padding-bottom:6px"><div class="tb" style="background:#334155"></div><div class="tb" style="background:#334155"></div></div>
+          <div class="tb" style="background:#0F172A;width:40%;height:6px"></div><div class="tb w8"></div><div class="tb w6"></div>
+          <div class="tsp"></div><div class="tb" style="background:#0F172A;width:40%;height:6px"></div><div class="tb w7"></div>
+        </div>
+        <div class="tlbl"><span class="tn">🏛️ Harvard Classic</span><span class="tbdg" style="background:#FEF2F2;color:#DC2626" data-i18n="tpl.nophoto">بدون صورة</span></div>
+      </div>
+
+      <!-- 5. Nordic Header -->
+      <div class="tc tpl-item" data-cat="photo" onclick="openEditorWith('theme-nordic')">
+        <div class="tp" style="background:#FFFFFF;display:flex;flex-direction:column">
+          <div style="background:#2563EB;padding:12px;display:flex;align-items:center;gap:8px"><div style="width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.3)"></div><div style="flex:1"><div class="tb l" style="background:#FFFFFF;width:60%"></div><div class="tb s" style="background:rgba(255,255,255,.6);width:40%"></div></div></div>
+          <div style="display:grid;grid-template-columns:35% 65%;flex:1;padding:10px;gap:8px"><div style="background:#F8FAFC;padding:6px;border-radius:4px"><div class="tb" style="background:#2563EB;width:60%"></div><div class="tb s" style="background:#94A3B8"></div><div class="tb s" style="background:#94A3B8"></div></div><div><div class="tb" style="background:#2563EB;width:50%"></div><div class="tb w8"></div><div class="tb w6"></div></div></div>
+        </div>
+        <div class="tlbl"><span class="tn">🌐 Nordic Header</span><span class="tbdg" style="background:#F0FDF4;color:#16A34A" data-i18n="tpl.new">جديد</span></div>
+      </div>
+
+      <!-- 6. Creative Studio -->
+      <div class="tc tpl-item" data-cat="photo" onclick="openEditorWith('theme-creative')">
+        <div class="tp ts">
+          <div class="tsc" style="background:linear-gradient(180deg,#7C3AED,#4F46E5)"><div style="width:42px;height:42px;border-radius:50%;border:2px solid rgba(255,255,255,.4);background:rgba(255,255,255,.2);margin-bottom:10px"></div><div style="display:flex;flex-wrap:wrap;gap:3px"><div style="background:rgba(255,255,255,.25);height:12px;width:30px;border-radius:10px"></div><div style="background:rgba(255,255,255,.25);height:12px;width:36px;border-radius:10px"></div></div></div>
+          <div class="tmc"><div style="background:#F5F3FF;padding:8px;border-radius:10px;border:1.5px solid #7C3AED;margin-bottom:8px"><div class="tb l" style="background:#581C87;width:70%"></div><div class="tb m" style="background:#7C3AED"></div></div><div class="tb" style="background:#7C3AED;width:40%;height:6px"></div><div class="tb w8"></div><div class="tb w5"></div></div>
+        </div>
+        <div class="tlbl"><span class="tn">🎨 Creative Studio</span><span class="tbdg" style="background:#FAF5FF;color:#7E22CE">Creative</span></div>
+      </div>
+
+      <!-- 7. Corporate Luxe -->
+      <div class="tc tpl-item" data-cat="photo" onclick="openEditorWith('theme-corporate')">
+        <div class="tp ts">
+          <div class="tsc" style="background:#0B2545"><div style="width:42px;height:42px;border-radius:50%;background:rgba(238,244,248,.2);margin-bottom:10px"></div><div class="tb" style="background:#8DA9C4;width:80%"></div><div class="tb" style="background:#8DA9C4;width:60%"></div></div>
+          <div class="tmc"><div style="background:#EEF4F8;padding:8px;border-radius:6px;border-right:4px solid #0B2545;margin-bottom:8px"><div class="tb l" style="background:#0B2545;width:75%"></div><div class="tb m" style="background:#134074"></div></div><div class="tb" style="background:#0B2545;width:40%;height:6px"></div><div class="tb w8"></div></div>
+        </div>
+        <div class="tlbl"><span class="tn">💎 Corporate Luxe</span><span class="tbdg" style="background:#F0FDF4;color:#16A34A" data-i18n="tpl.new">جديد</span></div>
+      </div>
+
+      <!-- 8. Swiss Compact -->
+      <div class="tc tpl-item" data-cat="photo" onclick="openEditorWith('theme-swiss')">
+        <div class="tp ts">
+          <div class="tsc" style="background:#F1F5F9;border-right:1px solid #CBD5E1"><div style="width:38px;height:38px;border-radius:6px;background:#CBD5E1;margin-bottom:10px"></div><div class="tb" style="background:#64748B"></div><div class="tb" style="background:#64748B;width:70%"></div></div>
+          <div class="tmc"><div style="border:1.5px solid #E2E8F0;border-radius:6px;padding:6px;margin-bottom:6px"><div class="tb l" style="background:#0F172A"></div></div><div style="background:#F8FAFC;border:1px solid #E2E8F0;border-radius:6px;padding:6px"><div class="tb w8"></div><div class="tb w6"></div></div></div>
+        </div>
+        <div class="tlbl"><span class="tn">📐 Swiss Compact</span><span class="tbdg" style="background:#F1F5F9;color:#475569">Compact</span></div>
+      </div>
+
+      <!-- 9. Timeline Pro -->
+      <div class="tc tpl-item" data-cat="photo" onclick="openEditorWith('theme-timeline')">
+        <div class="tp ts">
+          <div class="tsc" style="background:#1E293B"><div style="width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.2);margin-bottom:10px"></div><div class="tb" style="background:#94A3B8"></div></div>
+          <div class="tmc"><div style="padding:6px 0;margin-bottom:6px"><div class="tb l" style="background:#0F172A"></div></div><div style="border-right:2px solid #2563EB;padding-right:8px;margin-bottom:6px"><div style="background:#EFF6FF;height:12px;width:40px;border-radius:10px;margin-bottom:3px"></div><div class="tb w8"></div></div><div style="border-right:2px solid #2563EB;padding-right:8px"><div style="background:#EFF6FF;height:12px;width:40px;border-radius:10px;margin-bottom:3px"></div><div class="tb w6"></div></div></div>
+        </div>
+        <div class="tlbl"><span class="tn">⏳ Timeline Pro</span><span class="tbdg" style="background:#F0FDF4;color:#16A34A" data-i18n="tpl.new">جديد</span></div>
+      </div>
+
+      <!-- 10. Clean Two-Column -->
+      <div class="tc tpl-item" data-cat="photo" onclick="openEditorWith('theme-twocolumn')">
+        <div class="tp ts">
+          <div class="tsc" style="background:#FFFFFF;border-right:1px solid #E2E8F0"><div style="width:42px;height:42px;border-radius:50%;background:#E2E8F0;margin-bottom:10px"></div><div class="tb" style="background:#2563EB;width:60%"></div><div class="tb" style="background:#94A3B8"></div></div>
+          <div class="tmc"><div style="border-bottom:1px solid #E2E8F0;padding-bottom:6px;margin-bottom:8px"><div class="tb l" style="background:#0F172A;width:70%"></div></div><div class="tb" style="background:#2563EB;width:40%;height:6px"></div><div class="tb w8"></div><div class="tb w5"></div></div>
+        </div>
+        <div class="tlbl"><span class="tn">⚖️ Clean Dual</span><span class="tbdg" style="background:#F8FAFC;color:#0284C7">Clean</span></div>
+      </div>
+    </div>
+
+    <div style="text-align:center;margin-top:28px">
+      <button class="btn-hero" onclick="openEditor()" data-i18n="tpl.btn">🚀 جرب القوالب مجاناً</button>
+    </div>
+  </section>
   <section class="sec" id="sec-feat">
     <div style="text-align:center;margin-bottom:70px">
       <div class="stag pu" data-i18n="feat.tag">مميزات حصرية</div>
@@ -528,13 +708,18 @@
       <button class="cp active" id="bLAr" onclick="sLang('ar',this)" data-i18n="editor.cv.ar">العربية</button>
       <button class="cp" id="bLEn" onclick="sLang('en',this)" data-i18n="editor.cv.en">English</button>
     </div>
-    <div class="cg">
+    <div class="cg" style="flex-wrap:wrap;max-width:920px;gap:6px">
       <span class="clbl" data-i18n="editor.theme">🎨 القالب:</span>
-      <button class="cp active" id="bT1" onclick="sTheme('theme-executive',this)">Executive</button>
-      <button class="cp" id="bT2" onclick="sTheme('theme-tech',this)">Silicon Tech</button>
-      <button class="cp" id="bT3" onclick="sTheme('theme-corporate',this)">Corporate</button>
-      <button class="cp" id="bT4" onclick="sTheme('theme-dark',this)">Dark</button>
-      <button class="cp" id="bT5" onclick="sTheme('theme-creative',this)">Creative</button>
+      <button class="cp active" id="bT1" onclick="sTheme('theme-executive',this)">👔 Executive</button>
+      <button class="cp" id="bT2" onclick="sTheme('theme-ats',this)">📄 ATS Clean <span class="tpl-pill-nophoto" data-i18n="tpl.nophoto">بدون صورة</span></button>
+      <button class="cp" id="bT3" onclick="sTheme('theme-tech',this)">⚡ Silicon Tech</button>
+      <button class="cp" id="bT4" onclick="sTheme('theme-harvard',this)">🏛️ Harvard <span class="tpl-pill-nophoto" data-i18n="tpl.nophoto">بدون صورة</span></button>
+      <button class="cp" id="bT5" onclick="sTheme('theme-nordic',this)">🌐 Nordic Header</button>
+      <button class="cp" id="bT6" onclick="sTheme('theme-creative',this)">🎨 Creative</button>
+      <button class="cp" id="bT7" onclick="sTheme('theme-corporate',this)">💎 Corporate</button>
+      <button class="cp" id="bT8" onclick="sTheme('theme-swiss',this)">📐 Swiss</button>
+      <button class="cp" id="bT9" onclick="sTheme('theme-timeline',this)">⏳ Timeline</button>
+      <button class="cp" id="bT10" onclick="sTheme('theme-twocolumn',this)">⚖️ Clean Dual</button>
     </div>
     <div class="clrp">
       <div class="cd active" style="background:#1e3a8a" onclick="sClr('#1e3a8a','30,58,138','#0f172a',this)"></div>
@@ -697,7 +882,9 @@ const i18n = {
     "how.s1.num": "١", "how.s1.t": "اختر القالب", "how.s1.d": "اختر من بين 5 قوالب احترافية مصممة لإبهار مسؤولي التوظيف مع ألوان قابلة للتخصيص.",
     "how.s2.num": "٢", "how.s2.t": "أضف معلوماتك", "how.s2.d": "اكتب بياناتك مباشرة أو استخدم المساعد الذكي ليملأ السيرة تلقائياً من نص بسيط تكتبه.",
     "how.s3.num": "٣", "how.s3.t": "حمّل الـ PDF", "how.s3.d": "اضغط زر واحد واحصل على سيرتك كـ PDF احترافي جاهز للإرسال الفوري.",
-    "tpl.tag": "القوالب", "tpl.h2": "قوالب مصممة لتبهر", "tpl.sub": "كل قالب مختبر مع مسؤولي التوظيف.",
+    "tpl.tag": "القوالب", "tpl.h2": "10 قوالب احترافية مصممة لتبهر مسؤولي التوظيف", "tpl.sub": "مختبرة ومعتمدة من خبراء التوظيف وأنظمة الفرز الآلي ATS.",
+    "tpl.filter.all": "🌟 الكل (10)", "tpl.filter.photo": "📸 مع صورة (8)", "tpl.filter.nophoto": "🚫 بدون صورة - ATS (2)",
+    "tpl.pop": "الأكثر طلباً", "tpl.new": "جديد", "tpl.nophoto": "بدون صورة",
     "tpl.free": "مجاني", "tpl.premium": "مميز", "tpl.btn": "🚀 جرب القوالب مجاناً",
     "feat.tag": "مميزات حصرية", "feat.h2": "أدوات تجعل سيرتك تتميز", "feat.sub": "كل ما تحتاجه لإنشاء سيرة ذاتية تفتح لك الأبواب.",
     "feat.f1.tag": "🤖 ذكاء اصطناعي", "feat.f1.h": "المساعد الذكي يكتب عنك",
@@ -765,7 +952,9 @@ const i18n = {
     "how.s1.num": "1", "how.s1.t": "Choose a Template", "how.s1.d": "Pick from 5 professional templates designed to impress recruiters, with customizable colors.",
     "how.s2.num": "2", "how.s2.t": "Add Your Info", "how.s2.d": "Type your details directly or let the AI assistant auto-fill your CV from a simple text you write.",
     "how.s3.num": "3", "how.s3.t": "Download PDF", "how.s3.d": "One click and get your CV as a professional PDF ready to send instantly.",
-    "tpl.tag": "Templates", "tpl.h2": "Templates Designed to Impress", "tpl.sub": "Every template tested with real recruiters.",
+    "tpl.tag": "Templates", "tpl.h2": "10 Professional Templates Designed to Impress Recruiters", "tpl.sub": "Tested and approved by recruitment specialists and ATS scanners.",
+    "tpl.filter.all": "🌟 All (10)", "tpl.filter.photo": "📸 With Photo (8)", "tpl.filter.nophoto": "🚫 No Photo - ATS (2)",
+    "tpl.pop": "Most Popular", "tpl.new": "New", "tpl.nophoto": "No Photo",
     "tpl.free": "Free", "tpl.premium": "Premium", "tpl.btn": "🚀 Try Templates Free",
     "feat.tag": "Exclusive Features", "feat.h2": "Tools That Make Your CV Stand Out", "feat.sub": "Everything you need to create a CV that opens doors.",
     "feat.f1.tag": "🤖 Artificial Intelligence", "feat.f1.h": "AI Assistant Writes For You",
@@ -902,9 +1091,28 @@ function openEditor() {
     sLang('en');
   }
 }
+
+function filterTpls(cat, btn) {
+  document.querySelectorAll('.tpl-sec .cp').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  const items = document.querySelectorAll('#tplGrid .tpl-item');
+  items.forEach(item => {
+    if (cat === 'all') {
+      item.style.display = 'flex';
+    } else {
+      const itemCat = item.getAttribute('data-cat');
+      item.style.display = (itemCat === cat) ? 'flex' : 'none';
+    }
+  });
+}
+
 function openEditorWith(t) {
   openEditor();
-  const m = {'theme-executive':'bT1','theme-tech':'bT2','theme-corporate':'bT3','theme-dark':'bT4','theme-creative':'bT5'};
+  const m = {
+    'theme-executive':'bT1', 'theme-ats':'bT2', 'theme-tech':'bT3', 'theme-harvard':'bT4',
+    'theme-nordic':'bT5', 'theme-creative':'bT6', 'theme-corporate':'bT7', 'theme-swiss':'bT8',
+    'theme-timeline':'bT9', 'theme-twocolumn':'bT10'
+  };
   sTheme(t, document.getElementById(m[t]));
 }
 function goHome() {
@@ -913,11 +1121,52 @@ function goHome() {
   scrollTo(0, 0);
 }
 // EDITOR CONTROLS
+const allThemes = [
+  'theme-executive', 'theme-ats', 'theme-tech', 'theme-harvard',
+  'theme-nordic', 'theme-creative', 'theme-corporate', 'theme-swiss',
+  'theme-timeline', 'theme-twocolumn'
+];
+
 function sTheme(t, b) {
-  document.body.classList.remove('theme-executive','theme-tech','theme-corporate','theme-dark','theme-creative');
+  allThemes.forEach(cls => document.body.classList.remove(cls));
   document.body.classList.add(t);
   document.querySelectorAll('.cp[id^="bT"]').forEach(x => x.classList.remove('active'));
-  if (b) b.classList.add('active');
+  if (b) {
+    b.classList.add('active');
+  } else {
+    const tMap = {
+      'theme-executive':'bT1', 'theme-ats':'bT2', 'theme-tech':'bT3', 'theme-harvard':'bT4',
+      'theme-nordic':'bT5', 'theme-creative':'bT6', 'theme-corporate':'bT7', 'theme-swiss':'bT8',
+      'theme-timeline':'bT9', 'theme-twocolumn':'bT10'
+    };
+    const btn = document.getElementById(tMap[t]);
+    if (btn) btn.classList.add('active');
+  }
+  
+  // Handle No-Photo Templates
+  const isNoPhoto = (t === 'theme-ats' || t === 'theme-harvard');
+  const phBar = document.querySelector('.phbar');
+  let notice = document.getElementById('atsNotice');
+  if (isNoPhoto) {
+    if (phBar) phBar.style.display = 'none';
+    if (!notice) {
+      notice = document.createElement('div');
+      notice.id = 'atsNotice';
+      notice.className = 'ats-notice-banner';
+      notice.innerHTML = siteLang === 'ar' ? 
+        '💡 <strong>قالب معتمد للـ ATS (بدون صورة):</strong> هذا القالب مُصمم لاجتياز أنظمة الفرز الآلي للشركات العالمية بدون إدراج صورة شخصية.' : 
+        '💡 <strong>ATS-Friendly (No Photo):</strong> Designed specifically to maximize compatibility with corporate ATS screening algorithms.';
+      phBar.parentNode.insertBefore(notice, phBar.nextSibling);
+    } else {
+      notice.style.display = 'flex';
+      notice.innerHTML = siteLang === 'ar' ? 
+        '💡 <strong>قالب معتمد للـ ATS (بدون صورة):</strong> هذا القالب مُصمم لاجتياز أنظمة الفرز الآلي للشركات العالمية بدون إدراج صورة شخصية.' : 
+        '💡 <strong>ATS-Friendly (No Photo):</strong> Designed specifically to maximize compatibility with corporate ATS screening algorithms.';
+    }
+  } else {
+    if (phBar) phBar.style.display = 'flex';
+    if (notice) notice.style.display = 'none';
+  }
 }
 // CV language (separate from site language)
 
@@ -1222,6 +1471,9 @@ try {
     openEditor();
     if (isEn) sLang('en');
     else sLang('ar');
+    allThemes.forEach(t => {
+      if (hash.includes(t)) sTheme(t);
+    });
   }
 } catch(e){}
 
