@@ -1549,6 +1549,73 @@ try {
   }
 } catch(e){}
 
+// ===== Auto-save & restore of the CV (localStorage) =====
+(function () {
+  const KEY = 'cvStudioData';
+  const cvp = document.querySelector('.cvp');
+  if (!cvp) return;
+
+  function currentTheme() {
+    const list = (typeof allThemes !== 'undefined') ? allThemes : [];
+    for (const c of list) if (document.body.classList.contains(c)) return c;
+    return '';
+  }
+
+  let badge;
+  function showSaved() {
+    if (!badge) {
+      badge = document.createElement('div');
+      badge.id = 'saveBadge';
+      const side = document.documentElement.dir === 'rtl' ? 'left' : 'right';
+      badge.style.cssText = 'position:fixed;bottom:16px;' + side + ':16px;background:#10B981;color:#fff;padding:6px 14px;border-radius:999px;font:600 12px Cairo,sans-serif;box-shadow:0 4px 14px rgba(16,185,129,.4);z-index:9999;opacity:0;transition:opacity .3s;pointer-events:none';
+      document.body.appendChild(badge);
+    }
+    badge.textContent = (typeof siteLang !== 'undefined' && siteLang === 'en') ? '✓ Saved' : '✓ تم الحفظ';
+    badge.style.opacity = '1';
+    clearTimeout(badge._h);
+    badge._h = setTimeout(() => { badge.style.opacity = '0'; }, 1200);
+  }
+
+  function saveCV() {
+    try {
+      localStorage.setItem(KEY, JSON.stringify({
+        cvp: cvp.innerHTML,
+        theme: currentTheme(),
+        z: (document.getElementById('zR') || {}).value,
+        x: (document.getElementById('xR') || {}).value,
+        y: (document.getElementById('yR') || {}).value,
+        ts: Date.now()
+      }));
+      showSaved();
+    } catch (e) { /* quota or disabled storage: keep working without persistence */ }
+  }
+
+  let timer;
+  const debouncedSave = () => { clearTimeout(timer); timer = setTimeout(saveCV, 500); };
+
+  // Restore a previous session BEFORE wiring observers (so the restore itself doesn't re-save).
+  try {
+    const raw = localStorage.getItem(KEY);
+    if (raw) {
+      const d = JSON.parse(raw);
+      if (d.cvp) cvp.innerHTML = d.cvp;
+      if (d.theme && typeof sTheme === 'function') sTheme(d.theme);
+      ['z', 'x', 'y'].forEach(k => {
+        const el = document.getElementById(k + 'R');
+        if (el && d[k] != null) el.value = d[k];
+      });
+      if (typeof upPh === 'function') upPh();
+    }
+  } catch (e) {}
+
+  // Persist every edit: typing, photo, add/delete items, transforms (inside the CV) and theme (body class).
+  new MutationObserver(debouncedSave).observe(cvp, { subtree: true, childList: true, characterData: true, attributes: true });
+  new MutationObserver(debouncedSave).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+
+  // Escape hatch to wipe the saved CV and start from the default sample.
+  window.clearSavedCV = function () { try { localStorage.removeItem(KEY); } catch (e) {} location.reload(); };
+})();
+
 </script>
 </body>
 </html>
