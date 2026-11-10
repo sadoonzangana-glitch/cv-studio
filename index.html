@@ -500,6 +500,13 @@
       .phwrap{width:100px;height:100px;border-radius:50%}
       .cvm{padding:20px 16px}
     }
+    .tpl-select{font-family:'Cairo','Plus Jakarta Sans',sans-serif;font-size:13px;font-weight:700;color:var(--slate-700);background:var(--white);border:1.5px solid var(--slate-200);border-radius:var(--r-sm);padding:7px 12px;cursor:pointer;min-width:230px;max-width:100%}
+    .tpl-select:focus{outline:none;border-color:var(--blue)}
+    .ph-hint{font-size:12px;color:var(--slate-500);font-weight:600}
+    .bmini.bdel{color:var(--red);border-color:rgba(178,59,59,.35)}
+    .bmini.bdel:hover{background:rgba(178,59,59,.08)}
+    .phwrap.has-photo{cursor:move}
+    .phwrap.has-photo img{cursor:move}
     /* ===== Added professional corporate templates ===== */
     /* Meridian — light two-column, serif name, navy rules */
     .theme-meridian .cvsb{background:#EDF1F6 !important;color:#2B3A4E !important;}
@@ -840,20 +847,22 @@
       <button class="cp active" id="bLAr" onclick="sLang('ar',this)" data-i18n="editor.cv.ar">العربية</button>
       <button class="cp" id="bLEn" onclick="sLang('en',this)" data-i18n="editor.cv.en">English</button>
     </div>
-    <div class="cg" style="flex-wrap:wrap;max-width:920px;gap:6px">
+    <div class="cg">
       <span class="clbl" data-i18n="editor.theme">🎨 القالب:</span>
-      <button class="cp active" id="bT1" onclick="sTheme('theme-executive',this)">👔 Executive</button>
-      <button class="cp" id="bT2" onclick="sTheme('theme-ats',this)">📄 ATS Clean <span class="tpl-pill-nophoto" data-i18n="tpl.nophoto">بدون صورة</span></button>
-      <button class="cp" id="bT3" onclick="sTheme('theme-tech',this)">⚡ Silicon Tech</button>
-      <button class="cp" id="bT4" onclick="sTheme('theme-harvard',this)">🏛️ Harvard <span class="tpl-pill-nophoto" data-i18n="tpl.nophoto">بدون صورة</span></button>
-      <button class="cp" id="bT5" onclick="sTheme('theme-nordic',this)">🌐 Nordic Header</button>
-      <button class="cp" id="bT6" onclick="sTheme('theme-adeline',this)">🟡 Adeline (Creative)</button>
-      <button class="cp" id="bT7" onclick="sTheme('theme-corporate',this)">💎 Corporate</button>
-      <button class="cp" id="bT8" onclick="sTheme('theme-ackerman',this)">📦 Ackerman (Studio)</button>
-      <button class="cp" id="bT9" onclick="sTheme('theme-yonne',this)">🏛️ Yonne (Editorial)</button>
-      <button class="cp" id="bT10" onclick="sTheme('theme-twocolumn',this)">⚖️ Clean Dual</button>
-      <button type="button" class="cp" id="bT11" onclick="sTheme('theme-meridian',this)">🏢 Meridian</button>
-      <button type="button" class="cp" id="bT12" onclick="sTheme('theme-onyx',this)">🖤 Onyx</button>
+      <select id="tplSelect" class="tpl-select" aria-label="اختيار القالب" onchange="sTheme(this.value)">
+        <option value="theme-executive">👔 Executive — تنفيذي</option>
+        <option value="theme-meridian">🏢 Meridian — عمودان فاتح</option>
+        <option value="theme-onyx">🖤 Onyx — فاخر داكن</option>
+        <option value="theme-nordic">🌐 Nordic — ترويسة علوية</option>
+        <option value="theme-corporate">💎 Corporate — شركات</option>
+        <option value="theme-twocolumn">⚖️ Clean Dual — عمودان نظيف</option>
+        <option value="theme-tech">⚡ Silicon Tech — تقني</option>
+        <option value="theme-adeline">🟡 Adeline — إبداعي</option>
+        <option value="theme-ackerman">📦 Ackerman — استوديو</option>
+        <option value="theme-yonne">🏛️ Yonne — تحريري</option>
+        <option value="theme-ats">📄 ATS Clean — بدون صورة</option>
+        <option value="theme-harvard">🏛️ Harvard — بدون صورة</option>
+      </select>
     </div>
     <div class="clrp">
       <div class="cd active" style="background:#1e3a8a" onclick="sClr('#1e3a8a','30,58,138','#0f172a',this)"></div>
@@ -874,12 +883,10 @@
   </div>
   <div class="phbar">
     <strong style="color:var(--slate-700)" data-i18n="editor.photo">🖼️ الصورة:</strong>
-    <label><span data-i18n="editor.zoom">🔍 تكبير:</span> <input type="range" id="zR" min=".5" max="2.5" step=".05" value="1" oninput="upPh()"></label>
-    <label><span data-i18n="editor.posX">↔️ أفقي:</span> <input type="range" id="xR" min="-100" max="100" value="0" oninput="upPh()"></label>
-    <label><span data-i18n="editor.posY">↕️ عمودي:</span> <input type="range" id="yR" min="-100" max="100" value="0" oninput="upPh()"></label>
-    <button type="button" class="bmini" onclick="rstPh()" aria-label="إعادة ضبط موضع الصورة" data-i18n="editor.reset">إعادة ضبط</button>
+    <span class="ph-hint" data-i18n="editor.photoHint">اسحب الصورة داخل الإطار لضبط موضعها</span>
     <input type="file" id="imgUp" accept="image/*" style="display:none" onchange="ldImg(event)">
-    <button type="button" class="bmini pr" onclick="document.getElementById('imgUp').click()" aria-label="تغيير الصورة الشخصية" data-i18n="editor.changePhoto">تغيير الصورة 📷</button>
+    <button type="button" class="bmini pr" onclick="document.getElementById('imgUp').click()" aria-label="تغيير الصورة الشخصية" data-i18n="editor.changePhoto">📷 تغيير الصورة</button>
+    <button type="button" class="bmini bdel" onclick="clearPhoto()" aria-label="مسح الصورة" data-i18n="editor.clearPhoto">🗑️ مسح الصورة</button>
   </div>
   <div class="cv-wrap">
     <div class="cvp">
@@ -1047,8 +1054,9 @@ const i18n = {
     "editor.cv.lang": "🌐 لغة السيرة:", "editor.cv.ar": "العربية", "editor.cv.en": "English",
     "editor.theme": "🎨 القالب:", "editor.ai": "⚡ تعبئة من نص", "editor.pdf": "📄 Save PDF",
     "editor.photo": "🖼️ الصورة:", "editor.zoom": "🔍 تكبير:", "editor.posX": "↔️ أفقي:", "editor.posY": "↕️ عمودي:",
-    "editor.reset": "إعادة ضبط", "editor.changePhoto": "تغيير الصورة 📷", "editor.uploadPhoto": "اضغط لتحميل صورتك",
+    "editor.reset": "إعادة ضبط", "editor.changePhoto": "📷 تغيير الصورة", "editor.uploadPhoto": "اضغط لتحميل صورتك",
     "editor.export": "⬇️ تصدير", "editor.import": "⬆️ استيراد",
+    "editor.clearPhoto": "🗑️ مسح الصورة", "editor.photoHint": "اسحب الصورة داخل الإطار لضبط موضعها",
     "cv.skills": "المهارات الأساسية", "cv.languages": "اللغات", "cv.contact": "التواصل",
     "cv.summary": "الملخص المهني", "cv.exp": "الخبرات المهنية والمشاريع", "cv.edu": "التعليم والمؤهلات",
     "cv.addSkill": "➕ إضافة مهارة", "cv.addExp": "➕ إضافة خبرة أو مشروع", "cv.addEdu": "➕ إضافة مؤهل تعليمي",
@@ -1118,8 +1126,9 @@ const i18n = {
     "editor.cv.lang": "🌐 CV Language:", "editor.cv.ar": "العربية", "editor.cv.en": "English",
     "editor.theme": "🎨 Template:", "editor.ai": "⚡ Fill From Text", "editor.pdf": "📄 Save PDF",
     "editor.photo": "🖼️ Photo:", "editor.zoom": "🔍 Zoom:", "editor.posX": "↔️ Horizontal:", "editor.posY": "↕️ Vertical:",
-    "editor.reset": "Reset", "editor.changePhoto": "Change Photo 📷", "editor.uploadPhoto": "Click to upload your photo",
+    "editor.reset": "Reset", "editor.changePhoto": "📷 Change Photo", "editor.uploadPhoto": "Click to upload your photo",
     "editor.export": "⬇️ Export", "editor.import": "⬆️ Import",
+    "editor.clearPhoto": "🗑️ Remove Photo", "editor.photoHint": "Drag the photo inside the frame to reposition",
     "cv.skills": "Core Skills", "cv.languages": "Languages", "cv.contact": "Social Links",
     "cv.summary": "Professional Summary", "cv.exp": "Work Experience & Projects", "cv.edu": "Education & Qualifications",
     "cv.addSkill": "➕ Add Skill", "cv.addExp": "➕ Add Experience or Project", "cv.addEdu": "➕ Add Education",
@@ -1269,18 +1278,8 @@ const allThemes = [
 function sTheme(t, b) {
   allThemes.forEach(cls => document.body.classList.remove(cls));
   document.body.classList.add(t);
-  document.querySelectorAll('.cp[id^="bT"]').forEach(x => x.classList.remove('active'));
-  if (b) {
-    b.classList.add('active');
-  } else {
-    const tMap = {
-      'theme-executive':'bT1', 'theme-ats':'bT2', 'theme-tech':'bT3', 'theme-harvard':'bT4',
-      'theme-nordic':'bT5', 'theme-adeline':'bT6', 'theme-corporate':'bT7', 'theme-ackerman':'bT8',
-      'theme-yonne':'bT9', 'theme-twocolumn':'bT10', 'theme-meridian':'bT11', 'theme-onyx':'bT12'
-    };
-    const btn = document.getElementById(tMap[t]);
-    if (btn) btn.classList.add('active');
-  }
+  const sel = document.getElementById('tplSelect');
+  if (sel && sel.value !== t) sel.value = t;
   
   // Handle No-Photo Templates
   const isNoPhoto = (t === 'theme-ats' || t === 'theme-harvard');
@@ -1540,16 +1539,49 @@ function ldImg(e) {
     const i = document.getElementById('pImg');
     i.src = ev.target.result;
     i.style.display = 'block';
+    i.style.objectPosition = '50% 50%';
     i.setAttribute('draggable', 'false');
     document.getElementById('pPh').style.display = 'none';
     const w = i.closest('.phwrap'); if (w) w.classList.add('has-photo');
-    // start every new photo centered and un-zoomed so it crops predictably
-    ['zR', 'xR', 'yR'].forEach(id => { const el = document.getElementById(id); if (el) el.value = (id === 'zR' ? 1 : 0); });
-    if (typeof upPh === 'function') upPh();
   };
   r.readAsDataURL(f);
   e.target.value = '';
 }
+// Remove the current photo and restore the upload placeholder.
+function clearPhoto() {
+  const i = document.getElementById('pImg'); if (!i) return;
+  i.src = ''; i.style.display = 'none'; i.style.objectPosition = '50% 50%';
+  const ph = document.getElementById('pPh'); if (ph) ph.style.display = '';
+  const w = i.closest('.phwrap'); if (w) w.classList.remove('has-photo');
+}
+// Drag the photo inside its frame to reposition the visible crop (object-position).
+(function initPhotoDrag() {
+  const img = document.getElementById('pImg');
+  if (!img) return;
+  let dragging = false, sx, sy, ox, oy;
+  const readPos = () => {
+    const p = (img.style.objectPosition || '50% 50%').split(' ');
+    return [parseFloat(p[0]) || 50, parseFloat(p[1]) || 50];
+  };
+  img.addEventListener('pointerdown', e => {
+    if (img.style.display === 'none') return;
+    dragging = true; sx = e.clientX; sy = e.clientY; [ox, oy] = readPos();
+    try { img.setPointerCapture(e.pointerId); } catch (_) {}
+    e.preventDefault();
+  });
+  img.addEventListener('pointermove', e => {
+    if (!dragging) return;
+    const w = img.clientWidth || 200, h = img.clientHeight || 200;
+    let nx = ox - (e.clientX - sx) / w * 100;
+    let ny = oy - (e.clientY - sy) / h * 100;
+    nx = Math.max(0, Math.min(100, nx));
+    ny = Math.max(0, Math.min(100, ny));
+    img.style.objectPosition = nx.toFixed(1) + '% ' + ny.toFixed(1) + '%';
+  });
+  const stop = () => { dragging = false; };
+  img.addEventListener('pointerup', stop);
+  img.addEventListener('pointercancel', stop);
+})();
 function upPh() {
   const z = document.getElementById('zR').value, x = document.getElementById('xR').value, y = document.getElementById('yR').value;
   document.getElementById('pImg').style.transform = `scale(${z}) translate(${x}px,${y}px)`;
@@ -1665,9 +1697,6 @@ try {
       localStorage.setItem(KEY, JSON.stringify({
         cvp: cvp.innerHTML,
         theme: currentTheme(),
-        z: (document.getElementById('zR') || {}).value,
-        x: (document.getElementById('xR') || {}).value,
-        y: (document.getElementById('yR') || {}).value,
         ts: Date.now()
       }));
       showSaved();
@@ -1684,11 +1713,6 @@ try {
       const d = JSON.parse(raw);
       if (d.cvp) cvp.innerHTML = d.cvp;
       if (d.theme && typeof sTheme === 'function') sTheme(d.theme);
-      ['z', 'x', 'y'].forEach(k => {
-        const el = document.getElementById(k + 'R');
-        if (el && d[k] != null) el.value = d[k];
-      });
-      if (typeof upPh === 'function') upPh();
     }
   } catch (e) {}
 
