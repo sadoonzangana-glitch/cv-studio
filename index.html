@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title data-i18n="meta.title">CV Studio — أنشئ سيرتك الذاتية الاحترافية مع AI</title>
-  <meta name="description" data-i18n="meta.desc" content="منشئ السيرة الذاتية الاحترافي مدعوم بالذكاء الاصطناعي.">
+  <title data-i18n="meta.title">CV Studio — منشئ السيرة الذاتية الاحترافي</title>
+  <meta name="description" data-i18n="meta.desc" content="منشئ سيرة ذاتية احترافي بـ10 قوالب رسمية وتعبئة سريعة من نص، بالعربية والإنجليزية.">
   <meta name="author" content="sadoonzangana">
   <meta name="theme-color" content="#2563EB">
   <meta name="robots" content="index, follow">
@@ -28,17 +28,19 @@
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --blue:#2563EB; --blue-dark:#1D4ED8; --blue-light:#EFF6FF;
-      --purple:#7C3AED; --purple-soft:#F5F3FF;
-      --slate-900:#0F172A; --slate-700:#334155; --slate-500:#64748B;
-      --slate-300:#CBD5E1; --slate-200:#E2E8F0; --slate-100:#F1F5F9; --slate-50:#F8FAFC;
-      --white:#FFFFFF; --green:#10B981; --red:#EF4444;
-      --shadow-sm:0 1px 3px rgba(0,0,0,.08);
-      --shadow-md:0 4px 16px rgba(0,0,0,.08);
-      --shadow-lg:0 16px 48px rgba(0,0,0,.12);
-      --shadow-xl:0 32px 64px rgba(0,0,0,.14);
-      --r-sm:8px; --r-md:12px; --r-lg:20px;
-      --cv-primary:#1e3a8a; --cv-rgb:30,58,138; --cv-sidebar:#0f172a; --cv-border:#e2e8f0;
+      /* Corporate palette: deep navy primary + muted steel accent, restrained shadows */
+      --blue:#1E3A5F; --blue-dark:#152A46; --blue-light:#EEF2F7;
+      --purple:#4A6374; --purple-soft:#EEF2F5;
+      --gold:#B08D57; --gold-soft:#F5EFE6;
+      --slate-900:#0F1B2D; --slate-700:#2B3A4E; --slate-500:#5B6B7F;
+      --slate-300:#C3CDD9; --slate-200:#DEE4EC; --slate-100:#EEF1F6; --slate-50:#F7F9FC;
+      --white:#FFFFFF; --green:#2F7D5B; --red:#B23B3B;
+      --shadow-sm:0 1px 2px rgba(15,27,45,.06);
+      --shadow-md:0 2px 10px rgba(15,27,45,.08);
+      --shadow-lg:0 8px 28px rgba(15,27,45,.10);
+      --shadow-xl:0 14px 40px rgba(15,27,45,.12);
+      --r-sm:6px; --r-md:10px; --r-lg:14px;
+      --cv-primary:#1E3A5F; --cv-rgb:30,58,95; --cv-sidebar:#0F1B2D; --cv-border:#DEE4EC;
     }
     *{box-sizing:border-box;margin:0;padding:0;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
     html{scroll-behavior:smooth}
@@ -71,7 +73,7 @@
     #ep{display:none}
 
     /* ===== HERO ===== */
-    .hero{min-height:100vh;padding:110px 5% 80px;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:60px;background:linear-gradient(160deg,#F8FAFF 0%,#F0F4FF 40%,#FAF5FF 100%);position:relative;overflow:hidden}
+    .hero{min-height:100vh;padding:110px 5% 80px;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:60px;background:linear-gradient(170deg,#F7F9FC 0%,#EDF1F6 100%);position:relative;overflow:hidden}
     .hero::before{content:'';position:absolute;top:-200px;right:-200px;width:600px;height:600px;background:radial-gradient(circle,rgba(37,99,235,.08) 0%,transparent 70%);pointer-events:none}
     .lang-en .hero::before{right:auto;left:-200px}
     .hero-content{position:relative;z-index:1}
@@ -198,7 +200,7 @@
     .fi-wrap.open .fa{max-height:200px}
 
     /* CTA + FOOTER */
-    .lp-cta{padding:90px 5%;background:linear-gradient(135deg,#1D4ED8 0%,#7C3AED 100%);text-align:center}
+    .lp-cta{padding:90px 5%;background:linear-gradient(135deg,var(--blue) 0%,var(--blue-dark) 100%);text-align:center}
     .lp-cta h2{font-size:clamp(28px,4vw,44px);font-weight:900;color:var(--white);letter-spacing:-1px;margin-bottom:16px}
     .lp-cta p{font-size:17px;color:rgba(255,255,255,.8);margin-bottom:36px}
     .btn-w{background:var(--white);color:var(--blue);border:none;padding:15px 36px;border-radius:var(--r-md);font-size:16px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:all .2s;font-family:inherit;box-shadow:0 8px 24px rgba(0,0,0,.2)}
@@ -227,7 +229,7 @@
     .cd.active,.cd:hover{transform:scale(1.25);box-shadow:0 0 0 2.5px var(--slate-900)}
     .btn-pdf{background:var(--blue);color:var(--white);border:none;padding:8px 18px;border-radius:var(--r-sm);font-size:13px;font-weight:800;cursor:pointer;display:flex;align-items:center;gap:6px;box-shadow:0 4px 12px rgba(37,99,235,.3);transition:all .2s;font-family:inherit}
     .btn-pdf:hover{background:var(--blue-dark);transform:translateY(-1px)}
-    .btn-ai{background:linear-gradient(135deg,var(--purple),#4F46E5);color:var(--white);border:none;padding:8px 16px;border-radius:var(--r-sm);font-size:13px;font-weight:800;cursor:pointer;display:flex;align-items:center;gap:6px;font-family:inherit;animation:aiglow 3s ease-in-out infinite}
+    .btn-ai{background:linear-gradient(135deg,var(--blue),var(--blue-dark));color:var(--white);border:none;padding:8px 16px;border-radius:var(--r-sm);font-size:13px;font-weight:800;cursor:pointer;display:flex;align-items:center;gap:6px;font-family:inherit;animation:aiglow 3s ease-in-out infinite}
     @keyframes aiglow{0%,100%{box-shadow:0 4px 12px rgba(124,58,237,.3)}50%{box-shadow:0 8px 24px rgba(124,58,237,.5)}}
     .phbar{background:var(--white);border-bottom:1px solid var(--slate-100);padding:8px 24px;display:flex;flex-wrap:wrap;align-items:center;gap:16px;font-size:12.5px}
     .phbar label{display:flex;align-items:center;gap:6px;font-weight:600;color:var(--slate-600)}
@@ -243,7 +245,8 @@
     .cvsb{background:var(--cv-sidebar);color:#F8FAFC;padding:30px 22px;display:flex;flex-direction:column;gap:26px;transition:background .4s}
     .phwrap{width:100%;height:210px;background:rgba(255,255,255,.05);border-radius:12px;overflow:hidden;position:relative;cursor:pointer;border:2px dashed rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;transition:all .25s}
     .phwrap:hover{border-color:rgba(255,255,255,.5);background:rgba(255,255,255,.08)}
-    .phwrap img{width:100%;height:100%;object-fit:cover}
+    .phwrap img{width:100%;height:100%;object-fit:cover;transform-origin:center center;transition:transform .12s ease}
+    .phwrap.has-photo{border-style:solid;border-color:rgba(255,255,255,.18);background:transparent}
     .phph{color:#94A3B8;text-align:center;font-size:12px;padding:10px}
     .sbt{font-size:11px;font-weight:800;color:rgba(255,255,255,.45);text-transform:uppercase;letter-spacing:1.5px;border-bottom:1px solid rgba(255,255,255,.1);padding-bottom:8px;margin-bottom:12px;outline:none}
     .skl{display:flex;flex-direction:column;gap:8px}
@@ -401,14 +404,14 @@
     .mov{position:fixed;inset:0;background:rgba(15,23,42,.65);backdrop-filter:blur(6px);z-index:1000;display:none;align-items:center;justify-content:center;padding:20px}
     .mod{background:var(--white);width:100%;max-width:640px;border-radius:20px;box-shadow:var(--shadow-xl);overflow:hidden;display:flex;flex-direction:column;max-height:88vh;animation:min .3s cubic-bezier(.34,1.56,.64,1)}
     @keyframes min{from{transform:scale(.92) translateY(16px);opacity:0}to{transform:scale(1) translateY(0);opacity:1}}
-    .mhd{background:linear-gradient(135deg,#6D28D9,#4338CA);color:var(--white);padding:18px 24px;display:flex;justify-content:space-between;align-items:center}
+    .mhd{background:linear-gradient(135deg,var(--blue),var(--blue-dark));color:var(--white);padding:18px 24px;display:flex;justify-content:space-between;align-items:center}
     .mtabs{display:flex;background:var(--slate-50);padding:8px;gap:6px;border-bottom:1px solid var(--slate-100)}
     .mtab{flex:1;padding:8px 10px;border:none;background:transparent;cursor:pointer;font-weight:700;font-size:12.5px;border-radius:var(--r-sm);color:var(--slate-500);transition:all .2s;font-family:inherit}
-    .mtab.active{background:var(--white);color:#4F46E5;box-shadow:var(--shadow-sm)}
+    .mtab.active{background:var(--white);color:var(--blue);box-shadow:var(--shadow-sm)}
     .mbody{padding:22px;overflow-y:auto;display:flex;flex-direction:column;gap:14px}
     .ata{width:100%;height:140px;padding:14px;border:1.5px solid var(--slate-200);border-radius:var(--r-md);font-family:inherit;font-size:13.5px;resize:vertical;outline:none;color:var(--slate-900);line-height:1.6}
     .ata:focus{border-color:#6366F1;box-shadow:0 0 0 3px rgba(99,102,241,.12)}
-    .agb{background:linear-gradient(135deg,#4F46E5,#7C3AED);color:var(--white);border:none;padding:12px 20px;border-radius:var(--r-md);font-weight:800;font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;font-family:inherit;box-shadow:0 4px 14px rgba(79,70,229,.35);transition:all .2s}
+    .agb{background:linear-gradient(135deg,var(--blue),var(--purple));color:var(--white);border:none;padding:12px 20px;border-radius:var(--r-md);font-weight:800;font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;font-family:inherit;box-shadow:0 4px 14px rgba(79,70,229,.35);transition:all .2s}
     .agb:hover{transform:translateY(-1px)}
     .pg{display:flex;flex-wrap:wrap;gap:8px}
     .ap{background:var(--slate-50);border:1.5px solid var(--slate-200);padding:7px 13px;border-radius:50px;font-size:12.5px;cursor:pointer;font-weight:600;transition:all .2s;color:var(--slate-700)}
@@ -497,6 +500,27 @@
       .phwrap{width:100px;height:100px;border-radius:50%}
       .cvm{padding:20px 16px}
     }
+    /* ===== Added professional corporate templates ===== */
+    /* Meridian — light two-column, serif name, navy rules */
+    .theme-meridian .cvsb{background:#EDF1F6 !important;color:#2B3A4E !important;}
+    .theme-meridian .cvsb .sbt{color:var(--cv-primary) !important;border-bottom:1px solid rgba(var(--cv-rgb),.22) !important;}
+    .theme-meridian .cvsb .eb{color:#2B3A4E !important;}
+    .theme-meridian .phwrap{border:2px solid rgba(var(--cv-rgb),.2) !important;background:#fff !important;}
+    .theme-meridian .phph{color:#64748B !important;}
+    .theme-meridian .cname{font-family:Georgia,'Cairo',serif !important;color:var(--cv-primary) !important;letter-spacing:.5px;}
+    .theme-meridian .stit{color:var(--cv-primary) !important;border-bottom:2px solid rgba(var(--cv-rgb),.15);padding-bottom:6px;}
+    .theme-meridian .hban{background:transparent !important;border:none !important;padding:0 0 10px 0 !important;}
+
+    /* Onyx — premium dark sidebar, gold accents, serif name */
+    .theme-onyx .cvsb{background:#0F1B2D !important;color:#E8EDF3 !important;}
+    .theme-onyx .cvsb .sbt{color:var(--gold) !important;border-bottom:1px solid rgba(176,141,87,.4) !important;}
+    .theme-onyx .cvsb .eb{color:#CFD8E3 !important;}
+    .theme-onyx .phwrap{border:2px solid rgba(176,141,87,.5) !important;}
+    .theme-onyx .cname{font-family:Georgia,'Cairo',serif !important;color:var(--cv-primary) !important;letter-spacing:1px;}
+    .theme-onyx .ctit{color:var(--gold) !important;}
+    .theme-onyx .stit{color:var(--cv-primary) !important;}
+    .theme-onyx .hban{background:transparent !important;border:none !important;border-bottom:2px solid var(--gold) !important;padding:0 0 12px 0 !important;margin-bottom:4px;}
+
     /* ===== Phone polish (<=600px) — the 900px breakpoint covers tablets ===== */
     @media screen and (max-width:600px){
       body{overflow-x:hidden}
@@ -543,10 +567,10 @@
   <section class="hero">
     <div class="hero-content fu">
       <div class="hero-counter"><div class="cdot"></div><span id="cnt">2,847</span> <span data-i18n="hero.counter">سيرة ذاتية أُنشئت اليوم</span></div>
-      <h1 class="hero-h1" data-i18n="hero.h1.html">أنشئ سيرتك الذاتية<br><span class="hl">باحتراف</span> مع قوة AI</h1>
+      <h1 class="hero-h1" data-i18n="hero.h1.html">أنشئ سيرتك الذاتية<br><span class="hl">باحتراف</span> خلال دقائق</h1>
       <p class="hero-sub" data-i18n="hero.sub">بدون خبرة في التصميم. بدون تعقيدات. معلوماتك + بضع دقائق = سيرة ذاتية تبهر أصحاب العمل.</p>
       <div class="hero-feats">
-        <div class="hero-feat"><div class="fi b">🤖</div><span data-i18n="hero.feat1">مساعد AI يكتب عنك باحترافية</span></div>
+        <div class="hero-feat"><div class="fi b">⚡</div><span data-i18n="hero.feat1">تعبئة سريعة للحقول من نصّك</span></div>
         <div class="hero-feat"><div class="fi p">🎨</div><span data-i18n="hero.feat2">5 تصاميم احترافية قابلة للتخصيص</span></div>
         <div class="hero-feat"><div class="fi g">📄</div><span data-i18n="hero.feat3">تصدير PDF فوري جاهز للإرسال</span></div>
       </div>
@@ -558,8 +582,8 @@
     <div class="hero-vis">
       <div class="cv-stack">
         <div class="cv-mock"><div class="mhdr" style="background:linear-gradient(135deg,#0f172a,#1e3a8a)"><div class="mav"></div><div class="mlines"><div class="ml" style="background:rgba(255,255,255,.6);width:70%"></div><div class="ml s" style="background:rgba(255,255,255,.35)"></div></div></div><div class="mbody"><div class="ms"><div class="mst"></div><div class="mt"></div><div class="mt" style="width:80%"></div><div class="mt" style="width:65%"></div></div><div class="ms"><div class="mst"></div><div class="mt"></div><div class="mt" style="width:75%"></div></div></div></div>
-        <div class="cv-mock"><div class="mhdr" style="background:linear-gradient(135deg,#581c87,#7c3aed)"><div class="mav"></div><div class="mlines"><div class="ml" style="background:rgba(255,255,255,.6);width:70%"></div><div class="ml s" style="background:rgba(255,255,255,.35)"></div></div></div><div class="mbody"><div class="ms"><div class="mst" style="background:#7c3aed;opacity:.3"></div><div class="mt"></div><div class="mt" style="width:75%"></div></div><div class="ms"><div class="mst" style="background:#7c3aed;opacity:.3"></div><div class="mt"></div><div class="mt" style="width:85%"></div></div></div></div>
-        <div class="cv-mock"><div class="mhdr" style="background:linear-gradient(135deg,#1D4ED8,#2563EB)"><div class="mav"></div><div class="mlines"><div class="ml" style="background:rgba(255,255,255,.7);width:70%"></div><div class="ml s" style="background:rgba(255,255,255,.4)"></div></div></div><div class="mbody"><div class="ms"><div class="mst" style="background:#2563EB;opacity:.3"></div><div class="mt"></div><div class="mt" style="width:80%"></div></div><div class="ms"><div class="mst" style="background:#2563EB;opacity:.3"></div><div class="mt"></div><div class="mt" style="width:90%"></div><div class="mt" style="width:70%"></div></div></div></div>
+        <div class="cv-mock"><div class="mhdr" style="background:linear-gradient(135deg,#334155,#1E3A5F)"><div class="mav"></div><div class="mlines"><div class="ml" style="background:rgba(255,255,255,.6);width:70%"></div><div class="ml s" style="background:rgba(255,255,255,.35)"></div></div></div><div class="mbody"><div class="ms"><div class="mst" style="background:#1E3A5F;opacity:.3"></div><div class="mt"></div><div class="mt" style="width:75%"></div></div><div class="ms"><div class="mst" style="background:#1E3A5F;opacity:.3"></div><div class="mt"></div><div class="mt" style="width:85%"></div></div></div></div>
+        <div class="cv-mock"><div class="mhdr" style="background:linear-gradient(135deg,var(--blue),var(--blue-dark))"><div class="mav"></div><div class="mlines"><div class="ml" style="background:rgba(255,255,255,.7);width:70%"></div><div class="ml s" style="background:rgba(255,255,255,.4)"></div></div></div><div class="mbody"><div class="ms"><div class="mst" style="background:#2563EB;opacity:.3"></div><div class="mt"></div><div class="mt" style="width:80%"></div></div><div class="ms"><div class="mst" style="background:#2563EB;opacity:.3"></div><div class="mt"></div><div class="mt" style="width:90%"></div><div class="mt" style="width:70%"></div></div></div></div>
         <div class="fb f1"><span style="font-size:18px">⚡</span><div><div style="font-size:11px;color:#64748B;font-weight:600" data-i18n="hero.badge1.sub">جاهز في</div><div data-i18n="hero.badge1.main">5 دقائق</div></div></div>
         <div class="fb f2"><span>✅</span><span data-i18n="hero.badge2">PDF جاهز</span></div>
       </div>
@@ -828,6 +852,8 @@
       <button class="cp" id="bT8" onclick="sTheme('theme-ackerman',this)">📦 Ackerman (Studio)</button>
       <button class="cp" id="bT9" onclick="sTheme('theme-yonne',this)">🏛️ Yonne (Editorial)</button>
       <button class="cp" id="bT10" onclick="sTheme('theme-twocolumn',this)">⚖️ Clean Dual</button>
+      <button type="button" class="cp" id="bT11" onclick="sTheme('theme-meridian',this)">🏢 Meridian</button>
+      <button type="button" class="cp" id="bT12" onclick="sTheme('theme-onyx',this)">🖤 Onyx</button>
     </div>
     <div class="clrp">
       <div class="cd active" style="background:#1e3a8a" onclick="sClr('#1e3a8a','30,58,138','#0f172a',this)"></div>
@@ -839,7 +865,7 @@
       <input type="color" id="cclr" onchange="sCclr(this)" title="Custom color" style="width:20px;height:20px;border:none;cursor:pointer;border-radius:50%;background:none">
     </div>
     <div class="cg">
-      <button type="button" class="btn-ai" onclick="openAI()" aria-label="المساعد الذكي لتنظيم النص" data-i18n="editor.ai">🤖 المساعد الذكي</button>
+      <button type="button" class="btn-ai" onclick="openAI()" aria-label="تعبئة الحقول من نص" data-i18n="editor.ai">⚡ تعبئة من نص</button>
       <button type="button" class="btn-pdf" onclick="window.print()" aria-label="حفظ كملف PDF" data-i18n="editor.pdf">📄 Save PDF</button>
       <button type="button" class="bmini" onclick="exportCV()" aria-label="تصدير نسخة JSON" title="تصدير نسخة JSON" data-i18n="editor.export">⬇️ تصدير</button>
       <input type="file" id="jsonUp" accept="application/json,.json" style="display:none" onchange="importCV(this)">
@@ -926,7 +952,7 @@
 </div><!-- #ep -->
 
 <!-- AI MODAL -->
-<div class="mov" id="aiOv" onclick="cAIOut(event)" role="dialog" aria-modal="true" aria-label="المساعد الذكي">
+<div class="mov" id="aiOv" onclick="cAIOut(event)" role="dialog" aria-modal="true" aria-label="تعبئة من نص">
   <div class="mod">
     <div class="mhd"><div style="display:flex;align-items:center;gap:10px"><span style="font-size:24px">🤖</span><div><h3 style="font-size:16px;font-weight:800" data-i18n="ai.title">وكيل الـ CV الذكي</h3><span style="font-size:11px;opacity:.8" data-i18n="ai.sub">مساعدك الشخصي لسيرة ذاتية احترافية</span></div></div><button onclick="cAI()" style="background:rgba(255,255,255,.15);border:none;color:#fff;width:32px;height:32px;border-radius:50%;font-size:16px;cursor:pointer">✕</button></div>
     <div class="mtabs">
@@ -968,17 +994,17 @@
 // ===== I18N DATA =====
 const i18n = {
   ar: {
-    "meta.title": "CV Studio — أنشئ سيرتك الذاتية الاحترافية مع AI",
-    "meta.desc": "منشئ السيرة الذاتية الاحترافي مدعوم بالذكاء الاصطناعي",
+    "meta.title": "CV Studio — منشئ السيرة الذاتية الاحترافي",
+    "meta.desc": "منشئ سيرة ذاتية احترافي بـ10 قوالب رسمية وتعبئة سريعة من نص، بالعربية والإنجليزية",
     "nav.how": "كيف يعمل؟",
     "nav.tpl": "القوالب",
     "nav.feat": "المميزات",
     "nav.faq": "الأسئلة",
     "nav.cta": "🚀 ابدأ مجاناً",
     "hero.counter": "سيرة ذاتية أُنشئت اليوم",
-    "hero.h1.html": 'أنشئ سيرتك الذاتية<br><span class="hl">باحتراف</span> مع قوة AI',
+    "hero.h1.html": 'أنشئ سيرتك الذاتية<br><span class="hl">باحتراف</span> خلال دقائق',
     "hero.sub": "بدون خبرة في التصميم. بدون تعقيدات. معلوماتك + بضع دقائق = سيرة ذاتية تبهر أصحاب العمل.",
-    "hero.feat1": "مساعد AI يكتب عنك باحترافية",
+    "hero.feat1": "تعبئة سريعة للحقول من نصّك",
     "hero.feat2": "5 تصاميم احترافية قابلة للتخصيص",
     "hero.feat3": "تصدير PDF فوري جاهز للإرسال",
     "hero.btn": "🚀 ابدأ الآن — مجاناً",
@@ -991,17 +1017,17 @@ const i18n = {
     "how.h2": "سيرتك الذاتية في 3 خطوات",
     "how.sub": "بدون تعقيد، فقط ثلاث خطوات وسيرتك جاهزة.",
     "how.s1.num": "١", "how.s1.t": "اختر القالب", "how.s1.d": "اختر من بين 5 قوالب احترافية مصممة لإبهار مسؤولي التوظيف مع ألوان قابلة للتخصيص.",
-    "how.s2.num": "٢", "how.s2.t": "أضف معلوماتك", "how.s2.d": "اكتب بياناتك مباشرة أو استخدم المساعد الذكي ليملأ السيرة تلقائياً من نص بسيط تكتبه.",
+    "how.s2.num": "٢", "how.s2.t": "أضف معلوماتك", "how.s2.d": "اكتب بياناتك مباشرة، أو الصق نصاً عنك لتُستخرج معلوماتك وتُعبّأ الحقول تلقائياً.",
     "how.s3.num": "٣", "how.s3.t": "حمّل الـ PDF", "how.s3.d": "اضغط زر واحد واحصل على سيرتك كـ PDF احترافي جاهز للإرسال الفوري.",
     "tpl.tag": "القوالب", "tpl.h2": "10 قوالب احترافية مصممة لتبهر مسؤولي التوظيف", "tpl.sub": "مختبرة ومعتمدة من خبراء التوظيف وأنظمة الفرز الآلي ATS.",
     "tpl.filter.all": "🌟 الكل (10)", "tpl.filter.photo": "📸 مع صورة (8)", "tpl.filter.nophoto": "🚫 بدون صورة - ATS (2)",
     "tpl.pop": "الأكثر طلباً", "tpl.new": "جديد", "tpl.nophoto": "بدون صورة",
     "tpl.free": "مجاني", "tpl.premium": "مميز", "tpl.btn": "🚀 جرب القوالب مجاناً",
     "feat.tag": "مميزات حصرية", "feat.h2": "أدوات تجعل سيرتك تتميز", "feat.sub": "كل ما تحتاجه لإنشاء سيرة ذاتية تفتح لك الأبواب.",
-    "feat.f1.tag": "🤖 ذكاء اصطناعي", "feat.f1.h": "المساعد الذكي يكتب عنك",
-    "feat.f1.d": "الصق أي نص عشوائي عن نفسك وسيقوم المساعد بتنظيمه وملء السيرة تلقائياً.",
+    "feat.f1.tag": "⚡ تعبئة سريعة", "feat.f1.h": "تعبئة سريعة من نصّك",
+    "feat.f1.d": "الصق نصاً عن نفسك، فتُستخرج بياناتك الأساسية (الاسم، التواصل، الملخص) وتُعبّأ في الحقول تلقائياً.",
     "feat.f1.p1": "تحليل النص التلقائي وتعبئة الحقول", "feat.f1.p2": "توليد نبذة مهنية احترافية", "feat.f1.p3": "اقتراح مهارات حسب مجال العمل",
-    "feat.f1.wt": "🤖 مقترحات المساعد الذكي", "feat.f1.ws": "مجال: خدمة العملاء", "feat.f1.wa": "+ اضغط على أي مهارة لإضافتها →",
+    "feat.f1.wt": "⚡ اقتراح مهارات حسب المجال", "feat.f1.ws": "مجال: خدمة العملاء", "feat.f1.wa": "+ اضغط على أي مهارة لإضافتها →",
     "feat.f2.tag": "📝 تحرير مباشر", "feat.f2.h": "حرر كل شيء بضغطة واحدة",
     "feat.f2.d": "انقر مباشرة على أي نص في السيرة وعدّله فوراً. بدون أي برنامج إضافي.",
     "feat.f2.p1": "تحرير مباشر على الصفحة", "feat.f2.p2": "إضافة وحذف وتكرار الأقسام", "feat.f2.p3": "تحكم كامل في الصورة الشخصية",
@@ -1013,13 +1039,13 @@ const i18n = {
     "faq.q1": "هل CV Studio مجاني تماماً؟", "faq.a1": "نعم، CV Studio مجاني بالكامل. يمكنك إنشاء سيرتك وتحميلها كـ PDF دون أي رسوم.",
     "faq.q2": "هل أحتاج لإنشاء حساب؟", "faq.a2": "لا! لا حاجة لأي تسجيل. افتح الموقع واشرع في بناء سيرتك مباشرة.",
     "faq.q3": "هل السيرة قابلة للطباعة بجودة عالية؟", "faq.a3": "نعم، السيرة مُحسَّنة للطباعة بتنسيق A4 عالي الجودة. يمكنك حفظها كـ PDF مباشرة.",
-    "faq.q4": "كيف يعمل المساعد الذكي؟", "faq.a4": "يحلل المساعد النص الذي تكتبه، يستخرج المعلومات ويملأ الحقول تلقائياً، ويقترح مهارات حسب مجالك.",
+    "faq.q4": "كيف تعمل التعبئة الذكية؟", "faq.a4": "تحلّل النص الذي تلصقه، تستخرج بياناتك الأساسية وتعبّئ الحقول، وتقترح مهارات شائعة حسب مجالك — استخراج وتنظيم، وليست كتابة آلية للمحتوى.",
     "faq.q5": "هل يمكنني تغيير التصميم بعد الإنشاء؟", "faq.a5": "بالتأكيد! التبديل بين التصاميم والألوان في أي وقت دون فقدان بياناتك.",
     "cta.h2": "جاهز تبني سيرتك الذاتية؟", "cta.sub": "أكثر من 50,000 سيرة ذاتية تم إنشاؤها. انضم إليهم الآن.", "cta.btn": "🚀 ابدأ الآن — مجاناً تماماً",
     "footer.copy": "صنع بـ ❤️ —",
     "editor.back": "← الرئيسية", "editor.hint": "انقر على أي نص في السيرة لتعديله مباشرة ✏️",
     "editor.cv.lang": "🌐 لغة السيرة:", "editor.cv.ar": "العربية", "editor.cv.en": "English",
-    "editor.theme": "🎨 القالب:", "editor.ai": "🤖 المساعد الذكي", "editor.pdf": "📄 Save PDF",
+    "editor.theme": "🎨 القالب:", "editor.ai": "⚡ تعبئة من نص", "editor.pdf": "📄 Save PDF",
     "editor.photo": "🖼️ الصورة:", "editor.zoom": "🔍 تكبير:", "editor.posX": "↔️ أفقي:", "editor.posY": "↕️ عمودي:",
     "editor.reset": "إعادة ضبط", "editor.changePhoto": "تغيير الصورة 📷", "editor.uploadPhoto": "اضغط لتحميل صورتك",
     "editor.export": "⬇️ تصدير", "editor.import": "⬆️ استيراد",
@@ -1039,17 +1065,17 @@ const i18n = {
     "ai.sum.ex": "👔 تنفيذي", "ai.sum.rs": "📊 نتائج", "ai.sum.mo": "⚡ عصري", "ai.sum.apply": "✅ تطبيق في السيرة"
   },
   en: {
-    "meta.title": "CV Studio — Build Your Professional CV with AI",
-    "meta.desc": "The most professional AI-powered resume builder.",
+    "meta.title": "CV Studio — Professional Resume Builder",
+    "meta.desc": "A professional resume builder with 10 formal templates and quick fill-from-text, in Arabic and English.",
     "nav.how": "How it Works",
     "nav.tpl": "Templates",
     "nav.feat": "Features",
     "nav.faq": "FAQ",
     "nav.cta": "🚀 Start Free",
     "hero.counter": "CVs created today",
-    "hero.h1.html": 'Build Your CV<br><span class="hl">Professionally</span> with AI Power',
+    "hero.h1.html": 'Build Your CV<br><span class="hl">Professionally</span> in Minutes',
     "hero.sub": "No design experience needed. No hassle. Your info + a few minutes = a CV that impresses employers.",
-    "hero.feat1": "AI assistant writes for you professionally",
+    "hero.feat1": "Quick fill from your pasted text",
     "hero.feat2": "5 professional designs, fully customizable",
     "hero.feat3": "Instant PDF export ready to send",
     "hero.btn": "🚀 Start Now — Free",
@@ -1062,17 +1088,17 @@ const i18n = {
     "how.h2": "Your CV in 3 Steps",
     "how.sub": "No complexity — just three steps and your CV is ready.",
     "how.s1.num": "1", "how.s1.t": "Choose a Template", "how.s1.d": "Pick from 5 professional templates designed to impress recruiters, with customizable colors.",
-    "how.s2.num": "2", "how.s2.t": "Add Your Info", "how.s2.d": "Type your details directly or let the AI assistant auto-fill your CV from a simple text you write.",
+    "how.s2.num": "2", "how.s2.t": "Add Your Info", "how.s2.d": "Type your details directly, or paste a short text to auto-extract and fill the fields.",
     "how.s3.num": "3", "how.s3.t": "Download PDF", "how.s3.d": "One click and get your CV as a professional PDF ready to send instantly.",
     "tpl.tag": "Templates", "tpl.h2": "10 Professional Templates Designed to Impress Recruiters", "tpl.sub": "Tested and approved by recruitment specialists and ATS scanners.",
     "tpl.filter.all": "🌟 All (10)", "tpl.filter.photo": "📸 With Photo (8)", "tpl.filter.nophoto": "🚫 No Photo - ATS (2)",
     "tpl.pop": "Most Popular", "tpl.new": "New", "tpl.nophoto": "No Photo",
     "tpl.free": "Free", "tpl.premium": "Premium", "tpl.btn": "🚀 Try Templates Free",
     "feat.tag": "Exclusive Features", "feat.h2": "Tools That Make Your CV Stand Out", "feat.sub": "Everything you need to create a CV that opens doors.",
-    "feat.f1.tag": "🤖 Artificial Intelligence", "feat.f1.h": "AI Assistant Writes For You",
-    "feat.f1.d": "Paste any random text about yourself and the assistant will organize it and fill your CV automatically.",
+    "feat.f1.tag": "⚡ Quick Fill", "feat.f1.h": "Quick Fill From Your Text",
+    "feat.f1.d": "Paste a short text about yourself and your key details (name, contact, summary) are extracted into the fields.",
     "feat.f1.p1": "Automatic text parsing and field filling", "feat.f1.p2": "Generate professional summary", "feat.f1.p3": "Suggest skills by field",
-    "feat.f1.wt": "🤖 AI Skill Suggestions", "feat.f1.ws": "Field: Customer Service", "feat.f1.wa": "+ Click any skill to add it →",
+    "feat.f1.wt": "⚡ Skill suggestions by field", "feat.f1.ws": "Field: Customer Service", "feat.f1.wa": "+ Click any skill to add it →",
     "feat.f2.tag": "📝 Live Editing", "feat.f2.h": "Edit Everything with One Click",
     "feat.f2.d": "Click directly on any text in the CV and edit it instantly. No extra software needed.",
     "feat.f2.p1": "Live inline editing", "feat.f2.p2": "Add, delete and duplicate sections", "feat.f2.p3": "Full profile photo control",
@@ -1084,13 +1110,13 @@ const i18n = {
     "faq.q1": "Is CV Studio completely free?", "faq.a1": "Yes, CV Studio is 100% free. You can create your CV and download it as a PDF with no fees.",
     "faq.q2": "Do I need to create an account?", "faq.a2": "No! No registration needed. Open the site and start building your CV right away.",
     "faq.q3": "Is the CV printable in high quality?", "faq.a3": "Yes, the CV is optimized for A4 high-quality printing. You can save it as PDF directly from your browser.",
-    "faq.q4": "How does the AI assistant work?", "faq.a4": "The assistant analyzes the text you write about yourself, extracts key info, fills the fields automatically, and suggests skills for your field.",
+    "faq.q4": "How does Quick Fill work?", "faq.a4": "It parses the text you paste, extracts your basic details and fills the fields, and suggests common skills for your field — extraction and organizing, not automated content writing.",
     "faq.q5": "Can I change the design after creating my CV?", "faq.a5": "Absolutely! Switch between designs and colors anytime without losing your data.",
     "cta.h2": "Ready to Build Your CV?", "cta.sub": "Over 50,000 CVs created. Join them now.", "cta.btn": "🚀 Start Now — Completely Free",
     "footer.copy": "Made with ❤️ —",
     "editor.back": "← Home", "editor.hint": "Click any text in the CV to edit it directly ✏️",
     "editor.cv.lang": "🌐 CV Language:", "editor.cv.ar": "العربية", "editor.cv.en": "English",
-    "editor.theme": "🎨 Template:", "editor.ai": "🤖 AI Assistant", "editor.pdf": "📄 Save PDF",
+    "editor.theme": "🎨 Template:", "editor.ai": "⚡ Fill From Text", "editor.pdf": "📄 Save PDF",
     "editor.photo": "🖼️ Photo:", "editor.zoom": "🔍 Zoom:", "editor.posX": "↔️ Horizontal:", "editor.posY": "↕️ Vertical:",
     "editor.reset": "Reset", "editor.changePhoto": "Change Photo 📷", "editor.uploadPhoto": "Click to upload your photo",
     "editor.export": "⬇️ Export", "editor.import": "⬆️ Import",
@@ -1237,7 +1263,7 @@ function goHome() {
 const allThemes = [
   'theme-executive', 'theme-ats', 'theme-tech', 'theme-harvard',
   'theme-nordic', 'theme-adeline', 'theme-corporate', 'theme-ackerman',
-  'theme-yonne', 'theme-twocolumn'
+  'theme-yonne', 'theme-twocolumn', 'theme-meridian', 'theme-onyx'
 ];
 
 function sTheme(t, b) {
@@ -1250,7 +1276,7 @@ function sTheme(t, b) {
     const tMap = {
       'theme-executive':'bT1', 'theme-ats':'bT2', 'theme-tech':'bT3', 'theme-harvard':'bT4',
       'theme-nordic':'bT5', 'theme-adeline':'bT6', 'theme-corporate':'bT7', 'theme-ackerman':'bT8',
-      'theme-yonne':'bT9', 'theme-twocolumn':'bT10'
+      'theme-yonne':'bT9', 'theme-twocolumn':'bT10', 'theme-meridian':'bT11', 'theme-onyx':'bT12'
     };
     const btn = document.getElementById(tMap[t]);
     if (btn) btn.classList.add('active');
@@ -1505,7 +1531,24 @@ function addEdu() {
 }
 function ldImg(e) {
   const f = e.target.files[0];
-  if (f) { const r = new FileReader(); r.onload = ev => { const i = document.getElementById('pImg'); i.src = ev.target.result; i.style.display = 'block'; document.getElementById('pPh').style.display = 'none'; }; r.readAsDataURL(f); }
+  if (!f) return;
+  const ar = (typeof siteLang !== 'undefined' && siteLang === 'ar');
+  if (!f.type.startsWith('image/')) { alert(ar ? 'الرجاء اختيار ملف صورة.' : 'Please choose an image file.'); e.target.value = ''; return; }
+  if (f.size > 6 * 1024 * 1024) { alert(ar ? 'حجم الصورة كبير جداً (الحد الأقصى 6 ميغابايت).' : 'Image is too large (max 6 MB).'); e.target.value = ''; return; }
+  const r = new FileReader();
+  r.onload = ev => {
+    const i = document.getElementById('pImg');
+    i.src = ev.target.result;
+    i.style.display = 'block';
+    i.setAttribute('draggable', 'false');
+    document.getElementById('pPh').style.display = 'none';
+    const w = i.closest('.phwrap'); if (w) w.classList.add('has-photo');
+    // start every new photo centered and un-zoomed so it crops predictably
+    ['zR', 'xR', 'yR'].forEach(id => { const el = document.getElementById(id); if (el) el.value = (id === 'zR' ? 1 : 0); });
+    if (typeof upPh === 'function') upPh();
+  };
+  r.readAsDataURL(f);
+  e.target.value = '';
 }
 function upPh() {
   const z = document.getElementById('zR').value, x = document.getElementById('xR').value, y = document.getElementById('yR').value;
