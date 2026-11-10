@@ -5,6 +5,24 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title data-i18n="meta.title">CV Studio — أنشئ سيرتك الذاتية الاحترافية مع AI</title>
   <meta name="description" data-i18n="meta.desc" content="منشئ السيرة الذاتية الاحترافي مدعوم بالذكاء الاصطناعي.">
+  <meta name="author" content="sadoonzangana">
+  <meta name="theme-color" content="#2563EB">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://sadoonzangana-glitch.github.io/cv-studio/">
+  <!-- Favicon (inline SVG, no extra file) -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%232563EB'/%3E%3Ctext x='50' y='70' font-size='60' text-anchor='middle' fill='white' font-family='Arial'%3ECV%3C/text%3E%3C/svg%3E">
+  <!-- Open Graph / social preview -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="CV Studio — منشئ السيرة الذاتية الاحترافي">
+  <meta property="og:description" content="أنشئ سيرة ذاتية احترافية بـ 10 قوالب ودعم كامل للعربية والإنجليزية.">
+  <meta property="og:url" content="https://sadoonzangana-glitch.github.io/cv-studio/">
+  <meta property="og:image" content="https://sadoonzangana-glitch.github.io/cv-studio/assets/landing_en.png">
+  <meta property="og:locale" content="ar_IQ">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="CV Studio — Professional Resume Builder">
+  <meta name="twitter:description" content="Build a professional CV with 10 templates and full Arabic & English support.">
+  <meta name="twitter:image" content="https://sadoonzangana-glitch.github.io/cv-studio/assets/landing_en.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -479,6 +497,24 @@
       .phwrap{width:100px;height:100px;border-radius:50%}
       .cvm{padding:20px 16px}
     }
+    /* ===== Phone polish (<=600px) — the 900px breakpoint covers tablets ===== */
+    @media screen and (max-width:600px){
+      body{overflow-x:hidden}
+      .cv-wrap{margin:16px auto;padding:0 10px 40px}
+      .cvp{border-radius:4px;min-height:auto}
+      .cvsb{padding:18px 14px;gap:18px}
+      .cvm{padding:18px 14px;gap:18px}
+      .theme-ats .cvsb{grid-template-columns:1fr !important;gap:14px}
+      .theme-ats .cvm{padding:20px 18px 8px !important}
+      /* editor toolbars wrap tightly on narrow screens */
+      .cg{flex-wrap:wrap;gap:6px}
+      .cg button, .bmini, .btn-ai, .btn-pdf{font-size:12px;padding:8px 12px}
+      .phbar{flex-wrap:wrap;gap:8px;font-size:12px}
+      .phbar label{flex:1 1 100%}
+      .phbar input[type=range]{width:100%}
+      /* landing CTAs become full-width for thumb reach */
+      .btn-hero, .btn-nav{width:100%;justify-content:center}
+    }
   </style>
 </head>
 <body class="theme-executive lang-ar">
@@ -803,8 +839,11 @@
       <input type="color" id="cclr" onchange="sCclr(this)" title="Custom color" style="width:20px;height:20px;border:none;cursor:pointer;border-radius:50%;background:none">
     </div>
     <div class="cg">
-      <button class="btn-ai" onclick="openAI()" data-i18n="editor.ai">🤖 المساعد الذكي</button>
-      <button class="btn-pdf" onclick="window.print()" data-i18n="editor.pdf">📄 Save PDF</button>
+      <button type="button" class="btn-ai" onclick="openAI()" aria-label="المساعد الذكي لتنظيم النص" data-i18n="editor.ai">🤖 المساعد الذكي</button>
+      <button type="button" class="btn-pdf" onclick="window.print()" aria-label="حفظ كملف PDF" data-i18n="editor.pdf">📄 Save PDF</button>
+      <button type="button" class="bmini" onclick="exportCV()" aria-label="تصدير نسخة JSON" title="تصدير نسخة JSON" data-i18n="editor.export">⬇️ تصدير</button>
+      <input type="file" id="jsonUp" accept="application/json,.json" style="display:none" onchange="importCV(this)">
+      <button type="button" class="bmini" onclick="document.getElementById('jsonUp').click()" aria-label="استيراد نسخة JSON" title="استيراد نسخة JSON" data-i18n="editor.import">⬆️ استيراد</button>
     </div>
   </div>
   <div class="phbar">
@@ -812,38 +851,38 @@
     <label><span data-i18n="editor.zoom">🔍 تكبير:</span> <input type="range" id="zR" min=".5" max="2.5" step=".05" value="1" oninput="upPh()"></label>
     <label><span data-i18n="editor.posX">↔️ أفقي:</span> <input type="range" id="xR" min="-100" max="100" value="0" oninput="upPh()"></label>
     <label><span data-i18n="editor.posY">↕️ عمودي:</span> <input type="range" id="yR" min="-100" max="100" value="0" oninput="upPh()"></label>
-    <button class="bmini" onclick="rstPh()" data-i18n="editor.reset">إعادة ضبط</button>
+    <button type="button" class="bmini" onclick="rstPh()" aria-label="إعادة ضبط موضع الصورة" data-i18n="editor.reset">إعادة ضبط</button>
     <input type="file" id="imgUp" accept="image/*" style="display:none" onchange="ldImg(event)">
-    <button class="bmini pr" onclick="document.getElementById('imgUp').click()" data-i18n="editor.changePhoto">تغيير الصورة 📷</button>
+    <button type="button" class="bmini pr" onclick="document.getElementById('imgUp').click()" aria-label="تغيير الصورة الشخصية" data-i18n="editor.changePhoto">تغيير الصورة 📷</button>
   </div>
   <div class="cv-wrap">
     <div class="cvp">
       <aside class="cvsb">
         <div class="phwrap" onclick="document.getElementById('imgUp').click()">
-          <img id="pImg" src="" alt="" style="display:none">
+          <img id="pImg" src="" alt="الصورة الشخصية للسيرة الذاتية" style="display:none">
           <div class="phph" id="pPh"><span style="font-size:36px">👤</span><br><span data-i18n="editor.uploadPhoto">اضغط لتحميل صورتك</span></div>
         </div>
         <div>
           <h3 class="sbt" contenteditable="true" data-i18n="cv.skills">المهارات الأساسية</h3>
           <div class="skl" id="skillsList">
-            <div class="ei"><div class="iact"><button class="ab cl" onclick="cln(this)">📋</button><button class="ab dl" onclick="dl(this)">🗑️</button></div><div class="eb" contenteditable="true" style="font-size:13px">• إدارة عمليات خدمة العملاء</div></div>
-            <div class="ei"><div class="iact"><button class="ab cl" onclick="cln(this)">📋</button><button class="ab dl" onclick="dl(this)">🗑️</button></div><div class="eb" contenteditable="true" style="font-size:13px">• الإشراف على الفرق وتدريب الموظفين</div></div>
-            <div class="ei"><div class="iact"><button class="ab cl" onclick="cln(this)">📋</button><button class="ab dl" onclick="dl(this)">🗑️</button></div><div class="eb" contenteditable="true" style="font-size:13px">• KPIs &amp; SLA Tracking</div></div>
-            <div class="ei"><div class="iact"><button class="ab cl" onclick="cln(this)">📋</button><button class="ab dl" onclick="dl(this)">🗑️</button></div><div class="eb" contenteditable="true" style="font-size:13px">• أتمتة التقارير</div></div>
+            <div class="ei"><div class="iact"><button type="button" class="ab cl" onclick="cln(this)" aria-label="نسخ العنصر" title="نسخ">📋</button><button type="button" class="ab dl" onclick="dl(this)" aria-label="حذف العنصر" title="حذف">🗑️</button></div><div class="eb" contenteditable="true" style="font-size:13px">• إدارة عمليات خدمة العملاء</div></div>
+            <div class="ei"><div class="iact"><button type="button" class="ab cl" onclick="cln(this)" aria-label="نسخ العنصر" title="نسخ">📋</button><button type="button" class="ab dl" onclick="dl(this)" aria-label="حذف العنصر" title="حذف">🗑️</button></div><div class="eb" contenteditable="true" style="font-size:13px">• الإشراف على الفرق وتدريب الموظفين</div></div>
+            <div class="ei"><div class="iact"><button type="button" class="ab cl" onclick="cln(this)" aria-label="نسخ العنصر" title="نسخ">📋</button><button type="button" class="ab dl" onclick="dl(this)" aria-label="حذف العنصر" title="حذف">🗑️</button></div><div class="eb" contenteditable="true" style="font-size:13px">• KPIs &amp; SLA Tracking</div></div>
+            <div class="ei"><div class="iact"><button type="button" class="ab cl" onclick="cln(this)" aria-label="نسخ العنصر" title="نسخ">📋</button><button type="button" class="ab dl" onclick="dl(this)" aria-label="حذف العنصر" title="حذف">🗑️</button></div><div class="eb" contenteditable="true" style="font-size:13px">• أتمتة التقارير</div></div>
           </div>
           <button class="addb" onclick="addSkill()" data-i18n="cv.addSkill">➕ إضافة مهارة</button>
         </div>
         <div>
           <h3 class="sbt" contenteditable="true" data-i18n="cv.languages">اللغات</h3>
           <div class="skl" id="languagesList">
-            <div class="ei"><div class="iact"><button class="ab dl" onclick="dl(this)">🗑️</button></div><div class="eb" contenteditable="true" style="font-size:13px"><strong>العربية:</strong> اللغة الأم</div></div>
-            <div class="ei"><div class="iact"><button class="ab dl" onclick="dl(this)">🗑️</button></div><div class="eb" contenteditable="true" style="font-size:13px"><strong>الإنجليزية:</strong> مستوى مهني</div></div>
+            <div class="ei"><div class="iact"><button type="button" class="ab dl" onclick="dl(this)" aria-label="حذف العنصر" title="حذف">🗑️</button></div><div class="eb" contenteditable="true" style="font-size:13px"><strong>العربية:</strong> اللغة الأم</div></div>
+            <div class="ei"><div class="iact"><button type="button" class="ab dl" onclick="dl(this)" aria-label="حذف العنصر" title="حذف">🗑️</button></div><div class="eb" contenteditable="true" style="font-size:13px"><strong>الإنجليزية:</strong> مستوى مهني</div></div>
           </div>
         </div>
         <div>
           <h3 class="sbt" contenteditable="true" data-i18n="cv.contact">التواصل</h3>
           <div class="skl" id="contactList">
-            <div class="ei"><div class="iact"><button class="ab dl" onclick="dl(this)">🗑️</button></div><div class="eb" contenteditable="true" style="font-size:12.5px">🔗 linkedin.com/in/sadoon</div></div>
+            <div class="ei"><div class="iact"><button type="button" class="ab dl" onclick="dl(this)" aria-label="حذف العنصر" title="حذف">🗑️</button></div><div class="eb" contenteditable="true" style="font-size:12.5px">🔗 linkedin.com/in/sadoon</div></div>
           </div>
         </div>
       </aside>
@@ -863,7 +902,7 @@
           <h3 class="stit"><span>💼</span><span contenteditable="true" data-i18n="cv.exp">الخبرات المهنية والمشاريع</span></h3>
           <div class="expl" id="expList">
             <div class="ei">
-              <div class="iact"><button class="ab mg" onclick="enh(this)">🪄 <span data-i18n="cv.enhance">حسّن</span></button><button class="ab cl" onclick="cln(this)">📋</button><button class="ab dl" onclick="dl(this)">🗑️</button></div>
+              <div class="iact"><button type="button" class="ab mg" onclick="enh(this)" aria-label="تحسين صياغة النص" title="تحسين النص">🪄 <span data-i18n="cv.enhance">حسّن</span></button><button type="button" class="ab cl" onclick="cln(this)" aria-label="نسخ العنصر" title="نسخ">📋</button><button type="button" class="ab dl" onclick="dl(this)" aria-label="حذف العنصر" title="حذف">🗑️</button></div>
               <div class="jh"><div><span class="jr eb" contenteditable="true">مشرف خدمة العملاء الواردة</span><span style="color:#94a3b8;margin:0 4px">—</span><span class="jco eb" contenteditable="true">زين كاش (ZainCash)</span></div><div class="jd eb" contenteditable="true">مايو 2024 – الحالي</div></div>
               <ul class="buls eb" contenteditable="true"><li>الإشراف المباشر على فريق يضم أكثر من 20 موظفاً.</li><li>بناء لوحات بيانات تشغيلية وتتبّع مؤشرات الأداء.</li><li>حل الشكاوى الحرجة والتنسيق مع الأقسام المختلفة.</li></ul>
             </div>
@@ -874,7 +913,7 @@
           <h3 class="stit"><span>🎓</span><span contenteditable="true" data-i18n="cv.edu">التعليم والمؤهلات</span></h3>
           <div class="expl" id="eduList">
             <div class="ei">
-              <div class="iact"><button class="ab cl" onclick="cln(this)">📋</button><button class="ab dl" onclick="dl(this)">🗑️</button></div>
+              <div class="iact"><button type="button" class="ab cl" onclick="cln(this)" aria-label="نسخ العنصر" title="نسخ">📋</button><button type="button" class="ab dl" onclick="dl(this)" aria-label="حذف العنصر" title="حذف">🗑️</button></div>
               <div class="jh"><span class="jr eb" contenteditable="true">بكالوريوس في إدارة الأعمال / تكنولوجيا المعلومات</span><div class="jd eb" contenteditable="true">2019 – 2023</div></div>
               <div class="buls eb" contenteditable="true">جامعة بغداد</div>
             </div>
@@ -887,7 +926,7 @@
 </div><!-- #ep -->
 
 <!-- AI MODAL -->
-<div class="mov" id="aiOv" onclick="cAIOut(event)">
+<div class="mov" id="aiOv" onclick="cAIOut(event)" role="dialog" aria-modal="true" aria-label="المساعد الذكي">
   <div class="mod">
     <div class="mhd"><div style="display:flex;align-items:center;gap:10px"><span style="font-size:24px">🤖</span><div><h3 style="font-size:16px;font-weight:800" data-i18n="ai.title">وكيل الـ CV الذكي</h3><span style="font-size:11px;opacity:.8" data-i18n="ai.sub">مساعدك الشخصي لسيرة ذاتية احترافية</span></div></div><button onclick="cAI()" style="background:rgba(255,255,255,.15);border:none;color:#fff;width:32px;height:32px;border-radius:50%;font-size:16px;cursor:pointer">✕</button></div>
     <div class="mtabs">
@@ -983,6 +1022,7 @@ const i18n = {
     "editor.theme": "🎨 القالب:", "editor.ai": "🤖 المساعد الذكي", "editor.pdf": "📄 Save PDF",
     "editor.photo": "🖼️ الصورة:", "editor.zoom": "🔍 تكبير:", "editor.posX": "↔️ أفقي:", "editor.posY": "↕️ عمودي:",
     "editor.reset": "إعادة ضبط", "editor.changePhoto": "تغيير الصورة 📷", "editor.uploadPhoto": "اضغط لتحميل صورتك",
+    "editor.export": "⬇️ تصدير", "editor.import": "⬆️ استيراد",
     "cv.skills": "المهارات الأساسية", "cv.languages": "اللغات", "cv.contact": "التواصل",
     "cv.summary": "الملخص المهني", "cv.exp": "الخبرات المهنية والمشاريع", "cv.edu": "التعليم والمؤهلات",
     "cv.addSkill": "➕ إضافة مهارة", "cv.addExp": "➕ إضافة خبرة أو مشروع", "cv.addEdu": "➕ إضافة مؤهل تعليمي",
@@ -1053,6 +1093,7 @@ const i18n = {
     "editor.theme": "🎨 Template:", "editor.ai": "🤖 AI Assistant", "editor.pdf": "📄 Save PDF",
     "editor.photo": "🖼️ Photo:", "editor.zoom": "🔍 Zoom:", "editor.posX": "↔️ Horizontal:", "editor.posY": "↕️ Vertical:",
     "editor.reset": "Reset", "editor.changePhoto": "Change Photo 📷", "editor.uploadPhoto": "Click to upload your photo",
+    "editor.export": "⬇️ Export", "editor.import": "⬆️ Import",
     "cv.skills": "Core Skills", "cv.languages": "Languages", "cv.contact": "Social Links",
     "cv.summary": "Professional Summary", "cv.exp": "Work Experience & Projects", "cv.edu": "Education & Qualifications",
     "cv.addSkill": "➕ Add Skill", "cv.addExp": "➕ Add Experience or Project", "cv.addEdu": "➕ Add Education",
@@ -1339,7 +1380,7 @@ function loadCvSample(l) {
     s.skills.forEach(sk => {
       const d = document.createElement('div');
       d.className = 'ei';
-      d.innerHTML = `<div class="iact"><button class="ab cl" onclick="cln(this)">📋</button><button class="ab dl" onclick="dl(this)">🗑️</button></div><div class="eb" contenteditable="true" style="font-size:13px">${sk}</div>`;
+      d.innerHTML = `<div class="iact"><button type="button" class="ab cl" onclick="cln(this)" aria-label="نسخ العنصر" title="نسخ">📋</button><button type="button" class="ab dl" onclick="dl(this)" aria-label="حذف العنصر" title="حذف">🗑️</button></div><div class="eb" contenteditable="true" style="font-size:13px">${sk}</div>`;
       sList.appendChild(d);
     });
   }
@@ -1351,7 +1392,7 @@ function loadCvSample(l) {
     s.languages.forEach(lg => {
       const d = document.createElement('div');
       d.className = 'ei';
-      d.innerHTML = `<div class="iact"><button class="ab dl" onclick="dl(this)">🗑️</button></div><div class="eb" contenteditable="true" style="font-size:13px">${lg}</div>`;
+      d.innerHTML = `<div class="iact"><button type="button" class="ab dl" onclick="dl(this)" aria-label="حذف العنصر" title="حذف">🗑️</button></div><div class="eb" contenteditable="true" style="font-size:13px">${lg}</div>`;
       langBox.appendChild(d);
     });
   }
@@ -1360,7 +1401,7 @@ function loadCvSample(l) {
   const contactBox = document.getElementById('contactList');
   if (contactBox) {
     contactBox.innerHTML = `
-      <div class="ei"><div class="iact"><button class="ab dl" onclick="dl(this)">🗑️</button></div><div class="eb" contenteditable="true" style="font-size:12.5px">${s.social}</div></div>
+      <div class="ei"><div class="iact"><button type="button" class="ab dl" onclick="dl(this)" aria-label="حذف العنصر" title="حذف">🗑️</button></div><div class="eb" contenteditable="true" style="font-size:12.5px">${s.social}</div></div>
     `;
   }
 
@@ -1374,7 +1415,7 @@ function loadCvSample(l) {
       const bulsHtml = exp.bullets.map(b => `<li>${b}</li>`).join('');
       const enhanceTxt = l === 'ar' ? 'حسّن' : 'Enhance';
       d.innerHTML = `
-        <div class="iact"><button class="ab mg" onclick="enh(this)">🪄 <span data-i18n="cv.enhance">${enhanceTxt}</span></button><button class="ab cl" onclick="cln(this)">📋</button><button class="ab dl" onclick="dl(this)">🗑️</button></div>
+        <div class="iact"><button type="button" class="ab mg" onclick="enh(this)" aria-label="تحسين صياغة النص" title="تحسين النص">🪄 <span data-i18n="cv.enhance">${enhanceTxt}</span></button><button type="button" class="ab cl" onclick="cln(this)" aria-label="نسخ العنصر" title="نسخ">📋</button><button type="button" class="ab dl" onclick="dl(this)" aria-label="حذف العنصر" title="حذف">🗑️</button></div>
         <div class="jh"><div><span class="jr eb" contenteditable="true">${exp.role}</span><span style="color:#94a3b8;margin:0 4px">—</span><span class="jco eb" contenteditable="true">${exp.company}</span></div><div class="jd eb" contenteditable="true">${exp.period}</div></div>
         <ul class="buls eb" contenteditable="true">${bulsHtml}</ul>
       `;
@@ -1390,7 +1431,7 @@ function loadCvSample(l) {
       const d = document.createElement('div');
       d.className = 'ei';
       d.innerHTML = `
-        <div class="iact"><button class="ab cl" onclick="cln(this)">📋</button><button class="ab dl" onclick="dl(this)">🗑️</button></div>
+        <div class="iact"><button type="button" class="ab cl" onclick="cln(this)" aria-label="نسخ العنصر" title="نسخ">📋</button><button type="button" class="ab dl" onclick="dl(this)" aria-label="حذف العنصر" title="حذف">🗑️</button></div>
         <div class="jh"><span class="jr eb" contenteditable="true">${edu.degree}</span><div class="jd eb" contenteditable="true">${edu.period}</div></div>
         <div class="buls eb" contenteditable="true">${edu.school}</div>
       `;
@@ -1447,19 +1488,19 @@ function cln(b) {
 function addExp() {
   const l = document.getElementById('expList'), ar = siteLang === 'ar', d = document.createElement('div');
   d.className = 'ei'; d.style.cssText = 'opacity:0;transform:translateY(-8px);transition:all .25s';
-  d.innerHTML = `<div class="iact"><button class="ab mg" onclick="enh(this)">🪄 <span>${ar?'حسّن':'Enhance'}</span></button><button class="ab cl" onclick="cln(this)">📋</button><button class="ab dl" onclick="dl(this)">🗑️</button></div><div class="jh"><div><span class="jr eb" contenteditable="true">${ar?'المسمى الوظيفي':'Job Title'}</span><span style="color:#94a3b8;margin:0 4px">—</span><span class="jco eb" contenteditable="true">${ar?'اسم الشركة':'Company Name'}</span></div><div class="jd eb" contenteditable="true">2024 – Present</div></div><ul class="buls eb" contenteditable="true"><li>${ar?'اكتب إنجازاتك هنا...':'Key achievement here...'}</li></ul>`;
+  d.innerHTML = `<div class="iact"><button type="button" class="ab mg" onclick="enh(this)" aria-label="تحسين صياغة النص" title="تحسين النص">🪄 <span>${ar?'حسّن':'Enhance'}</span></button><button type="button" class="ab cl" onclick="cln(this)" aria-label="نسخ العنصر" title="نسخ">📋</button><button type="button" class="ab dl" onclick="dl(this)" aria-label="حذف العنصر" title="حذف">🗑️</button></div><div class="jh"><div><span class="jr eb" contenteditable="true">${ar?'المسمى الوظيفي':'Job Title'}</span><span style="color:#94a3b8;margin:0 4px">—</span><span class="jco eb" contenteditable="true">${ar?'اسم الشركة':'Company Name'}</span></div><div class="jd eb" contenteditable="true">2024 – Present</div></div><ul class="buls eb" contenteditable="true"><li>${ar?'اكتب إنجازاتك هنا...':'Key achievement here...'}</li></ul>`;
   l.appendChild(d); requestAnimationFrame(() => { d.style.opacity = '1'; d.style.transform = 'translateY(0)'; });
 }
 function addSkill(t) {
   const l = document.getElementById('skillsList'), ar = siteLang === 'ar', tx = t || (ar ? '• مهارة جديدة' : '• New Skill'), d = document.createElement('div');
   d.className = 'ei'; d.style.cssText = 'opacity:0;transition:all .2s';
-  d.innerHTML = `<div class="iact"><button class="ab cl" onclick="cln(this)">📋</button><button class="ab dl" onclick="dl(this)">🗑️</button></div><div class="eb" contenteditable="true" style="font-size:13px">${tx}</div>`;
+  d.innerHTML = `<div class="iact"><button type="button" class="ab cl" onclick="cln(this)" aria-label="نسخ العنصر" title="نسخ">📋</button><button type="button" class="ab dl" onclick="dl(this)" aria-label="حذف العنصر" title="حذف">🗑️</button></div><div class="eb" contenteditable="true" style="font-size:13px">${tx}</div>`;
   l.appendChild(d); requestAnimationFrame(() => { d.style.opacity = '1'; });
 }
 function addEdu() {
   const l = document.getElementById('eduList'), ar = siteLang === 'ar', d = document.createElement('div');
   d.className = 'ei'; d.style.cssText = 'opacity:0;transform:translateY(-8px);transition:all .25s';
-  d.innerHTML = `<div class="iact"><button class="ab cl" onclick="cln(this)">📋</button><button class="ab dl" onclick="dl(this)">🗑️</button></div><div class="jh"><span class="jr eb" contenteditable="true">${ar?'اسم الشهادة':'Degree Title'}</span><div class="jd eb" contenteditable="true">2024</div></div><div class="buls eb" contenteditable="true">${ar?'الجامعة':'University'}</div>`;
+  d.innerHTML = `<div class="iact"><button type="button" class="ab cl" onclick="cln(this)" aria-label="نسخ العنصر" title="نسخ">📋</button><button type="button" class="ab dl" onclick="dl(this)" aria-label="حذف العنصر" title="حذف">🗑️</button></div><div class="jh"><span class="jr eb" contenteditable="true">${ar?'اسم الشهادة':'Degree Title'}</span><div class="jd eb" contenteditable="true">2024</div></div><div class="buls eb" contenteditable="true">${ar?'الجامعة':'University'}</div>`;
   l.appendChild(d); requestAnimationFrame(() => { d.style.opacity = '1'; d.style.transform = 'translateY(0)'; });
 }
 function ldImg(e) {
@@ -1611,6 +1652,38 @@ try {
   // Persist every edit: typing, photo, add/delete items, transforms (inside the CV) and theme (body class).
   new MutationObserver(debouncedSave).observe(cvp, { subtree: true, childList: true, characterData: true, attributes: true });
   new MutationObserver(debouncedSave).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+
+  // Export the current CV as a JSON file (portable across devices/browsers).
+  window.exportCV = function () {
+    try {
+      saveCV();
+      const data = localStorage.getItem(KEY) || JSON.stringify({ cvp: cvp.innerHTML, theme: currentTheme() });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([data], { type: 'application/json' }));
+      a.download = 'cv-studio-' + new Date().toISOString().slice(0, 10) + '.json';
+      a.click();
+      URL.revokeObjectURL(a.href);
+    } catch (e) {}
+  };
+
+  // Import a previously exported JSON file and reload to apply it.
+  window.importCV = function (input) {
+    const f = input && input.files && input.files[0];
+    if (!f) return;
+    const r = new FileReader();
+    r.onload = ev => {
+      try {
+        const d = JSON.parse(ev.target.result);
+        if (!d || typeof d.cvp !== 'string') throw new Error('bad');
+        localStorage.setItem(KEY, JSON.stringify(d));
+        location.reload();
+      } catch (e) {
+        alert((typeof siteLang !== 'undefined' && siteLang === 'en') ? 'Invalid or corrupted file.' : 'ملف غير صالح أو تالف.');
+      }
+    };
+    r.readAsText(f);
+    input.value = '';
+  };
 
   // Escape hatch to wipe the saved CV and start from the default sample.
   window.clearSavedCV = function () { try { localStorage.removeItem(KEY); } catch (e) {} location.reload(); };
