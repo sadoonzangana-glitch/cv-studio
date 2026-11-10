@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title data-i18n="meta.title">CV Studio — منشئ السيرة الذاتية الاحترافي</title>
-  <meta name="description" data-i18n="meta.desc" content="منشئ سيرة ذاتية احترافي بـ10 قوالب رسمية وتعبئة سريعة من نص، بالعربية والإنجليزية.">
+  <meta name="description" data-i18n="meta.desc" content="منشئ سيرة ذاتية احترافي بـ14 قالباً رسمية وتعبئة سريعة من نص، بالعربية والإنجليزية.">
   <meta name="author" content="sadoonzangana">
   <meta name="theme-color" content="#2563EB">
   <meta name="robots" content="index, follow">
@@ -14,7 +14,7 @@
   <!-- Open Graph / social preview -->
   <meta property="og:type" content="website">
   <meta property="og:title" content="CV Studio — منشئ السيرة الذاتية الاحترافي">
-  <meta property="og:description" content="أنشئ سيرة ذاتية احترافية بـ 10 قوالب ودعم كامل للعربية والإنجليزية.">
+  <meta property="og:description" content="أنشئ سيرة ذاتية احترافية بـ 14 قالباً ودعم كامل للعربية والإنجليزية.">
   <meta property="og:url" content="https://sadoonzangana-glitch.github.io/cv-studio/">
   <meta property="og:image" content="https://sadoonzangana-glitch.github.io/cv-studio/assets/landing_en.png">
   <meta property="og:locale" content="ar_IQ">
@@ -529,6 +529,21 @@
     .theme-onyx .hban{background:transparent !important;border:none !important;border-bottom:2px solid var(--gold) !important;padding:0 0 12px 0 !important;margin-bottom:4px;}
 
 
+    /* Realistic gallery mini-previews */
+    .tpl-item .mini{display:flex;height:155px;border-radius:8px 8px 0 0;overflow:hidden;background:#fff;font-family:'Cairo',sans-serif}
+    .tpl-item .mini-side{width:38%;padding:11px 8px;display:flex;flex-direction:column;align-items:center;gap:6px}
+    .tpl-item .mini-ava{width:40px;height:40px;border-radius:50%;background:#dbe2ea center/cover no-repeat;border:2px solid #fff;flex:0 0 auto}
+    .tpl-item .mini-ava.sq{border-radius:7px}
+    .tpl-item .mini-main{flex:1;padding:13px 11px;display:flex;flex-direction:column;gap:5px;text-align:start}
+    .tpl-item .mini-name{font-size:12px;font-weight:900;line-height:1.1}
+    .tpl-item .mini-role{font-size:8.5px;font-weight:700}
+    .tpl-item .mini-h{font-size:8px;font-weight:800;text-transform:uppercase;letter-spacing:.4px;margin-top:3px}
+    .tpl-item .mini-h.bar{padding:2px 7px;border-radius:3px;color:#fff;align-self:flex-start}
+    .tpl-item .mini-ln{height:3px;border-radius:2px;background:currentColor;opacity:.2}
+    .tpl-item .mini-ln.s{width:62%}
+    .tpl-item .mini-side .mini-ln{width:82%}
+    .tpl-item .tlbl{display:flex;align-items:center;justify-content:space-between;padding:10px 12px}
+
     /* ===== Five new designer templates (with photo) ===== */
     /* Aurora — light, amber, circular photo, timeline entries */
     .theme-aurora .cvsb{background:#FAF7F0 !important;color:#3A3327 !important;}
@@ -677,7 +692,7 @@
         <div class="step-n" data-i18n="how.s1.num">١</div>
         <div class="step-ico s1">🎨</div>
         <div class="step-t" data-i18n="how.s1.t">اختر القالب</div>
-        <p class="step-d" data-i18n="how.s1.d">اختر من بين 5 قوالب احترافية مصممة لإبهار مسؤولي التوظيف مع ألوان قابلة للتخصيص.</p>
+        <p class="step-d" data-i18n="how.s1.d">اختر من بين 14 قالباً احترافياً مصممة لإبهار مسؤولي التوظيف مع ألوان قابلة للتخصيص.</p>
       </div>
       <div class="step fu" style="transition-delay:.1s">
         <div class="step-n" data-i18n="how.s2.num">٢</div>
@@ -697,111 +712,17 @@
   <!-- TEMPLATES -->
   <section class="sec tpl-sec" id="sec-tpl">
     <div class="stag" data-i18n="tpl.tag">القوالب</div>
-    <h2 class="sh2" data-i18n="tpl.h2">10 قوالب احترافية مصممة لتبهر مسؤولي التوظيف</h2>
+    <h2 class="sh2" data-i18n="tpl.h2">14 قالباً احترافياً مصمماً لتبهر مسؤولي التوظيف</h2>
     <p class="ssub" data-i18n="tpl.sub">مختبرة ومعتمدة من خبراء التوظيف وأنظمة الفرز الآلي ATS.</p>
     
     <!-- GALLERY CATEGORY FILTERS -->
     <div style="display:flex;justify-content:center;gap:10px;margin-bottom:28px;flex-wrap:wrap">
-      <button class="cp active" onclick="filterTpls('all',this)" data-i18n="tpl.filter.all">🌟 الكل (10)</button>
-      <button class="cp" onclick="filterTpls('photo',this)" data-i18n="tpl.filter.photo">📸 مع صورة (8)</button>
+      <button class="cp active" onclick="filterTpls('all',this)" data-i18n="tpl.filter.all">🌟 الكل</button>
+      <button class="cp" onclick="filterTpls('photo',this)" data-i18n="tpl.filter.photo">📸 مع صورة</button>
       <button class="cp" onclick="filterTpls('nophoto',this)" data-i18n="tpl.filter.nophoto">🚫 بدون صورة - ATS (2)</button>
     </div>
 
-    <div class="tpl-scroll" id="tplGrid">
-      <!-- 1. Executive Pro -->
-      <div class="tc tpl-item" data-cat="photo" onclick="openEditorWith('theme-executive')">
-        <div class="tp ts">
-          <div class="tsc" style="background:#0F172A"><div style="width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.2);margin-bottom:10px"></div><div class="tb" style="background:rgba(255,255,255,.5);width:80%"></div><div class="tb" style="background:rgba(255,255,255,.3);width:60%"></div><div style="border-bottom:1px solid rgba(255,255,255,.1);margin:8px 0"></div><div class="tb" style="background:rgba(255,255,255,.3)"></div><div class="tb" style="background:rgba(255,255,255,.3);width:70%"></div></div>
-          <div class="tmc"><div style="background:rgba(30,58,138,.08);padding:8px;border-radius:6px;border-right:4px solid #1E3A8A;margin-bottom:10px"><div class="tb l" style="background:#0F172A;width:70%"></div><div class="tb m" style="background:#1E3A8A"></div></div><div class="tb" style="background:#1E3A8A;width:40%;height:6px;margin-bottom:6px"></div><div class="tb w8"></div><div class="tb w6"></div><div class="tsp"></div><div class="tb" style="background:#1E3A8A;width:40%;height:6px;margin-bottom:6px"></div><div class="tb w8"></div></div>
-        </div>
-        <div class="tlbl"><span class="tn">👔 Executive Pro</span><span class="tbdg" style="background:#EFF6FF;color:#1D4ED8" data-i18n="tpl.pop">الأكثر طلباً</span></div>
-      </div>
-
-      <!-- 2. ATS Clean (No Photo) -->
-      <div class="tc tpl-item" data-cat="nophoto" onclick="openEditorWith('theme-ats')">
-        <div class="tp" style="background:#FFFFFF;padding:16px;display:flex;flex-direction:column;gap:8px">
-          <div style="text-align:center;border-bottom:2px solid #2563EB;padding-bottom:8px"><div class="tb l" style="background:#0F172A;width:60%;margin:0 auto 4px auto"></div><div class="tb m" style="background:#2563EB;width:40%;margin:0 auto 6px auto"></div><div class="tb s" style="background:#94A3B8;width:75%;margin:0 auto"></div></div>
-          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;padding-bottom:6px;border-bottom:1px solid #E2E8F0"><div class="tb" style="background:#64748B"></div><div class="tb" style="background:#64748B"></div><div class="tb" style="background:#64748B"></div></div>
-          <div class="tb" style="background:#2563EB;width:35%;height:6px"></div><div class="tb w8"></div><div class="tb w6"></div>
-          <div class="tsp"></div><div class="tb" style="background:#2563EB;width:35%;height:6px"></div><div class="tb w8"></div><div class="tb w5"></div>
-        </div>
-        <div class="tlbl"><span class="tn">📄 ATS Clean</span><span class="tbdg" style="background:#FEF2F2;color:#DC2626" data-i18n="tpl.nophoto">بدون صورة</span></div>
-      </div>
-
-      <!-- 3. Silicon Tech -->
-      <div class="tc tpl-item" data-cat="photo" onclick="openEditorWith('theme-tech')">
-        <div class="tp ts">
-          <div class="tsc" style="background:#0D1117"><div style="width:42px;height:42px;border-radius:50%;background:#22D3EE;opacity:.25;margin-bottom:10px"></div><div style="display:flex;flex-wrap:wrap;gap:3px"><div style="background:rgba(34,211,238,.2);height:12px;width:28px;border-radius:3px"></div><div style="background:rgba(34,211,238,.2);height:12px;width:34px;border-radius:3px"></div><div style="background:rgba(34,211,238,.2);height:12px;width:24px;border-radius:3px"></div></div></div>
-          <div class="tmc"><div style="background:rgba(34,211,238,.07);padding:8px;border-radius:6px;border-right:3px solid #22D3EE;margin-bottom:8px"><div class="tb l" style="background:#0F172A;width:75%"></div><div class="tb m" style="background:#22D3EE"></div></div><div style="border-right:2px solid #22D3EE;padding-right:8px;margin-bottom:6px"><div class="tb" style="background:#0F172A;width:50%"></div><div class="tb w8"></div></div><div style="border-right:2px solid #22D3EE;padding-right:8px"><div class="tb" style="background:#0F172A;width:50%"></div><div class="tb w6"></div></div></div>
-        </div>
-        <div class="tlbl"><span class="tn">⚡ Silicon Tech</span><span class="tbdg" style="background:#ECFEFF;color:#0891B2">IT & Tech</span></div>
-      </div>
-
-      <!-- 4. Harvard Classic (No Photo) -->
-      <div class="tc tpl-item" data-cat="nophoto" onclick="openEditorWith('theme-harvard')">
-        <div class="tp" style="background:#FAFAFA;padding:16px;display:flex;flex-direction:column;gap:8px;border:1px solid #E2E8F0">
-          <div style="text-align:center;border-bottom:3px double #0F172A;padding-bottom:8px"><div class="tb l" style="background:#0F172A;width:55%;height:9px;margin:0 auto 4px auto"></div><div class="tb s" style="background:#475569;width:70%;margin:0 auto"></div></div>
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;border-bottom:1px solid #CBD5E1;padding-bottom:6px"><div class="tb" style="background:#334155"></div><div class="tb" style="background:#334155"></div></div>
-          <div class="tb" style="background:#0F172A;width:40%;height:6px"></div><div class="tb w8"></div><div class="tb w6"></div>
-          <div class="tsp"></div><div class="tb" style="background:#0F172A;width:40%;height:6px"></div><div class="tb w7"></div>
-        </div>
-        <div class="tlbl"><span class="tn">🏛️ Harvard Classic</span><span class="tbdg" style="background:#FEF2F2;color:#DC2626" data-i18n="tpl.nophoto">بدون صورة</span></div>
-      </div>
-
-      <!-- 5. Nordic Header -->
-      <div class="tc tpl-item" data-cat="photo" onclick="openEditorWith('theme-nordic')">
-        <div class="tp" style="background:#FFFFFF;display:flex;flex-direction:column">
-          <div style="background:#2563EB;padding:12px;display:flex;align-items:center;gap:8px"><div style="width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.3)"></div><div style="flex:1"><div class="tb l" style="background:#FFFFFF;width:60%"></div><div class="tb s" style="background:rgba(255,255,255,.6);width:40%"></div></div></div>
-          <div style="display:grid;grid-template-columns:35% 65%;flex:1;padding:10px;gap:8px"><div style="background:#F8FAFC;padding:6px;border-radius:4px"><div class="tb" style="background:#2563EB;width:60%"></div><div class="tb s" style="background:#94A3B8"></div><div class="tb s" style="background:#94A3B8"></div></div><div><div class="tb" style="background:#2563EB;width:50%"></div><div class="tb w8"></div><div class="tb w6"></div></div></div>
-        </div>
-        <div class="tlbl"><span class="tn">🌐 Nordic Header</span><span class="tbdg" style="background:#F0FDF4;color:#16A34A" data-i18n="tpl.new">جديد</span></div>
-      </div>
-
-      <!-- 6. Adeline Agency -->
-      <div class="tc tpl-item" data-cat="photo" onclick="openEditorWith('theme-adeline')">
-        <div class="tp ts">
-          <div class="tsc" style="background:#FFFFFF;border-right:1.5px solid #F1F5F9"><div style="width:42px;height:42px;border-radius:50%;border:3px solid #FBBF24;background:#0F172A;margin-bottom:10px"></div><div class="tb" style="background:#0F172A;width:70%"></div><div class="tb" style="background:#64748B"></div></div>
-          <div class="tmc"><div style="border-bottom:2px solid #F1F5F9;padding-bottom:6px;margin-bottom:8px"><div class="tb l" style="background:#0F172A;width:75%"></div><div class="tb m" style="background:#64748B;width:45%"></div></div><div style="border-right:2px solid #0F172A;padding-right:8px;margin-bottom:6px"><div class="tb" style="background:#FBBF24;width:40%;height:6px"></div><div class="tb w8"></div></div></div>
-        </div>
-        <div class="tlbl"><span class="tn">🟡 Adeline Palmerston</span><span class="tbdg" style="background:#FEF3C7;color:#D97706">Agency</span></div>
-      </div>
-
-      <!-- 7. Corporate Luxe -->
-      <div class="tc tpl-item" data-cat="photo" onclick="openEditorWith('theme-corporate')">
-        <div class="tp ts">
-          <div class="tsc" style="background:#0B2545"><div style="width:42px;height:42px;border-radius:50%;background:rgba(238,244,248,.2);margin-bottom:10px"></div><div class="tb" style="background:#8DA9C4;width:80%"></div><div class="tb" style="background:#8DA9C4;width:60%"></div></div>
-          <div class="tmc"><div style="background:#EEF4F8;padding:8px;border-radius:6px;border-right:4px solid #0B2545;margin-bottom:8px"><div class="tb l" style="background:#0B2545;width:75%"></div><div class="tb m" style="background:#134074"></div></div><div class="tb" style="background:#0B2545;width:40%;height:6px"></div><div class="tb w8"></div></div>
-        </div>
-        <div class="tlbl"><span class="tn">💎 Corporate Luxe</span><span class="tbdg" style="background:#F0FDF4;color:#16A34A" data-i18n="tpl.new">جديد</span></div>
-      </div>
-
-      <!-- 8. Adnan Ackerman -->
-      <div class="tc tpl-item" data-cat="photo" onclick="openEditorWith('theme-ackerman')">
-        <div class="tp ts" style="background:#FAF8F5;border:1.5px solid #0F172A">
-          <div class="tsc" style="background:#FAF8F5;border-right:1.5px solid #0F172A"><div style="width:38px;height:44px;border-radius:2px;border:1.5px solid #0F172A;background:#F59E0B;box-shadow:2px 2px 0px #0F172A;margin-bottom:8px"></div><div style="border:1px solid #0F172A;padding:2px;background:#FFF"><div class="tb s" style="background:#0F172A"></div></div></div>
-          <div class="tmc"><div style="display:flex;flex-direction:column;gap:4px;margin-bottom:8px"><div style="border:1.5px solid #0F172A;padding:3px;background:#FFF;width:60%"><div class="tb l" style="background:#0F172A"></div></div><div style="border:1.5px solid #0F172A;padding:2px;background:#F59E0B;width:45%"><div class="tb s" style="background:#0F172A"></div></div></div><div style="border:1.5px solid #0F172A;padding:4px;background:#FFF"><div class="tb w8"></div></div></div>
-        </div>
-        <div class="tlbl"><span class="tn">📦 Adnan Ackerman</span><span class="tbdg" style="background:#FEF3C7;color:#B45309">Brutalist</span></div>
-      </div>
-
-      <!-- 9. Yonne Steve -->
-      <div class="tc tpl-item" data-cat="photo" onclick="openEditorWith('theme-yonne')">
-        <div class="tp ts" style="background:#F8F5EE;border-left:3px solid #C85A32">
-          <div class="tsc" style="background:#F8F5EE;border-right:1px solid #E5DFD5"><div style="width:38px;height:48px;border-radius:2px;border:1px solid #1F2421;background:#EAE5DC;margin-bottom:8px"></div><div class="tb s" style="background:#C85A32"></div></div>
-          <div class="tmc"><div style="background:#EAE5DC;border-radius:4px;padding:6px;margin-bottom:8px"><div class="tb l" style="background:#C85A32;width:70%"></div><div class="tb s" style="background:#64748B"></div></div><div style="border-bottom:1px dashed #D5CFC5;padding-bottom:4px"><div class="tb" style="background:#C85A32;width:40%;height:5px"></div><div class="tb w8"></div></div></div>
-        </div>
-        <div class="tlbl"><span class="tn">🏛️ Yonne Steve</span><span class="tbdg" style="background:#FFF1F2;color:#BE123C">Editorial</span></div>
-      </div>
-
-      <!-- 10. Clean Two-Column -->
-      <div class="tc tpl-item" data-cat="photo" onclick="openEditorWith('theme-twocolumn')">
-        <div class="tp ts">
-          <div class="tsc" style="background:#FFFFFF;border-right:1px solid #E2E8F0"><div style="width:42px;height:42px;border-radius:50%;background:#E2E8F0;margin-bottom:10px"></div><div class="tb" style="background:#2563EB;width:60%"></div><div class="tb" style="background:#94A3B8"></div></div>
-          <div class="tmc"><div style="border-bottom:1px solid #E2E8F0;padding-bottom:6px;margin-bottom:8px"><div class="tb l" style="background:#0F172A;width:70%"></div></div><div class="tb" style="background:#2563EB;width:40%;height:6px"></div><div class="tb w8"></div><div class="tb w5"></div></div>
-        </div>
-        <div class="tlbl"><span class="tn">⚖️ Clean Dual</span><span class="tbdg" style="background:#F8FAFC;color:#0284C7">Clean</span></div>
-      </div>
-    </div>
+    <div class="tpl-scroll" id="tplGrid"></div>
 
     <div style="text-align:center;margin-top:28px">
       <button class="btn-hero" onclick="openEditor()" data-i18n="tpl.btn">🚀 جرب القوالب مجاناً</button>
@@ -1064,7 +985,7 @@
 const i18n = {
   ar: {
     "meta.title": "CV Studio — منشئ السيرة الذاتية الاحترافي",
-    "meta.desc": "منشئ سيرة ذاتية احترافي بـ10 قوالب رسمية وتعبئة سريعة من نص، بالعربية والإنجليزية",
+    "meta.desc": "منشئ سيرة ذاتية احترافي بـ14 قالباً رسمية وتعبئة سريعة من نص، بالعربية والإنجليزية",
     "nav.how": "كيف يعمل؟",
     "nav.tpl": "القوالب",
     "nav.feat": "المميزات",
@@ -1085,11 +1006,11 @@ const i18n = {
     "how.tag": "خطوات بسيطة",
     "how.h2": "سيرتك الذاتية في 3 خطوات",
     "how.sub": "بدون تعقيد، فقط ثلاث خطوات وسيرتك جاهزة.",
-    "how.s1.num": "١", "how.s1.t": "اختر القالب", "how.s1.d": "اختر من بين 5 قوالب احترافية مصممة لإبهار مسؤولي التوظيف مع ألوان قابلة للتخصيص.",
+    "how.s1.num": "١", "how.s1.t": "اختر القالب", "how.s1.d": "اختر من بين 14 قالباً احترافياً مصممة لإبهار مسؤولي التوظيف مع ألوان قابلة للتخصيص.",
     "how.s2.num": "٢", "how.s2.t": "أضف معلوماتك", "how.s2.d": "اكتب بياناتك مباشرة، أو الصق نصاً عنك لتُستخرج معلوماتك وتُعبّأ الحقول تلقائياً.",
     "how.s3.num": "٣", "how.s3.t": "حمّل الـ PDF", "how.s3.d": "اضغط زر واحد واحصل على سيرتك كـ PDF احترافي جاهز للإرسال الفوري.",
-    "tpl.tag": "القوالب", "tpl.h2": "10 قوالب احترافية مصممة لتبهر مسؤولي التوظيف", "tpl.sub": "مختبرة ومعتمدة من خبراء التوظيف وأنظمة الفرز الآلي ATS.",
-    "tpl.filter.all": "🌟 الكل (10)", "tpl.filter.photo": "📸 مع صورة (8)", "tpl.filter.nophoto": "🚫 بدون صورة - ATS (2)",
+    "tpl.tag": "القوالب", "tpl.h2": "14 قالباً احترافياً مصمماً لتبهر مسؤولي التوظيف", "tpl.sub": "مختبرة ومعتمدة من خبراء التوظيف وأنظمة الفرز الآلي ATS.",
+    "tpl.filter.all": "🌟 الكل", "tpl.filter.photo": "📸 مع صورة", "tpl.filter.nophoto": "🚫 بدون صورة - ATS (2)",
     "tpl.pop": "الأكثر طلباً", "tpl.new": "جديد", "tpl.nophoto": "بدون صورة",
     "tpl.free": "مجاني", "tpl.premium": "مميز", "tpl.btn": "🚀 جرب القوالب مجاناً",
     "feat.tag": "مميزات حصرية", "feat.h2": "أدوات تجعل سيرتك تتميز", "feat.sub": "كل ما تحتاجه لإنشاء سيرة ذاتية تفتح لك الأبواب.",
@@ -1136,7 +1057,7 @@ const i18n = {
   },
   en: {
     "meta.title": "CV Studio — Professional Resume Builder",
-    "meta.desc": "A professional resume builder with 10 formal templates and quick fill-from-text, in Arabic and English.",
+    "meta.desc": "A professional resume builder with 14 formal templates and quick fill-from-text, in Arabic and English.",
     "nav.how": "How it Works",
     "nav.tpl": "Templates",
     "nav.feat": "Features",
@@ -1160,8 +1081,8 @@ const i18n = {
     "how.s1.num": "1", "how.s1.t": "Choose a Template", "how.s1.d": "Pick from 5 professional templates designed to impress recruiters, with customizable colors.",
     "how.s2.num": "2", "how.s2.t": "Add Your Info", "how.s2.d": "Type your details directly, or paste a short text to auto-extract and fill the fields.",
     "how.s3.num": "3", "how.s3.t": "Download PDF", "how.s3.d": "One click and get your CV as a professional PDF ready to send instantly.",
-    "tpl.tag": "Templates", "tpl.h2": "10 Professional Templates Designed to Impress Recruiters", "tpl.sub": "Tested and approved by recruitment specialists and ATS scanners.",
-    "tpl.filter.all": "🌟 All (10)", "tpl.filter.photo": "📸 With Photo (8)", "tpl.filter.nophoto": "🚫 No Photo - ATS (2)",
+    "tpl.tag": "Templates", "tpl.h2": "14 Professional Templates Designed to Impress Recruiters", "tpl.sub": "Tested and approved by recruitment specialists and ATS scanners.",
+    "tpl.filter.all": "🌟 All", "tpl.filter.photo": "📸 With Photo", "tpl.filter.nophoto": "🚫 No Photo - ATS (2)",
     "tpl.pop": "Most Popular", "tpl.new": "New", "tpl.nophoto": "No Photo",
     "tpl.free": "Free", "tpl.premium": "Premium", "tpl.btn": "🚀 Try Templates Free",
     "feat.tag": "Exclusive Features", "feat.h2": "Tools That Make Your CV Stand Out", "feat.sub": "Everything you need to create a CV that opens doors.",
@@ -1727,6 +1648,61 @@ try {
     });
   }
 } catch(e){}
+
+// ===== Realistic template gallery (fake data + avatar) =====
+(function buildGallery() {
+  const grid = document.getElementById('tplGrid');
+  if (!grid) return;
+  const AV = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23eef2f7'/%3E%3Cstop offset='1' stop-color='%23d7deea'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' fill='url(%23g)'/%3E%3Ccircle cx='50' cy='40' r='17' fill='%23aab6c8'/%3E%3Cpath d='M22 90c0-16 13-27 28-27s28 11 28 27z' fill='%23aab6c8'/%3E%3C/svg%3E";
+  const names = ['سارة الأحمد', 'أحمد خالد', 'ليلى حسن', 'عمر فاروق', 'نور العلي', 'يوسف كريم', 'مريم سالم', 'حسن علي', 'دانيا راتب', 'كرار منعم', 'آية صلاح', 'طارق وليد', 'رهف ياسين', 'بلال نوري'];
+  const roles = ['مديرة تسويق', 'مهندس برمجيات', 'محاسبة قانونية', 'مصمم جرافيك', 'مديرة مشاريع', 'مطوّر واجهات', 'أخصائية موارد', 'مدير مبيعات'];
+  const T = [
+    { t: 'theme-executive', side: '#0F172A', dark: 1, ac: '#1E3A8A', nm: '#0F172A', lb: '👔 Executive', bd: 'تنفيذي' },
+    { t: 'theme-onyx', side: '#0F1B2D', dark: 1, ac: '#B08D57', nm: '#1E3A5F', lb: '🖤 Onyx', bd: 'فاخر' },
+    { t: 'theme-meridian', side: '#EDF1F6', ac: '#1E3A5F', nm: '#1E3A5F', lb: '🏢 Meridian', bd: 'عمودان' },
+    { t: 'theme-aurora', side: '#FAF7F0', ac: '#D97706', nm: '#92400E', round: 1, lb: '🟠 Aurora', bd: 'تايم‌لاين' },
+    { t: 'theme-azure', side: '#EEF3FB', ac: '#2563EB', nm: '#1E3A8A', round: 1, lb: '🔷 Azure', bd: 'ترويسة' },
+    { t: 'theme-garnet', side: '#FBF4F4', ac: '#9F1239', nm: '#831843', round: 1, lb: '🍷 Garnet', bd: 'عنابي' },
+    { t: 'theme-ember', side: '#1B1F27', dark: 1, ac: '#F97316', nm: '#C2410C', round: 1, lb: '🔥 Ember', bd: 'برتقالي' },
+    { t: 'theme-verdant', side: '#13233B', dark: 1, ac: '#059669', nm: '#065F46', bar: 1, lb: '🟢 Verdant', bd: 'تسويقي' },
+    { t: 'theme-tech', side: '#0F172A', dark: 1, ac: '#06B6D4', nm: '#0E7490', lb: '⚡ Silicon Tech', bd: 'تقني' },
+    { t: 'theme-adeline', side: '#0F172A', dark: 1, ac: '#D97706', nm: '#92400E', round: 1, lb: '🎨 Adeline', bd: 'إبداعي' },
+    { t: 'theme-ackerman', side: '#111111', dark: 1, ac: '#CA8A04', nm: '#1F2937', lb: '📦 Ackerman', bd: 'استوديو' },
+    { t: 'theme-yonne', side: '#EFE7DB', ac: '#8A6D3B', nm: '#5B4327', lb: '🏛️ Yonne', bd: 'تحريري' },
+    { t: 'theme-ats', photo: false, ac: '#1E3A8A', nm: '#0F172A', lb: '📄 ATS Clean', bd: 'بدون صورة' },
+    { t: 'theme-harvard', photo: false, ac: '#374151', nm: '#111827', lb: '🎓 Harvard', bd: 'بدون صورة' }
+  ];
+  grid.innerHTML = T.map((o, i) => {
+    const name = names[i % names.length], role = roles[i % roles.length];
+    const sideTxt = o.dark ? '#cfd8e3' : '#5b6b7f';
+    if (o.photo === false) {
+      return '<div class="tc tpl-item" data-cat="nophoto" onclick="openEditorWith(\'' + o.t + '\')">' +
+        '<div class="mini" style="display:block;padding:14px 16px">' +
+        '<div class="mini-name" style="color:' + o.nm + ';text-align:center">' + name + '</div>' +
+        '<div class="mini-role" style="color:' + o.ac + ';text-align:center;margin-bottom:7px">' + role + '</div>' +
+        '<div class="mini-h" style="color:' + o.ac + '">الخبرة المهنية</div>' +
+        '<div class="mini-ln" style="color:' + o.nm + '"></div><div class="mini-ln" style="color:' + o.nm + '"></div><div class="mini-ln s" style="color:' + o.nm + '"></div>' +
+        '<div class="mini-h" style="color:' + o.ac + ';margin-top:7px">التعليم</div>' +
+        '<div class="mini-ln" style="color:' + o.nm + '"></div><div class="mini-ln s" style="color:' + o.nm + '"></div></div>' +
+        '<div class="tlbl"><span class="tn">' + o.lb + '</span><span class="tbdg" style="background:#F1F5F9;color:#475569">' + o.bd + '</span></div></div>';
+    }
+    const head = o.bar
+      ? '<div class="mini-h bar" style="background:' + o.ac + '">الخبرة</div>'
+      : '<div class="mini-h" style="color:' + o.ac + '">الخبرة</div>';
+    return '<div class="tc tpl-item" data-cat="photo" onclick="openEditorWith(\'' + o.t + '\')">' +
+      '<div class="mini">' +
+      '<div class="mini-side" style="background:' + o.side + ';color:' + sideTxt + '">' +
+      '<div class="mini-ava' + (o.round ? '' : ' sq') + '" style="background-image:url(\'' + AV + '\');border-color:' + o.ac + '"></div>' +
+      '<div class="mini-h" style="color:' + o.ac + '">المهارات</div>' +
+      '<div class="mini-ln"></div><div class="mini-ln s"></div><div class="mini-ln"></div></div>' +
+      '<div class="mini-main">' +
+      '<div class="mini-name" style="color:' + o.nm + '">' + name + '</div>' +
+      '<div class="mini-role" style="color:' + o.ac + '">' + role + '</div>' + head +
+      '<div class="mini-ln" style="color:' + o.nm + '"></div><div class="mini-ln" style="color:' + o.nm + '"></div><div class="mini-ln s" style="color:' + o.nm + '"></div></div>' +
+      '</div>' +
+      '<div class="tlbl"><span class="tn">' + o.lb + '</span><span class="tbdg" style="background:#EEF2F7;color:#1E3A5F">' + o.bd + '</span></div></div>';
+  }).join('');
+})();
 
 // ===== Auto-save & restore of the CV (localStorage) =====
 (function () {
