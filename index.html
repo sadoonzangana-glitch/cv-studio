@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title data-i18n="meta.title">CV Studio — منشئ السيرة الذاتية الاحترافي</title>
-  <meta name="description" data-i18n="meta.desc" content="منشئ سيرة ذاتية احترافي بـ14 قالباً رسمية وتعبئة سريعة من نص، بالعربية والإنجليزية.">
+  <meta name="description" data-i18n="meta.desc" content="منشئ سيرة ذاتية احترافي بـ 12 قالباً متفرداً بدون تكرار وتعبئة سريعة من نص، بالعربية والإنجليزية.">
   <meta name="author" content="sadoonzangana">
   <meta name="theme-color" content="#2563EB">
   <meta name="robots" content="index, follow">
@@ -14,18 +14,18 @@
   <!-- Open Graph / social preview -->
   <meta property="og:type" content="website">
   <meta property="og:title" content="CV Studio — منشئ السيرة الذاتية الاحترافي">
-  <meta property="og:description" content="أنشئ سيرة ذاتية احترافية بـ 14 قالباً ودعم كامل للعربية والإنجليزية.">
+  <meta property="og:description" content="أنشئ سيرة ذاتية احترافية بـ 12 قالباً متفرداً ودعم كامل للعربية والإنجليزية.">
   <meta property="og:url" content="https://sadoonzangana-glitch.github.io/cv-studio/">
   <meta property="og:image" content="https://sadoonzangana-glitch.github.io/cv-studio/assets/landing_en.png">
   <meta property="og:locale" content="ar_IQ">
   <meta property="og:locale:alternate" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="CV Studio — Professional Resume Builder">
-  <meta name="twitter:description" content="Build a professional CV with 10 templates and full Arabic & English support.">
+  <meta name="twitter:description" content="Build a professional CV with 12 distinct designer templates and full Arabic & English support.">
   <meta name="twitter:image" content="https://sadoonzangana-glitch.github.io/cv-studio/assets/landing_en.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
   <style>
     :root {
       /* Corporate palette: deep navy primary + muted steel accent, restrained shadows */
@@ -147,21 +147,15 @@
 
     /* TEMPLATES */
     .tpl-sec{background:var(--slate-50)}
-    .tpl-scroll{display:flex;gap:24px;overflow-x:auto;padding:16px 4px 24px;scrollbar-width:thin}
-    .tc{flex-shrink:0;width:230px;border-radius:var(--r-lg);overflow:hidden;background:var(--white);box-shadow:var(--shadow-md);cursor:pointer;transition:all .3s;border:2px solid transparent}
-    .tc:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg);border-color:var(--blue)}
-    .tp{height:290px;overflow:hidden}
-    .ts{display:flex;flex-direction:row;height:100%}
-    .tt{display:flex;flex-direction:column}
-    .tsc{width:85px;padding:14px 10px} .tmc{flex:1;padding:14px 12px}
-    .tb{height:8px;border-radius:3px;background:currentColor;opacity:.15;margin-bottom:6px}
-    .tb.l{height:14px;opacity:.6;margin-bottom:10px} .tb.m{height:9px;opacity:.35;width:70%;margin-bottom:14px}
-    .tb.w6{width:60%} .tb.w8{width:80%} .tb.w4{width:40%}
-    .tsp{height:1px;background:currentColor;opacity:.12;margin:10px 0}
-    .tlbl{padding:14px 16px;display:flex;align-items:center;justify-content:space-between}
-    .tn{font-size:14px;font-weight:800;color:var(--slate-900)}
-    .tbg{font-size:11px;font-weight:700;padding:3px 8px;border-radius:50px}
-    .tbg.fr{background:#DCFCE7;color:#15803D} .tbg.pr{background:var(--blue-light);color:var(--blue)}
+    .tpl-scroll{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px;padding:12px 0 24px;max-width:1280px;margin:0 auto}
+    .tc{display:flex;flex-direction:column;border-radius:var(--r-lg);overflow:hidden;background:var(--white);box-shadow:var(--shadow-md);cursor:pointer;transition:all .28s cubic-bezier(.22,1,.36,1);border:2px solid var(--slate-200);position:relative}
+    .tc:hover{transform:translateY(-6px);box-shadow:var(--shadow-xl);border-color:var(--blue)}
+    .tc.active-tpl{border-color:var(--blue);box-shadow:0 0 0 3px rgba(30,58,95,.18),var(--shadow-lg)}
+    .tc.active-tpl::after{content:'✓';position:absolute;top:10px;inset-inline-end:10px;width:24px;height:24px;border-radius:50%;background:var(--blue);color:#fff;font-size:13px;font-weight:900;display:flex;align-items:center;justify-content:center;z-index:5;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+    .tlbl{padding:13px 15px;display:flex;align-items:center;justify-content:space-between;gap:8px;border-top:1px solid var(--slate-100);background:var(--white)}
+    .tn{font-size:13.5px;font-weight:800;color:var(--slate-900);display:flex;align-items:center;gap:6px}
+    .tbdg{font-size:10.5px;font-weight:800;padding:3px 9px;border-radius:50px;white-space:nowrap}
+    .t-desc{padding:0 15px 12px;font-size:11.5px;color:var(--slate-500);line-height:1.45;background:var(--white)}
 
     /* FEATURES */
     .fz{display:flex;flex-direction:column;gap:80px}
@@ -275,129 +269,507 @@
     .stit{font-size:11px;font-weight:800;color:var(--cv-primary);text-transform:uppercase;letter-spacing:1.2px;display:flex;align-items:center;gap:8px;border-bottom:2px solid var(--cv-border);padding-bottom:6px;margin-bottom:14px;outline:none}
     .eb{outline:none;border-radius:4px;padding:1px 3px;transition:background .15s}
     .cvm .eb:focus{background:#FEF9C3;color:var(--slate-900)!important}
-    .cvsb .eb:focus{background:rgba(255,255,255,.15)!important;color:var(--white)!important;outline:1px dashed rgba(255,255,255,.5)}
+    .cvsb .eb:focus{background:#FEF9C3!important;color:#0F172A!important;outline:1px dashed rgba(15,23,42,.35)}
+    .theme-executive .cvsb .eb:focus,
+    .theme-terminal .cvsb .eb:focus{background:rgba(255,255,255,.15)!important;color:var(--white)!important;outline:1px dashed rgba(255,255,255,.5)}
     .expl{display:flex;flex-direction:column;gap:14px}
     .jh{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;flex-wrap:wrap;gap:4px}
     .jr{font-weight:800;color:var(--slate-900)} .jco{color:var(--cv-primary);font-weight:700}
-    .jd{font-size:11.5px;color:var(--slate-400);background:var(--slate-50);padding:2px 8px;border-radius:50px;border:1px solid var(--slate-200)}
+    .jd{font-size:11.5px;color:var(--slate-500);background:var(--slate-50);padding:2px 8px;border-radius:50px;border:1px solid var(--slate-200)}
     .buls{margin-top:6px;font-size:12.5px;color:#334155;line-height:1.6}
     .lang-ar .buls{padding-right:16px} .lang-en .buls{padding-left:16px}
 
-    /* CV THEMES */
-    
-    /* ========== 10 PROFESSIONAL DISTINCT THEMES ========== */
-    
-    /* 1. Executive Pro (theme-executive) - Dark Sidebar, Classic Prestige */
-    .theme-executive .cvsb { background: #0F172A; color: #F8FAFC; }
-    .theme-executive .hban { background: rgba(var(--cv-rgb), .06); border-right: 5px solid var(--cv-primary); }
-    .lang-en.theme-executive .hban { border-right: none; border-left: 5px solid var(--cv-primary); }
+    /* =====================================================================
+       12 RADICALLY DISTINCT ARCHITECTURAL CV THEMES (ZERO DUPLICATES)
+       ===================================================================== */
 
-    /* 2. ATS Clean (theme-ats) - NO PHOTO, Single Column, Pure ATS Friendly */
+    /* 1. EXECUTIVE PRO (theme-executive) — Classic Dark Sidebar + Corporate Prestige */
+    .theme-executive .cvsb { background: var(--cv-sidebar); color: #F8FAFC; }
+    .theme-executive .hban { background: rgba(var(--cv-rgb), .06); border-inline-start: 5px solid var(--cv-primary); border-inline-end: none; }
+
+    /* 2. RIBBON TOP-HEADER (theme-ribbon) — Full-Width Hero Top Band + Reversed 2-Col Below */
+    .theme-ribbon .cvp {
+      position: relative;
+      display: grid !important;
+      grid-template-columns: 1fr 255px !important;
+      background: #FFFFFF !important;
+    }
+    .theme-ribbon .cvp::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 186px;
+      background: linear-gradient(125deg, var(--cv-sidebar) 0%, var(--cv-primary) 100%);
+      z-index: 0;
+    }
+    .theme-ribbon .cvm {
+      order: 1 !important;
+      position: relative;
+      z-index: 1;
+      background: transparent !important;
+      padding: 0 34px 36px !important;
+      gap: 22px !important;
+    }
+    .theme-ribbon .hban {
+      height: 186px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background: transparent !important;
+      border: none !important;
+      border-radius: 0 !important;
+      padding: 12px 0 !important;
+      margin-bottom: 6px;
+    }
+    .theme-ribbon .hban .cname { color: #FFFFFF !important; font-size: 29px !important; }
+    .theme-ribbon .hban .ctit { color: rgba(255,255,255,.92) !important; font-size: 13px !important; }
+    .theme-ribbon .hban .ccon { color: rgba(255,255,255,.82) !important; }
+    .theme-ribbon .hban .eb:focus { background: rgba(255,255,255,.18) !important; color: #FFFFFF !important; }
+    .theme-ribbon .cvsb {
+      order: 2 !important;
+      position: relative;
+      z-index: 1;
+      background: linear-gradient(to bottom, transparent 0, transparent 186px, #F8FAFC 186px) !important;
+      color: #1E293B !important;
+      padding: 0 22px 36px !important;
+      gap: 22px !important;
+    }
+    .theme-ribbon .cvsb::after {
+      content: '';
+      position: absolute;
+      top: 186px;
+      bottom: 0;
+      inset-inline-start: 0;
+      width: 1px;
+      background: #E2E8F0;
+    }
+    .theme-ribbon .phwrap {
+      width: 126px !important;
+      height: 126px !important;
+      margin: 30px auto 30px !important;
+      border-radius: 20px !important;
+      border: 3px solid rgba(255,255,255,.9) !important;
+      background: rgba(255,255,255,.12) !important;
+      box-shadow: 0 10px 24px rgba(0,0,0,.22);
+    }
+    .theme-ribbon .phph { color: rgba(255,255,255,.85) !important; }
+    .theme-ribbon .cvsb .sbt { color: var(--cv-primary) !important; border-bottom: 2px solid rgba(var(--cv-rgb), .2); padding-bottom: 6px; }
+    .theme-ribbon .cvsb .eb { color: #334155 !important; }
+    .theme-ribbon .cvsb .addb { border-color: #CBD5E1; color: #475569; }
+    .theme-ribbon .cvsb .addb:hover { background: var(--blue-light); color: var(--blue); border-color: var(--blue); }
+    .theme-ribbon .stit { border-bottom: 2px solid rgba(var(--cv-rgb), .18); }
+
+    /* 3. BENTO GRID STUDIO (theme-bento) — Floating Modular White Cards + Skill Pill Chips */
+    .theme-bento .cvp {
+      background: #EEF2F7 !important;
+      padding: 22px !important;
+      gap: 18px !important;
+      grid-template-columns: 270px 1fr !important;
+    }
+    .theme-bento .cvsb {
+      background: transparent !important;
+      color: #1E293B !important;
+      padding: 0 !important;
+      gap: 16px !important;
+    }
+    .theme-bento .phwrap {
+      width: 100% !important;
+      height: 205px !important;
+      border-radius: 18px !important;
+      border: 4px solid #FFFFFF !important;
+      background: #E2E8F0 !important;
+      box-shadow: 0 6px 20px rgba(15,23,42,.07);
+    }
+    .theme-bento .phph { color: #64748B !important; }
+    .theme-bento .cvsb > div:not(.phwrap) {
+      background: #FFFFFF;
+      border-radius: 16px;
+      padding: 18px;
+      border: 1px solid #E2E8F0;
+      box-shadow: 0 2px 10px rgba(15,23,42,.04);
+    }
+    .theme-bento .cvsb .sbt {
+      color: var(--cv-primary) !important;
+      border-bottom: none !important;
+      font-size: 11.5px;
+      margin-bottom: 10px;
+      padding-bottom: 0;
+    }
+    .theme-bento #skillsList { display: flex; flex-direction: row; flex-wrap: wrap; gap: 6px; }
+    .theme-bento #skillsList .ei { padding: 0; border: none; }
+    .theme-bento #skillsList .eb {
+      background: rgba(var(--cv-rgb), .09);
+      color: var(--cv-primary) !important;
+      border: 1px solid rgba(var(--cv-rgb), .2);
+      border-radius: 999px;
+      padding: 4px 11px !important;
+      font-size: 11.5px !important;
+      font-weight: 700;
+    }
+    .theme-bento .cvsb .eb { color: #334155 !important; }
+    .theme-bento .cvsb .addb { border-color: #CBD5E1; color: #64748B; }
+    .theme-bento .cvm {
+      background: transparent !important;
+      padding: 0 !important;
+      gap: 16px !important;
+    }
+    .theme-bento .hban {
+      background: #FFFFFF !important;
+      border: 1px solid #E2E8F0 !important;
+      border-top: 5px solid var(--cv-primary) !important;
+      border-radius: 16px !important;
+      padding: 22px 24px !important;
+      box-shadow: 0 4px 16px rgba(15,23,42,.05);
+    }
+    .theme-bento .cvm > div:not(.hban) {
+      background: #FFFFFF;
+      border-radius: 16px;
+      padding: 20px 24px;
+      border: 1px solid #E2E8F0;
+      box-shadow: 0 2px 10px rgba(15,23,42,.04);
+    }
+    .theme-bento .stit {
+      border-bottom: none !important;
+      padding-bottom: 0 !important;
+      margin-bottom: 12px !important;
+    }
+    .theme-bento .jd {
+      background: var(--cv-primary) !important;
+      color: #FFFFFF !important;
+      border: none !important;
+      font-weight: 700;
+    }
+
+    /* 4. SWISS EDITORIAL (theme-swiss) — Reversed Asymmetric Grid + Stark Minimalist Modernism */
+    .theme-swiss .cvp {
+      background: #FFFFFF !important;
+      grid-template-columns: 1fr 248px !important;
+      border-top: 10px solid #DC2626 !important;
+      border-radius: 0 !important;
+    }
+    .theme-swiss .cvm {
+      order: 1 !important;
+      padding: 36px 36px !important;
+      gap: 24px !important;
+    }
+    .theme-swiss .cvsb {
+      order: 2 !important;
+      background: #FFFFFF !important;
+      color: #0F172A !important;
+      border-inline-start: 2px solid #0F172A !important;
+      padding: 36px 22px !important;
+    }
+    .theme-swiss .phwrap {
+      border-radius: 0 !important;
+      border: 2px solid #0F172A !important;
+      background: #F8FAFC !important;
+      height: 210px !important;
+    }
+    .theme-swiss .phph { color: #64748B !important; }
+    .theme-swiss .hban {
+      background: transparent !important;
+      border: none !important;
+      border-bottom: 3px solid #0F172A !important;
+      border-radius: 0 !important;
+      padding: 0 0 20px 0 !important;
+    }
+    .theme-swiss .cname {
+      font-family: 'Space Grotesk', 'Cairo', sans-serif !important;
+      font-size: 35px !important;
+      font-weight: 900 !important;
+      line-height: 1.08 !important;
+      color: #0F172A !important;
+      letter-spacing: -1px !important;
+    }
+    .theme-swiss .ctit {
+      color: #DC2626 !important;
+      font-size: 13px !important;
+      font-weight: 800 !important;
+      letter-spacing: 1.5px !important;
+    }
+    .theme-swiss .stit, .theme-swiss .cvsb .sbt {
+      color: #0F172A !important;
+      font-size: 11.5px !important;
+      font-weight: 900 !important;
+      letter-spacing: 2px !important;
+      border-bottom: 2px solid #0F172A !important;
+      padding-bottom: 6px !important;
+    }
+    .theme-swiss .stit span:first-child { display: none; }
+    .theme-swiss .cvsb .eb { color: #1E293B !important; }
+    .theme-swiss .cvsb .addb { border-color: #94A3B8; color: #334155; border-radius: 0; }
+    .theme-swiss .jco { color: #DC2626 !important; }
+    .theme-swiss .jd {
+      background: #0F172A !important;
+      color: #FFFFFF !important;
+      border: none !important;
+      border-radius: 0 !important;
+      font-weight: 700;
+      padding: 2px 9px !important;
+    }
+    .theme-swiss .expl .ei { border-bottom: 1px solid #E2E8F0; padding-bottom: 14px; border-radius: 0; }
+
+    /* 5. ADELINE CURVE (theme-adeline) — Yellow Halo Creative Agency + Dotted Timeline */
+    .theme-adeline .cvp { background: #FFFFFF !important; display: grid !important; grid-template-columns: 285px 1fr !important; position: relative; }
+    .theme-adeline .cvsb {
+      background: radial-gradient(circle at 50% 98px, rgba(251,191,36,.18) 0, rgba(251,191,36,.18) 96px, transparent 97px), #FFFFFF !important;
+      color: #1E293B !important;
+      border-inline-end: 1.5px solid #F1F5F9;
+      padding: 34px 24px !important;
+    }
+    .theme-adeline .phwrap {
+      width: 138px !important; height: 138px !important; border-radius: 50% !important;
+      margin: 0 auto 24px auto !important;
+      border: 4px solid #FFFFFF !important;
+      box-shadow: 0 0 0 7px #FBBF24, 0 10px 24px rgba(251,191,36,.3) !important;
+      background: #0F172A;
+    }
+    .theme-adeline .cvsb .sbt { color: #0F172A !important; font-size: 13px; font-weight: 900; border-bottom: 2.5px solid #FBBF24; padding-bottom: 5px; }
+    .theme-adeline .cvsb .eb { color: #475569 !important; font-size: 13px; }
+    .theme-adeline .cvsb .addb { border-color: #CBD5E1; color: #64748B; }
+    .theme-adeline .hban { background: transparent !important; border: none !important; padding: 8px 0 20px 0 !important; border-bottom: 2px solid #F1F5F9 !important; border-radius: 0 !important; }
+    .theme-adeline .cname { font-size: 32px !important; font-weight: 900 !important; color: #0F172A !important; letter-spacing: -0.5px; }
+    .theme-adeline .ctit { font-size: 13.5px !important; color: #B45309 !important; font-weight: 700 !important; }
+    .theme-adeline .stit { color: #0F172A !important; border-bottom: 2.5px solid #FBBF24 !important; }
+    .theme-adeline .expl .ei { border-inline-start: 2.5px solid #0F172A !important; padding-inline-start: 18px !important; position: relative; margin-bottom: 16px; border-radius: 0; }
+    .theme-adeline .expl .ei::before { content: ''; position: absolute; inset-inline-start: -6.5px; top: 7px; width: 11px; height: 11px; border-radius: 50%; background: #FBBF24; box-shadow: 0 0 0 2.5px #0F172A; }
+    .theme-adeline .jd { font-weight: 800; color: #0F172A; background: #FEF3C7; border-color: #FCD34D; }
+
+    /* 6. ACKERMAN STUDIO (theme-ackerman) — Neo-Brutalist Boxed Magazine Studio */
+    .theme-ackerman .cvp { background: #FAF8F5 !important; display: grid !important; grid-template-columns: 280px 1fr !important; border: 2.5px solid #0F172A; border-radius: 0 !important; }
+    .theme-ackerman .cvsb { background: transparent !important; color: #0F172A !important; border-inline-end: 2.5px solid #0F172A; padding: 30px 22px !important; }
+    .theme-ackerman .phwrap { width: 155px !important; height: 180px !important; border-radius: 4px !important; border: 2.5px solid #0F172A !important; background: #F59E0B !important; margin: 0 auto 20px auto !important; box-shadow: 5px 5px 0px #0F172A !important; }
+    .theme-ackerman .phph { color: #0F172A !important; font-weight: 700; }
+    .theme-ackerman .sbt, .theme-ackerman .stit { color: #0F172A !important; border: 2px solid #0F172A !important; padding: 5px 12px !important; display: inline-flex !important; text-transform: uppercase !important; font-size: 12.5px !important; font-weight: 900 !important; letter-spacing: 1px !important; margin-bottom: 14px !important; background: #FFFFFF; box-shadow: 3px 3px 0px #0F172A; }
+    .theme-ackerman .cvsb .eb { color: #0F172A !important; }
+    .theme-ackerman .cvsb .addb { border-color: #0F172A; color: #0F172A; }
+    .theme-ackerman .hban { background: transparent !important; border: none !important; padding: 6px 0 18px 0 !important; }
+    .theme-ackerman .cname { display: inline-block !important; border: 2.5px solid #0F172A !important; padding: 6px 18px !important; font-size: 27px !important; font-weight: 900 !important; letter-spacing: 1.5px !important; background: #FFFFFF; box-shadow: 4px 4px 0px #0F172A; margin-bottom: 10px; }
+    .theme-ackerman .ctit { display: inline-block !important; background: #F59E0B !important; color: #0F172A !important; border: 2px solid #0F172A !important; padding: 5px 14px !important; font-size: 12px !important; font-weight: 900 !important; text-transform: uppercase; box-shadow: 3px 3px 0px #0F172A; }
+    .theme-ackerman .cvm { background: transparent !important; }
+    .theme-ackerman .expl .ei { background: #FFFFFF !important; border: 2px solid #0F172A !important; padding: 14px !important; margin-bottom: 12px !important; box-shadow: 3px 3px 0px #0F172A; border-radius: 2px; }
+    .theme-ackerman .jd { background: #FEF3C7 !important; color: #0F172A !important; border: 1.5px solid #0F172A !important; border-radius: 2px; font-weight: 800; }
+
+    /* 7. YONNE EDITORIAL (theme-yonne) — Terracotta Warm Paper Editorial Magazine */
+    .theme-yonne .cvp { background: #F8F5EE !important; display: grid !important; grid-template-columns: 275px 1fr !important; border-inline-start: 5px solid #C85A32; }
+    .theme-yonne .cvsb { background: transparent !important; color: #1F2421 !important; padding: 32px 22px !important; border-inline-end: 1px solid #E5DFD5; }
+    .theme-yonne .cvm { background: transparent !important; }
+    .theme-yonne .phwrap { width: 158px !important; height: 196px !important; border-radius: 4px !important; border: 2px solid #1F2421 !important; background: #EAE5DC !important; margin: 0 auto 22px auto !important; box-shadow: 5px 5px 0px rgba(200,90,50,.35); }
+    .theme-yonne .phph { color: #57534E !important; }
+    .theme-yonne .hban { background: #EAE5DC !important; border-radius: 8px !important; padding: 22px 26px !important; border: none !important; margin-bottom: 8px; position: relative; }
+    .theme-yonne .cname { font-family: 'Playfair Display', 'Amiri', Georgia, serif !important; font-size: 34px !important; font-weight: 700 !important; color: #C85A32 !important; margin-bottom: 4px; }
+    .theme-yonne .ctit { font-size: 13px !important; color: #44403C !important; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; }
+    .theme-yonne .sbt, .theme-yonne .stit { font-family: 'Playfair Display', 'Amiri', Georgia, serif !important; color: #C85A32 !important; font-size: 15.5px !important; font-weight: 700 !important; border-bottom: 2px solid #C85A32; padding-bottom: 4px; margin-bottom: 14px; }
+    .theme-yonne .cvsb .eb { color: #292524 !important; }
+    .theme-yonne .cvsb .addb { border-color: #D6D3D1; color: #57534E; }
+    .theme-yonne .jco { color: #C85A32 !important; }
+    .theme-yonne .jd { font-family: 'Playfair Display', Georgia, serif; color: #C85A32; font-weight: 700; background: transparent; border: none; padding: 0; }
+    .theme-yonne .jd::before { content: '{ '; }
+    .theme-yonne .jd::after { content: ' }'; }
+    .theme-yonne .expl .ei { border-bottom: 1px dashed #D5CFC5; padding-bottom: 14px; margin-bottom: 12px; }
+
+    /* 8. BOTANICAL SAGE BOUTIQUE (theme-botanical) — Arch Portrait + Sage & Antique Gold Frame */
+    .theme-botanical .cvp {
+      background: #FCFDFB !important;
+      display: grid !important;
+      grid-template-columns: 270px 1fr !important;
+      outline: 1.5px solid #C5A869;
+      outline-offset: -10px;
+    }
+    .theme-botanical .cvsb {
+      background: #E9F0EC !important;
+      color: #1E332A !important;
+      padding: 40px 24px !important;
+      border-inline-end: 1.5px solid #C5A869;
+    }
+    .theme-botanical .cvm { background: transparent !important; padding: 40px 36px !important; }
+    .theme-botanical .phwrap {
+      width: 156px !important;
+      height: 196px !important;
+      border-radius: 90px 90px 12px 12px !important;
+      margin: 0 auto 20px auto !important;
+      border: 2.5px solid #B08D57 !important;
+      background: #FFFFFF !important;
+      box-shadow: 0 8px 22px rgba(30,51,42,.12);
+    }
+    .theme-botanical .phph { color: #4A6459 !important; }
+    .theme-botanical .hban {
+      background: transparent !important;
+      border: none !important;
+      border-bottom: 1.5px solid #D5E0D9 !important;
+      border-radius: 0 !important;
+      padding: 4px 0 20px 0 !important;
+    }
+    .theme-botanical .cname {
+      font-family: 'Playfair Display', 'Amiri', Georgia, serif !important;
+      font-size: 33px !important;
+      font-weight: 700 !important;
+      color: #1E332A !important;
+    }
+    .theme-botanical .ctit { color: #9A7B3E !important; letter-spacing: 1.4px !important; font-weight: 700 !important; }
+    .theme-botanical .sbt, .theme-botanical .stit {
+      font-family: 'Playfair Display', 'Amiri', Georgia, serif !important;
+      color: #1E332A !important;
+      font-size: 15px !important;
+      font-weight: 700 !important;
+      border-bottom: 1.5px solid #C5A869 !important;
+      padding-bottom: 6px !important;
+    }
+    .theme-botanical .cvsb .eb { color: #263E34 !important; }
+    .theme-botanical .cvsb .addb { border-color: #A8BDB2; color: #3A564A; }
+    .theme-botanical .jco { color: #2F6F55 !important; }
+    .theme-botanical .jd { background: #E9F0EC !important; color: #1E332A !important; border: 1px solid #C5A869 !important; font-weight: 700; }
+
+    /* 9. CYBER TERMINAL (theme-terminal) — IDE Dark Sidebar + Terminal Header + Git Branch Timeline */
+    .theme-terminal .cvp { background: #FFFFFF !important; display: grid !important; grid-template-columns: 275px 1fr !important; }
+    .theme-terminal .cvsb { background: #0B1120 !important; color: #CBD5E1 !important; padding: 30px 22px !important; border-inline-end: 3px solid #06B6D4 !important; }
+    .theme-terminal .phwrap {
+      width: 146px !important; height: 146px !important; border-radius: 16px !important;
+      margin: 0 auto 14px auto !important;
+      border: 2px solid #06B6D4 !important;
+      box-shadow: 0 0 0 4px rgba(6,182,212,.16) !important;
+    }
+    .theme-terminal .sbt {
+      font-family: 'JetBrains Mono', 'Cairo', monospace !important;
+      color: #22D3EE !important;
+      font-size: 11.5px !important;
+      border-bottom: 1px dashed rgba(34,211,238,.3) !important;
+    }
+    .theme-terminal .sbt::before { content: '// '; color: #10B981; font-weight: 900; }
+    .theme-terminal #skillsList { display: flex; flex-direction: row; flex-wrap: wrap; gap: 6px; }
+    .theme-terminal #skillsList .ei { padding: 0; border: none; }
+    .theme-terminal #skillsList .eb {
+      font-family: 'JetBrains Mono', 'Cairo', monospace !important;
+      font-size: 11px !important;
+      background: rgba(6,182,212,.12);
+      color: #67E8F9 !important;
+      border: 1px solid rgba(34,211,238,.35);
+      border-radius: 5px;
+      padding: 4px 8px !important;
+    }
+    .theme-terminal .hban {
+      background: #0F172A !important;
+      color: #F8FAFC !important;
+      border: 1px solid #1E293B !important;
+      border-radius: 10px !important;
+      padding: 26px 24px 20px !important;
+      position: relative;
+    }
+    .theme-terminal .hban::before {
+      content: '●  ●  ●';
+      position: absolute;
+      top: 8px;
+      inset-inline-end: 14px;
+      font-size: 9px;
+      letter-spacing: 2px;
+      color: #22D3EE;
+      opacity: .8;
+    }
+    .theme-terminal .hban .cname { color: #F8FAFC !important; font-family: 'Space Grotesk', 'Cairo', sans-serif !important; font-size: 26px !important; }
+    .theme-terminal .hban .ctit { color: #34D399 !important; font-family: 'JetBrains Mono', 'Cairo', monospace !important; font-size: 12px !important; }
+    .theme-terminal .hban .ccon { color: #94A3B8 !important; }
+    .theme-terminal .hban .eb:focus { background: rgba(255,255,255,.16) !important; color: #FFFFFF !important; }
+    .theme-terminal .stit {
+      font-family: 'JetBrains Mono', 'Cairo', monospace !important;
+      color: #0F172A !important;
+      border-bottom: 2px solid #06B6D4 !important;
+      font-size: 12.5px !important;
+    }
+    .theme-terminal .expl .ei { border-inline-start: 2px solid #06B6D4 !important; padding-inline-start: 16px !important; position: relative; margin-bottom: 14px; border-radius: 0; }
+    .theme-terminal .expl .ei::before {
+      content: ''; position: absolute; inset-inline-start: -6px; top: 8px;
+      width: 10px; height: 10px; border-radius: 2px; transform: rotate(45deg);
+      background: #06B6D4; border: 2px solid #FFFFFF; box-shadow: 0 0 0 1.5px #06B6D4;
+    }
+    .theme-terminal .jco { color: #0891B2 !important; }
+    .theme-terminal .jd { font-family: 'JetBrains Mono', 'Cairo', monospace !important; background: #ECFEFF !important; color: #0E7490 !important; border-color: #A5F3FC !important; }
+
+    /* 10. ATS CLEAN (theme-ats) — NO PHOTO #1: Single Column Corporate ATS Standard */
     .theme-ats .phwrap { display: none !important; }
     .theme-ats .cvp { display: flex !important; flex-direction: column !important; max-width: 850px; margin: 0 auto; min-height: 1120px; }
     .theme-ats .cvm { order: 1 !important; padding: 32px 42px 12px 42px !important; }
-    .theme-ats .hban { background: transparent !important; border: none !important; border-bottom: 2px solid var(--cv-primary) !important; border-radius: 0 !important; text-align: center !important; padding: 10px 0 20px 0 !important; margin-bottom: 20px; }
+    .theme-ats .hban { background: transparent !important; border: none !important; border-bottom: 2px solid var(--cv-primary) !important; border-radius: 0 !important; text-align: center !important; padding: 10px 0 20px 0 !important; margin-bottom: 10px; }
     .theme-ats .ccon { justify-content: center !important; gap: 12px; }
     .theme-ats .stit { border-bottom: 1.5px solid var(--slate-200); padding-bottom: 6px; }
     .theme-ats .cvsb { order: 2 !important; background: transparent !important; color: var(--slate-800) !important; padding: 18px 42px 35px 42px !important; border-top: 2px solid var(--slate-200); border-bottom: none !important; display: grid !important; grid-template-columns: 1.2fr 1fr 1fr; gap: 24px; }
-    .theme-ats .cvsb .sbt { color: var(--cv-primary) !important; font-size: 13.5px; font-weight: 800; border-bottom: 2px solid var(--cv-primary); padding-bottom: 4px; margin-bottom: 10px; }
+    .theme-ats .cvsb .sbt { color: var(--cv-primary) !important; font-size: 13px; font-weight: 800; border-bottom: 2px solid var(--cv-primary); padding-bottom: 4px; margin-bottom: 10px; }
     .theme-ats .cvsb .eb { color: var(--slate-700) !important; font-size: 13px; }
-    .theme-ats .cvsb .addb { border-color: var(--slate-300); color: var(--slate-600); }
+    .theme-ats .cvsb .addb { border-color: var(--slate-300); color: var(--slate-500); }
 
-    /* 3. Silicon Tech (theme-tech) - Terminal & Code Badges, Timeline Accents */
-    .theme-tech .cvsb { background: #0D1117 !important; color: #C9D1D9 !important; }
-    .theme-tech .ctit, .theme-tech .jco { color: #22D3EE !important; }
-    .theme-tech .hban { background: rgba(34, 211, 238, .06) !important; border-color: #22D3EE !important; border-radius: 8px; }
-    .theme-tech #skillsList .eb { display: inline-block; background: rgba(34, 211, 238, .12); color: #22D3EE !important; border: 1px solid rgba(34, 211, 238, .3); border-radius: 6px; padding: 3px 8px; font-size: 12px; margin: 2px 0; }
-    .lang-ar.theme-tech .expl .ei { border-right: 2.5px solid #22D3EE !important; padding-right: 16px; margin-right: 4px; }
-    .lang-en.theme-tech .expl .ei { border-right: none !important; border-left: 2.5px solid #22D3EE !important; padding-left: 16px; margin-left: 4px; }
-
-    /* 4. Harvard Classic (theme-harvard) - NO PHOTO, Traditional Academic & Legal */
+    /* 11. HARVARD CLASSIC (theme-harvard) — NO PHOTO #2: Traditional Academic & Legal Serif */
     .theme-harvard .phwrap { display: none !important; }
-    .theme-harvard .cvp { display: flex !important; flex-direction: column !important; max-width: 850px; margin: 0 auto; min-height: 1120px; font-family: 'Times New Roman', Georgia, 'Cairo', serif !important; }
+    .theme-harvard .cvp { display: flex !important; flex-direction: column !important; max-width: 850px; margin: 0 auto; min-height: 1120px; font-family: 'Playfair Display', 'Amiri', Georgia, serif !important; }
     .theme-harvard .cvm { order: 1 !important; padding: 32px 42px 12px 42px !important; }
-    .theme-harvard .hban { background: transparent !important; border: none !important; text-align: center !important; border-bottom: 3px double #0F172A !important; border-radius: 0 !important; padding: 10px 0 18px 0 !important; margin-bottom: 20px; }
-    .theme-harvard .cname { font-family: Georgia, 'Times New Roman', serif !important; font-size: 32px; letter-spacing: 1px; }
+    .theme-harvard .hban { background: transparent !important; border: none !important; text-align: center !important; border-bottom: 3px double #0F172A !important; border-radius: 0 !important; padding: 10px 0 18px 0 !important; margin-bottom: 10px; }
+    .theme-harvard .cname { font-family: 'Playfair Display', 'Amiri', Georgia, serif !important; font-size: 33px; letter-spacing: 1px; color: #0F172A !important; }
+    .theme-harvard .ctit { color: #334155 !important; }
     .theme-harvard .ccon { justify-content: center !important; font-family: 'Cairo', 'Plus Jakarta Sans', sans-serif; font-size: 12.5px; gap: 12px; }
-    .theme-harvard .stit { border-bottom: 1px solid #0F172A; padding-bottom: 4px; font-family: Georgia, serif; text-transform: uppercase; letter-spacing: .5px; }
+    .theme-harvard .stit { border-bottom: 1px solid #0F172A; padding-bottom: 4px; font-family: 'Playfair Display', 'Amiri', Georgia, serif; color: #0F172A !important; text-transform: uppercase; letter-spacing: .5px; }
+    .theme-harvard .stit span:first-child { display: none; }
     .theme-harvard .cvsb { order: 2 !important; background: transparent !important; color: #0F172A !important; padding: 18px 42px 35px 42px !important; border-top: 2px double #0F172A; border-bottom: none !important; display: grid !important; grid-template-columns: 1.2fr 1fr 1fr; gap: 24px; }
-    .theme-harvard .cvsb .sbt { color: #0F172A !important; text-transform: uppercase; letter-spacing: 1px; font-size: 13.5px; font-weight: 800; border-bottom: 1px solid #475569; padding-bottom: 4px; margin-bottom: 10px; }
+    .theme-harvard .cvsb .sbt { color: #0F172A !important; text-transform: uppercase; letter-spacing: 1px; font-size: 13px; font-weight: 800; border-bottom: 1px solid #475569; padding-bottom: 4px; margin-bottom: 10px; }
     .theme-harvard .cvsb .eb { color: #1E293B !important; font-size: 13px; }
+    .theme-harvard .cvsb .addb { border-color: #94A3B8; color: #475569; }
 
-    /* 5. Nordic Header (theme-nordic) - Full Width Top Banner with 2 Columns below */
-    .theme-nordic .hban { background: var(--cv-primary) !important; color: #FFFFFF !important; border-radius: 12px !important; padding: 26px 30px !important; border: none !important; box-shadow: 0 4px 16px rgba(var(--cv-rgb), .25); margin-bottom: 18px; }
-    .theme-nordic .hban .cname { color: #FFFFFF !important; }
-    .theme-nordic .hban .ctit { color: rgba(255,255,255,.9) !important; }
-    .theme-nordic .hban .ccon { color: rgba(255,255,255,.8) !important; }
-    .theme-nordic .cvsb { background: #F8FAFC !important; color: #0F172A !important; border-right: 1.5px solid #E2E8F0; }
-    .lang-en.theme-nordic .cvsb { border-right: none; border-left: 1.5px solid #E2E8F0; }
-    .theme-nordic .cvsb .sbt { color: var(--cv-primary) !important; border-bottom: 2px solid rgba(var(--cv-rgb), .2); padding-bottom: 4px; }
-    .theme-nordic .cvsb .eb { color: #334155 !important; }
-    .theme-nordic .cvsb .addb { border-color: #CBD5E1; color: #64748B; }
-
-    /* 6. Adeline Palmerston Style (theme-adeline) - Yellow Curve & Modern Agency */
-    .theme-adeline .cvp { background: #FFFFFF !important; display: grid !important; grid-template-columns: 290px 1fr !important; position: relative; }
-    .theme-adeline .cvsb { background: #FFFFFF !important; color: #1E293B !important; border-right: 1.5px solid #F1F5F9; padding: 30px 24px !important; }
-    .lang-en.theme-adeline .cvsb { border-right: none; border-left: 1.5px solid #F1F5F9; }
-    .theme-adeline .phwrap { width: 140px !important; height: 140px !important; border-radius: 50% !important; margin: 0 auto 24px auto !important; box-shadow: 0 0 0 8px #FBBF24, 0 0 0 16px rgba(251, 191, 36, 0.25) !important; background: #0F172A; }
-    .theme-adeline .cvsb .sbt { color: #0F172A !important; font-size: 14px; font-weight: 800; display: flex; align-items: center; gap: 8px; margin-bottom: 12px; border-bottom: 2px solid #FBBF24; padding-bottom: 4px; }
-    .theme-adeline .cvsb .eb { color: #475569 !important; font-size: 13px; }
-    .theme-adeline .hban { background: transparent !important; border: none !important; padding: 10px 0 20px 0 !important; border-bottom: 2px solid #F1F5F9 !important; margin-bottom: 20px; }
-    .theme-adeline .cname { font-size: 32px !important; font-weight: 900 !important; color: #0F172A !important; letter-spacing: -0.5px; }
-    .theme-adeline .ctit { font-size: 14px !important; color: #64748B !important; font-weight: 600 !important; }
-    .theme-adeline .expl .ei { border-right: 2.5px solid #0F172A !important; padding-right: 18px !important; position: relative; margin-bottom: 20px; }
-    .theme-adeline .expl .ei::before { content: ''; position: absolute; right: -6px; top: 6px; width: 10px; height: 10px; border-radius: 50%; background: #FBBF24; box-shadow: 0 0 0 2px #0F172A; }
-    .lang-en.theme-adeline .expl .ei { border-right: none !important; border-left: 2.5px solid #0F172A !important; padding-left: 18px !important; }
-    .lang-en.theme-adeline .expl .ei::before { right: auto; left: -6px; }
-    .theme-adeline .jd { font-weight: 800; color: #0F172A; }
-
-    /* 7. Corporate Luxe (theme-corporate) - Deep Navy / Emerald & Gold Accents */
-    .theme-corporate .cvsb { background: #0B2545 !important; color: #EEF4F8 !important; border-right: 3px solid #134074; }
-    .lang-en.theme-corporate .cvsb { border-right: none; border-left: 3px solid #134074; }
-    .theme-corporate .hban { background: #EEF4F8 !important; border-right: 6px solid #0B2545 !important; }
-    .lang-en.theme-corporate .hban { border-right: none; border-left: 6px solid #0B2545 !important; }
-    .theme-corporate .sbt { color: #8DA9C4 !important; border-bottom: 1px solid rgba(255,255,255,.15); padding-bottom: 4px; }
-    .theme-corporate .jco { color: #0B2545 !important; font-weight: 800; }
-
-    /* 8. Adnan Ackerman Style (theme-ackerman) - Brutalist Boxed Magazine Studio */
-    .theme-ackerman .cvp { background: #FAF8F5 !important; display: grid !important; grid-template-columns: 280px 1fr !important; border: 2px solid #0F172A; }
-    .theme-ackerman .cvsb { background: transparent !important; color: #0F172A !important; border-right: 2px solid #0F172A; padding: 30px 22px !important; }
-    .lang-en.theme-ackerman .cvsb { border-right: none; border-left: 2px solid #0F172A; }
-    .theme-ackerman .phwrap { width: 155px !important; height: 180px !important; border-radius: 4px !important; border: 2px solid #0F172A !important; background: #F59E0B !important; margin: 0 auto 20px auto !important; box-shadow: 5px 5px 0px #0F172A !important; }
-    .theme-ackerman .sbt, .theme-ackerman .stit { color: #0F172A !important; border: 2px solid #0F172A !important; padding: 5px 12px !important; display: inline-block !important; text-transform: uppercase !important; font-size: 13px !important; font-weight: 900 !important; letter-spacing: 1px !important; margin-bottom: 14px !important; background: #FFFFFF; box-shadow: 3px 3px 0px #0F172A; }
-    .theme-ackerman .hban { background: transparent !important; border: none !important; padding: 10px 0 20px 0 !important; }
-    .theme-ackerman .cname { display: inline-block !important; border: 2px solid #0F172A !important; padding: 6px 20px !important; font-size: 28px !important; font-weight: 900 !important; letter-spacing: 2px !important; background: #FFFFFF; box-shadow: 4px 4px 0px #0F172A; margin-bottom: 10px; }
-    .theme-ackerman .ctit { display: inline-block !important; background: #F59E0B !important; color: #0F172A !important; border: 2px solid #0F172A !important; padding: 5px 14px !important; font-size: 12.5px !important; font-weight: 900 !important; text-transform: uppercase; box-shadow: 3px 3px 0px #0F172A; }
-    .theme-ackerman .expl .ei { background: #FFFFFF !important; border: 2px solid #0F172A !important; padding: 14px !important; margin-bottom: 12px !important; box-shadow: 3px 3px 0px #0F172A; }
-
-    /* 9. Yonne Steve Style (theme-yonne) - Terracotta Editorial French Fashion */
-    .theme-yonne .cvp { background: #F8F5EE !important; display: grid !important; grid-template-columns: 280px 1fr !important; border-left: 4px solid #C85A32; }
-    .lang-ar.theme-yonne .cvp { border-left: none; border-right: 4px solid #C85A32; }
-    .theme-yonne .cvsb { background: transparent !important; color: #1F2421 !important; padding: 30px 22px !important; border-right: 1px solid #E5DFD5; }
-    .lang-en.theme-yonne .cvsb { border-right: none; border-left: 1px solid #E5DFD5; }
-    .theme-yonne .phwrap { width: 160px !important; height: 200px !important; border-radius: 4px !important; border: 2px solid #1F2421 !important; margin: 0 auto 24px auto !important; box-shadow: 4px 4px 0px rgba(200,90,50,.3); }
-    .theme-yonne .hban { background: #EAE5DC !important; border-radius: 8px !important; padding: 22px 26px !important; border: none !important; margin-bottom: 24px; position: relative; }
-    .theme-yonne .cname { font-family: Georgia, 'Times New Roman', serif !important; font-size: 34px !important; font-weight: 700 !important; color: #C85A32 !important; margin-bottom: 4px; }
-    .theme-yonne .ctit { font-size: 13.5px !important; color: #475569 !important; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; }
-    .theme-yonne .sbt, .theme-yonne .stit { font-family: Georgia, 'Times New Roman', serif !important; color: #C85A32 !important; font-size: 15px !important; font-weight: 700 !important; border-bottom: 2px solid #C85A32; padding-bottom: 4px; margin-bottom: 14px; }
-    .theme-yonne .jd { font-family: Georgia, serif; color: #C85A32; font-weight: 700; }
-    .theme-yonne .jd::before { content: '{ '; }
-    .theme-yonne .jd::after { content: ' }'; }
-    .theme-yonne .expl .ei { border-bottom: 1px dashed #D5CFC5; padding-bottom: 14px; margin-bottom: 14px; }
-
-    /* 10. Clean Two-Column (theme-twocolumn) - Minimalist Dual White Columns */
-    .theme-twocolumn .cvsb { background: #FFFFFF !important; color: #0F172A !important; border-right: 1.5px solid #E2E8F0; padding: 30px 24px; }
-    .lang-en.theme-twocolumn .cvsb { border-right: none; border-left: 1.5px solid #E2E8F0; }
-    .theme-twocolumn .cvsb .sbt { color: var(--cv-primary) !important; border-bottom: 2px solid rgba(var(--cv-rgb), .2); padding-bottom: 4px; }
-    .theme-twocolumn .cvsb .eb { color: #334155 !important; }
-    .theme-twocolumn .cvsb .addb { border-color: #CBD5E1; color: #64748B; }
-    .theme-twocolumn .hban { background: transparent !important; border: none !important; border-bottom: 2px solid #E2E8F0 !important; border-radius: 0 !important; padding: 10px 0 20px 0 !important; }
-    .theme-twocolumn .stit { border-bottom: 1.5px solid #E2E8F0; padding-bottom: 6px; }
+    /* 12. METRO ATS MODERN (theme-metro) — NO PHOTO #3: Split Accent Header + Shaded Section Bars + Skill Chips */
+    .theme-metro .phwrap { display: none !important; }
+    .theme-metro .cvp { display: flex !important; flex-direction: column !important; max-width: 850px; margin: 0 auto; min-height: 1120px; border-top: 8px solid var(--cv-primary) !important; }
+    .theme-metro .cvm { order: 1 !important; padding: 30px 42px 10px 42px !important; gap: 20px !important; }
+    .theme-metro .hban {
+      background: transparent !important;
+      border: none !important;
+      border-inline-start: 5px solid var(--cv-primary) !important;
+      border-radius: 0 !important;
+      padding: 4px 18px !important;
+    }
+    .theme-metro .cname { font-size: 31px !important; font-weight: 900 !important; color: #0F172A !important; letter-spacing: -.5px; }
+    .theme-metro .ctit { font-size: 13.5px !important; color: var(--cv-primary) !important; font-weight: 800 !important; }
+    .theme-metro .stit, .theme-metro .cvsb .sbt {
+      background: #F1F5F9 !important;
+      color: #0F172A !important;
+      border-bottom: none !important;
+      border-inline-start: 4px solid var(--cv-primary) !important;
+      padding: 7px 14px !important;
+      border-radius: 4px !important;
+      font-size: 12px !important;
+      font-weight: 900 !important;
+      letter-spacing: 1px !important;
+      margin-bottom: 12px !important;
+    }
+    .theme-metro .stit span:first-child { display: none; }
+    .theme-metro .cvsb {
+      order: 2 !important;
+      background: transparent !important;
+      color: #0F172A !important;
+      padding: 12px 42px 36px 42px !important;
+      display: flex !important;
+      flex-direction: column !important;
+      gap: 18px !important;
+    }
+    .theme-metro #skillsList { display: flex; flex-direction: row; flex-wrap: wrap; gap: 8px; }
+    .theme-metro #skillsList .ei { padding: 0; border: none; }
+    .theme-metro #skillsList .eb {
+      background: #F8FAFC;
+      border: 1px solid #CBD5E1;
+      color: #1E293B !important;
+      padding: 4px 12px !important;
+      border-radius: 5px;
+      font-weight: 700;
+      font-size: 12.5px !important;
+    }
+    .theme-metro #languagesList, .theme-metro #contactList { display: flex; flex-direction: row; flex-wrap: wrap; gap: 16px; }
+    .theme-metro .cvsb .eb { color: #334155 !important; }
+    .theme-metro .cvsb .addb { border-color: #CBD5E1; color: #475569; }
 
     /* ATS Notice Banner */
-    .ats-notice-banner { background: #FEF3C7; border: 1.5px solid #FCD34D; color: #92400E; padding: 10px 18px; border-radius: 8px; font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 8px; margin: 10px 0 16px 0; }
-    .tpl-pill-nophoto { background: #FEF2F2; color: #DC2626; border: 1px solid #FECACA; font-size: 10.5px; padding: 2px 7px; border-radius: 20px; font-weight: 700; margin-left: 4px; }
-    .lang-en .tpl-pill-nophoto { margin-left: 0; margin-right: 4px; }
+    .ats-notice-banner { background: #FEF3C7; border: 1.5px solid #FCD34D; color: #92400E; padding: 10px 18px; border-radius: 8px; font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 8px; margin: 10px 24px 0; }
+    .tpl-pill-nophoto { background: #FEF2F2; color: #DC2626; border: 1px solid #FECACA; font-size: 10.5px; padding: 2px 7px; border-radius: 20px; font-weight: 700; margin-inline-start: 4px; }
+
+    /* EDITOR TEMPLATE GALLERY MODAL */
+    .tpl-mod { max-width: 960px !important; }
+    .tpl-mod-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(215px, 1fr)); gap: 16px; }
+    .btn-browse-tpl { background: var(--blue-light); color: var(--blue); border: 1.5px solid rgba(30,58,95,.25); padding: 7px 13px; border-radius: var(--r-sm); font-size: 12.5px; font-weight: 800; cursor: pointer; font-family: inherit; display: inline-flex; align-items: center; gap: 5px; transition: all .2s; }
+    .btn-browse-tpl:hover { background: var(--blue); color: var(--white); border-color: var(--blue); }
 
 
     /* AI MODAL */
@@ -460,25 +832,29 @@
         page-break-inside: avoid;
         overflow: hidden !important;
       }
-      .theme-executive .cvp, .theme-tech .cvp, .theme-corporate .cvp,
-      .theme-adeline .cvp, .theme-ackerman .cvp, .theme-yonne .cvp,
-      .theme-nordic .cvp, .theme-twocolumn .cvp {
+      .theme-executive .cvp, .theme-ribbon .cvp, .theme-bento .cvp,
+      .theme-swiss .cvp, .theme-adeline .cvp, .theme-ackerman .cvp,
+      .theme-yonne .cvp, .theme-botanical .cvp, .theme-terminal .cvp {
         display: grid !important;
       }
-      .theme-executive .cvsb, .theme-tech .cvsb, .theme-corporate .cvsb,
-      .theme-adeline .cvsb, .theme-ackerman .cvsb, .theme-yonne .cvsb,
-      .theme-nordic .cvsb, .theme-twocolumn .cvsb {
+      .theme-executive .cvsb, .theme-ribbon .cvsb, .theme-bento .cvsb,
+      .theme-swiss .cvsb, .theme-adeline .cvsb, .theme-ackerman .cvsb,
+      .theme-yonne .cvsb, .theme-botanical .cvsb, .theme-terminal .cvsb {
         display: flex !important;
         flex-direction: column !important;
         flex-wrap: nowrap !important;
       }
-      .theme-ats .cvp, .theme-harvard .cvp {
+      .theme-ats .cvp, .theme-harvard .cvp, .theme-metro .cvp {
         display: flex !important;
         flex-direction: column !important;
       }
       .theme-ats .cvsb, .theme-harvard .cvsb {
         display: grid !important;
         grid-template-columns: 1.2fr 1fr 1fr !important;
+      }
+      .theme-metro .cvsb {
+        display: flex !important;
+        flex-direction: column !important;
       }
     }
     /* ANIMATIONS */
@@ -507,101 +883,30 @@
     .bmini.bdel:hover{background:rgba(178,59,59,.08)}
     .phwrap.has-photo{cursor:move}
     .phwrap.has-photo img{cursor:move}
-    /* ===== Added professional corporate templates ===== */
-    /* Meridian — light two-column, serif name, navy rules */
-    .theme-meridian .cvsb{background:#EDF1F6 !important;color:#2B3A4E !important;}
-    .theme-meridian .cvsb .sbt{color:var(--cv-primary) !important;border-bottom:1px solid rgba(var(--cv-rgb),.22) !important;}
-    .theme-meridian .cvsb .eb{color:#2B3A4E !important;}
-    .theme-meridian .phwrap{border:2px solid rgba(var(--cv-rgb),.2) !important;background:#fff !important;}
-    .theme-meridian .phph{color:#64748B !important;}
-    .theme-meridian .cname{font-family:Georgia,'Cairo',serif !important;color:var(--cv-primary) !important;letter-spacing:.5px;}
-    .theme-meridian .stit{color:var(--cv-primary) !important;border-bottom:2px solid rgba(var(--cv-rgb),.15);padding-bottom:6px;}
-    .theme-meridian .hban{background:transparent !important;border:none !important;padding:0 0 10px 0 !important;}
 
-    /* Onyx — premium dark sidebar, gold accents, serif name */
-    .theme-onyx .cvsb{background:#0F1B2D !important;color:#E8EDF3 !important;}
-    .theme-onyx .cvsb .sbt{color:var(--gold) !important;border-bottom:1px solid rgba(176,141,87,.4) !important;}
-    .theme-onyx .cvsb .eb{color:#CFD8E3 !important;}
-    .theme-onyx .phwrap{border:2px solid rgba(176,141,87,.5) !important;}
-    .theme-onyx .cname{font-family:Georgia,'Cairo',serif !important;color:var(--cv-primary) !important;letter-spacing:1px;}
-    .theme-onyx .ctit{color:var(--gold) !important;}
-    .theme-onyx .stit{color:var(--cv-primary) !important;}
-    .theme-onyx .hban{background:transparent !important;border:none !important;border-bottom:2px solid var(--gold) !important;padding:0 0 12px 0 !important;margin-bottom:4px;}
-
-
-    /* Realistic gallery mini-previews */
-    .tpl-item .mini{display:flex;height:155px;border-radius:8px 8px 0 0;overflow:hidden;background:#fff;font-family:'Cairo',sans-serif}
-    .tpl-item .mini-side{width:38%;padding:11px 8px;display:flex;flex-direction:column;align-items:center;gap:6px}
-    .tpl-item .mini-ava{width:40px;height:40px;border-radius:50%;background:#dbe2ea center/cover no-repeat;border:2px solid #fff;flex:0 0 auto}
-    .tpl-item .mini-ava.sq{border-radius:7px}
-    .tpl-item .mini-main{flex:1;padding:13px 11px;display:flex;flex-direction:column;gap:5px;text-align:start}
-    .tpl-item .mini-name{font-size:12px;font-weight:900;line-height:1.1}
-    .tpl-item .mini-role{font-size:8.5px;font-weight:700}
-    .tpl-item .mini-h{font-size:8px;font-weight:800;text-transform:uppercase;letter-spacing:.4px;margin-top:3px}
-    .tpl-item .mini-h.bar{padding:2px 7px;border-radius:3px;color:#fff;align-self:flex-start}
-    .tpl-item .mini-ln{height:3px;border-radius:2px;background:currentColor;opacity:.2}
-    .tpl-item .mini-ln.s{width:62%}
-    .tpl-item .mini-side .mini-ln{width:82%}
-    .tpl-item .tlbl{display:flex;align-items:center;justify-content:space-between;padding:10px 12px}
-
-    /* ===== Five new designer templates (with photo) ===== */
-    /* Aurora — light, amber, circular photo, timeline entries */
-    .theme-aurora .cvsb{background:#FAF7F0 !important;color:#3A3327 !important;}
-    .theme-aurora .cvsb .sbt{color:#B45309 !important;border-bottom:1px solid rgba(180,83,9,.3) !important;}
-    .theme-aurora .cvsb .eb{color:#3A3327 !important;}
-    .theme-aurora .phwrap{width:132px !important;height:132px !important;border-radius:50% !important;margin:0 auto 20px !important;border:3px solid #D97706 !important;}
-    .theme-aurora .cname{color:#92400E !important;font-family:Georgia,'Cairo',serif !important;}
-    .theme-aurora .ctit{color:#B45309 !important;}
-    .theme-aurora .stit{color:#92400E !important;border-bottom:2px solid rgba(217,119,6,.25);padding-bottom:6px;}
-    .theme-aurora .cvm .expl .ei{border-inline-start:2px solid #E7CBA0 !important;border-inline-end:none !important;padding-inline-start:16px;position:relative;margin-bottom:14px;}
-    .theme-aurora .cvm .expl .ei::before{content:"";position:absolute;inset-inline-start:-6px;top:6px;width:10px;height:10px;border-radius:50%;background:#D97706;}
-    .theme-aurora .hban{background:transparent !important;border:none !important;padding:0 0 10px !important;}
-
-    /* Azure — diagonal blue header band, light two-column */
-    .theme-azure .hban{background:linear-gradient(120deg,#1e3a8a,#2563eb) !important;color:#fff !important;padding:26px 28px !important;border:none !important;clip-path:polygon(0 0,100% 0,100% 84%,0 100%);margin-bottom:6px;}
-    .theme-azure .hban .cname{color:#fff !important;}
-    .theme-azure .hban .ctit{color:rgba(255,255,255,.9) !important;}
-    .theme-azure .hban .ccon{color:rgba(255,255,255,.85) !important;}
-    .theme-azure .hban .ccon *{color:rgba(255,255,255,.85) !important;}
-    .theme-azure .cvsb{background:#EEF3FB !important;color:#243B53 !important;}
-    .theme-azure .cvsb .sbt{color:#1e3a8a !important;border-bottom:1px solid rgba(30,58,138,.25) !important;}
-    .theme-azure .cvsb .eb{color:#243B53 !important;}
-    .theme-azure .phwrap{border-radius:50% !important;width:130px !important;height:130px !important;margin:0 auto 18px !important;border:3px solid #2563eb !important;}
-    .theme-azure .stit{color:#1e3a8a !important;}
-
-    /* Garnet — light, maroon, serif, circular photo */
-    .theme-garnet .cvsb{background:#FBF4F4 !important;color:#3B1A1F !important;}
-    .theme-garnet .cvsb .sbt{color:#831843 !important;border-bottom:1px solid rgba(131,24,67,.3) !important;}
-    .theme-garnet .cvsb .eb{color:#3B1A1F !important;}
-    .theme-garnet .phwrap{border-radius:50% !important;width:130px !important;height:130px !important;margin:0 auto 18px !important;border:3px solid #9F1239 !important;}
-    .theme-garnet .cname{color:#831843 !important;font-family:Georgia,'Cairo',serif !important;letter-spacing:.5px;}
-    .theme-garnet .ctit{color:#9F1239 !important;}
-    .theme-garnet .stit{color:#831843 !important;border-bottom:2px solid rgba(159,18,57,.25);padding-bottom:6px;}
-    .theme-garnet .cvm .expl .ei{border-inline-start:2px solid #E9C6CF !important;border-inline-end:none !important;padding-inline-start:16px;}
-    .theme-garnet .hban{background:transparent !important;border:none !important;padding:0 0 10px !important;}
-
-    /* Ember — dark sidebar, orange accents, circular photo, timeline */
-    .theme-ember .cvsb{background:#1B1F27 !important;color:#E8EDF3 !important;}
-    .theme-ember .cvsb .sbt{color:#FB923C !important;border-bottom:1px solid rgba(251,146,60,.35) !important;}
-    .theme-ember .cvsb .eb{color:#CFD8E3 !important;}
-    .theme-ember .phwrap{border-radius:50% !important;width:130px !important;height:130px !important;margin:0 auto 18px !important;border:3px solid #F97316 !important;}
-    .theme-ember .cname{color:#C2410C !important;letter-spacing:1px;}
-    .theme-ember .ctit{color:#EA580C !important;}
-    .theme-ember .stit{color:#C2410C !important;border-bottom:2px solid rgba(249,115,22,.3);padding-bottom:6px;}
-    .theme-ember .cvm .expl .ei{border-inline-start:2px solid #F6D2B8 !important;border-inline-end:none !important;padding-inline-start:16px;position:relative;margin-bottom:14px;}
-    .theme-ember .cvm .expl .ei::before{content:"";position:absolute;inset-inline-start:-6px;top:6px;width:10px;height:10px;border-radius:50%;background:#F97316;}
-    .theme-ember .hban{background:transparent !important;border:none !important;padding:0 0 10px !important;}
-
-    /* Verdant — dark sidebar, filled green section bars (marketing) */
-    .theme-verdant .cvsb{background:#13233B !important;color:#E8EDF3 !important;}
-    .theme-verdant .cvsb .sbt{color:#34D399 !important;border-bottom:1px solid rgba(52,211,153,.3) !important;}
-    .theme-verdant .cvsb .eb{color:#CFD8E3 !important;}
-    .theme-verdant .phwrap{border-radius:8px !important;border:2px solid #059669 !important;}
-    .theme-verdant .cname{color:#065F46 !important;}
-    .theme-verdant .ctit{color:#059669 !important;}
-    .theme-verdant .stit{background:#059669 !important;color:#fff !important;padding:6px 14px !important;border-radius:5px;display:inline-flex !important;}
-    .theme-verdant .stit span{color:#fff !important;}
-    .theme-verdant .hban{background:transparent !important;border:none !important;padding:0 0 8px !important;}
+    /* Bespoke Architectural Mini-Previews (12 Distinct Visual Silhouettes) */
+    .tpl-item .mini{display:flex;height:185px;overflow:hidden;background:#fff;position:relative;font-family:'Cairo','Plus Jakarta Sans',sans-serif;text-align:start}
+    .tpl-item .mini-side{width:37%;padding:12px 9px;display:flex;flex-direction:column;align-items:center;gap:5px;flex-shrink:0}
+    .tpl-item .mini-ava{width:38px;height:38px;border-radius:50%;background:#dbe2ea center/cover no-repeat;border:2px solid #fff;flex:0 0 auto}
+    .tpl-item .mini-ava.sq{border-radius:6px}
+    .tpl-item .mini-ava.arch{width:38px;height:48px;border-radius:24px 24px 5px 5px}
+    .tpl-item .mini-ava.sharp{border-radius:0}
+    .tpl-item .mini-main{flex:1;padding:12px 11px;display:flex;flex-direction:column;gap:4px;min-width:0}
+    .tpl-item .mini-name{font-size:11.5px;font-weight:900;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .tpl-item .mini-role{font-size:8px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:2px}
+    .tpl-item .mini-h{font-size:7.5px;font-weight:800;text-transform:uppercase;letter-spacing:.4px;margin-top:3px}
+    .tpl-item .mini-ln{height:3px;border-radius:2px;background:currentColor;opacity:.22;width:100%}
+    .tpl-item .mini-ln.s{width:64%}
+    .tpl-item .mini-ln.m{width:82%}
+    .tpl-item .mini-chips{display:flex;flex-wrap:wrap;gap:3px;width:100%;justify-content:center}
+    .tpl-item .mini-chip{font-size:6px;font-weight:800;padding:1.5px 5px;border-radius:99px}
+    .tpl-item .mini-ribbon-top{display:flex;align-items:center;justify-content:space-between;padding:11px 12px;color:#fff;gap:8px}
+    .tpl-item .mini-bento-grid{display:grid;grid-template-columns:36% 1fr;gap:6px;padding:8px;background:#EEF2F7;width:100%;height:100%}
+    .tpl-item .mini-card{background:#fff;border-radius:7px;padding:6px;border:1px solid #E2E8F0;display:flex;flex-direction:column;gap:3px}
+    .tpl-item .mini-tl-row{position:relative;padding-inline-start:8px;border-inline-start:1.5px solid #0F172A;display:flex;flex-direction:column;gap:2.5px;margin-top:2px}
+    .tpl-item .mini-tl-row::before{content:'';position:absolute;inset-inline-start:-3.5px;top:1px;width:5.5px;height:5.5px;border-radius:50%;background:#FBBF24;border:1px solid #0F172A}
+    .tpl-item .mini-git-row{position:relative;padding-inline-start:8px;border-inline-start:1.5px solid #06B6D4;display:flex;flex-direction:column;gap:2.5px;margin-top:2px}
+    .tpl-item .mini-git-row::before{content:'';position:absolute;inset-inline-start:-3.5px;top:1px;width:5px;height:5px;transform:rotate(45deg);background:#06B6D4}
 
     /* ===== Phone polish (<=600px) — the 900px breakpoint covers tablets ===== */
     @media screen and (max-width:600px){
@@ -610,8 +915,11 @@
       .cvp{border-radius:4px;min-height:auto}
       .cvsb{padding:18px 14px;gap:18px}
       .cvm{padding:18px 14px;gap:18px}
-      .theme-ats .cvsb{grid-template-columns:1fr !important;gap:14px}
-      .theme-ats .cvm{padding:20px 18px 8px !important}
+      .theme-ats .cvsb, .theme-harvard .cvsb{grid-template-columns:1fr !important;gap:14px}
+      .theme-ats .cvm, .theme-harvard .cvm, .theme-metro .cvm{padding:20px 18px 8px !important}
+      .theme-ribbon .cvp::before{height:150px}
+      .theme-ribbon .hban{height:auto;padding:18px 0 !important}
+      .theme-ribbon .cvsb{background:#F8FAFC !important}
       /* editor toolbars wrap tightly on narrow screens */
       .cg{flex-wrap:wrap;gap:6px}
       .cg button, .bmini, .btn-ai, .btn-pdf{font-size:12px;padding:8px 12px}
@@ -653,7 +961,7 @@
       <p class="hero-sub" data-i18n="hero.sub">بدون خبرة في التصميم. بدون تعقيدات. معلوماتك + بضع دقائق = سيرة ذاتية تبهر أصحاب العمل.</p>
       <div class="hero-feats">
         <div class="hero-feat"><div class="fi b">⚡</div><span data-i18n="hero.feat1">تعبئة سريعة للحقول من نصّك</span></div>
-        <div class="hero-feat"><div class="fi p">🎨</div><span data-i18n="hero.feat2">5 تصاميم احترافية قابلة للتخصيص</span></div>
+        <div class="hero-feat"><div class="fi p">🎨</div><span data-i18n="hero.feat2">12 قالباً متفرداً بدون تكرار وقابلة للتخصيص</span></div>
         <div class="hero-feat"><div class="fi g">📄</div><span data-i18n="hero.feat3">تصدير PDF فوري جاهز للإرسال</span></div>
       </div>
       <div class="hero-cta">
@@ -692,7 +1000,7 @@
         <div class="step-n" data-i18n="how.s1.num">١</div>
         <div class="step-ico s1">🎨</div>
         <div class="step-t" data-i18n="how.s1.t">اختر القالب</div>
-        <p class="step-d" data-i18n="how.s1.d">اختر من بين 14 قالباً احترافياً مصممة لإبهار مسؤولي التوظيف مع ألوان قابلة للتخصيص.</p>
+        <p class="step-d" data-i18n="how.s1.d">اختر من بين 12 قالباً مختلفاً كلياً في التصميم والهيكل مع ألوان قابلة للتخصيص.</p>
       </div>
       <div class="step fu" style="transition-delay:.1s">
         <div class="step-n" data-i18n="how.s2.num">٢</div>
@@ -711,15 +1019,18 @@
 
   <!-- TEMPLATES -->
   <section class="sec tpl-sec" id="sec-tpl">
-    <div class="stag" data-i18n="tpl.tag">القوالب</div>
-    <h2 class="sh2" data-i18n="tpl.h2">14 قالباً احترافياً مصمماً لتبهر مسؤولي التوظيف</h2>
-    <p class="ssub" data-i18n="tpl.sub">مختبرة ومعتمدة من خبراء التوظيف وأنظمة الفرز الآلي ATS.</p>
-    
+    <div style="text-align:center">
+      <div class="stag" data-i18n="tpl.tag">القوالب</div>
+      <h2 class="sh2" data-i18n="tpl.h2">12 قالباً متفرداً — بدون أي تكرار</h2>
+      <p class="ssub" style="margin:0 auto 28px" data-i18n="tpl.sub">كل قالب بهيكل وتصميم مختلف كلياً، مع 3 قوالب معتمدة لأنظمة الفرز الآلي ATS بدون صورة.</p>
+    </div>
+
     <!-- GALLERY CATEGORY FILTERS -->
     <div style="display:flex;justify-content:center;gap:10px;margin-bottom:28px;flex-wrap:wrap">
-      <button class="cp active" onclick="filterTpls('all',this)" data-i18n="tpl.filter.all">🌟 الكل</button>
-      <button class="cp" onclick="filterTpls('photo',this)" data-i18n="tpl.filter.photo">📸 مع صورة</button>
-      <button class="cp" onclick="filterTpls('nophoto',this)" data-i18n="tpl.filter.nophoto">🚫 بدون صورة - ATS (2)</button>
+      <button class="cp active" onclick="filterTpls('all',this)" data-i18n="tpl.filter.all">🌟 الكل (12)</button>
+      <button class="cp" onclick="filterTpls('modern',this)" data-i18n="tpl.filter.modern">💼 احترافي وعصري (5)</button>
+      <button class="cp" onclick="filterTpls('creative',this)" data-i18n="tpl.filter.creative">🎨 إبداعي واستوديو (4)</button>
+      <button class="cp" onclick="filterTpls('nophoto',this)" data-i18n="tpl.filter.nophoto">🚫 بدون صورة - ATS (3)</button>
     </div>
 
     <div class="tpl-scroll" id="tplGrid"></div>
@@ -830,22 +1141,8 @@
     </div>
     <div class="cg">
       <span class="clbl" data-i18n="editor.theme">🎨 القالب:</span>
-      <select id="tplSelect" class="tpl-select" aria-label="اختيار القالب" onchange="sTheme(this.value)">
-        <option value="theme-executive">👔 Executive — تنفيذي</option>
-        <option value="theme-meridian">🏢 Meridian — عمودان فاتح</option>
-        <option value="theme-onyx">🖤 Onyx — فاخر داكن</option>
-        <option value="theme-aurora">🟠 Aurora — تايم‌لاين أمبر</option>
-        <option value="theme-azure">🔷 Azure — ترويسة زرقاء</option>
-        <option value="theme-garnet">🍷 Garnet — عنابي أنيق</option>
-        <option value="theme-ember">🔥 Ember — داكن برتقالي</option>
-        <option value="theme-verdant">🟢 Verdant — أخضر تسويقي</option>
-        <option value="theme-tech">⚡ Silicon Tech — تقني</option>
-        <option value="theme-adeline">🎨 Adeline — إبداعي</option>
-        <option value="theme-ackerman">📦 Ackerman — استوديو</option>
-        <option value="theme-yonne">🏛️ Yonne — تحريري</option>
-        <option value="theme-ats">📄 ATS Clean — بدون صورة</option>
-        <option value="theme-harvard">🎓 Harvard — بدون صورة</option>
-      </select>
+      <select id="tplSelect" class="tpl-select" aria-label="اختيار القالب" onchange="sTheme(this.value)"></select>
+      <button type="button" class="btn-browse-tpl" onclick="openTplModal()" data-i18n="editor.browseTpl">🖼️ معرض القوالب</button>
     </div>
     <div class="clrp">
       <div class="cd active" style="background:#1e3a8a" onclick="sClr('#1e3a8a','30,58,138','#0f172a',this)"></div>
@@ -941,6 +1238,31 @@
   </div>
 </div><!-- #ep -->
 
+<!-- EDITOR VISUAL TEMPLATE PICKER MODAL -->
+<div class="mov" id="tplModal" onclick="if(event.target.id==='tplModal')closeTplModal()" role="dialog" aria-modal="true" aria-label="معرض القوالب">
+  <div class="mod tpl-mod">
+    <div class="mhd">
+      <div style="display:flex;align-items:center;gap:10px">
+        <span style="font-size:22px">🎨</span>
+        <div>
+          <h3 style="font-size:16px;font-weight:800" data-i18n="tpl.modal.title">اختر القالب المناسب لسيرتك (12 قالباً متفرداً)</h3>
+          <span style="font-size:11.5px;opacity:.85" data-i18n="tpl.modal.sub">التبديل فوري دون فقدان أي معلومة من سيرتك الذاتية</span>
+        </div>
+      </div>
+      <button type="button" onclick="closeTplModal()" style="background:rgba(255,255,255,.18);border:none;color:#fff;width:32px;height:32px;border-radius:50%;font-size:16px;cursor:pointer">✕</button>
+    </div>
+    <div style="padding:12px 20px;background:var(--slate-50);border-bottom:1px solid var(--slate-100);display:flex;gap:8px;flex-wrap:wrap" id="tplModFilters">
+      <button type="button" class="cp active" onclick="filterModalTpls('all',this)" data-i18n="tpl.filter.all">🌟 الكل (12)</button>
+      <button type="button" class="cp" onclick="filterModalTpls('modern',this)" data-i18n="tpl.filter.modern">💼 احترافي وعصري (5)</button>
+      <button type="button" class="cp" onclick="filterModalTpls('creative',this)" data-i18n="tpl.filter.creative">🎨 إبداعي واستوديو (4)</button>
+      <button type="button" class="cp" onclick="filterModalTpls('nophoto',this)" data-i18n="tpl.filter.nophoto">🚫 بدون صورة - ATS (3)</button>
+    </div>
+    <div class="mbody" style="padding:18px 20px">
+      <div class="tpl-mod-grid" id="tplModGrid"></div>
+    </div>
+  </div>
+</div>
+
 <!-- AI MODAL -->
 <div class="mov" id="aiOv" onclick="cAIOut(event)" role="dialog" aria-modal="true" aria-label="تعبئة من نص">
   <div class="mod">
@@ -985,7 +1307,7 @@
 const i18n = {
   ar: {
     "meta.title": "CV Studio — منشئ السيرة الذاتية الاحترافي",
-    "meta.desc": "منشئ سيرة ذاتية احترافي بـ14 قالباً رسمية وتعبئة سريعة من نص، بالعربية والإنجليزية",
+    "meta.desc": "منشئ سيرة ذاتية احترافي بـ 12 قالباً متفرداً بدون تكرار وتعبئة سريعة من نص، بالعربية والإنجليزية",
     "nav.how": "كيف يعمل؟",
     "nav.tpl": "القوالب",
     "nav.feat": "المميزات",
@@ -995,7 +1317,7 @@ const i18n = {
     "hero.h1.html": 'أنشئ سيرتك الذاتية<br><span class="hl">باحتراف</span> خلال دقائق',
     "hero.sub": "بدون خبرة في التصميم. بدون تعقيدات. معلوماتك + بضع دقائق = سيرة ذاتية تبهر أصحاب العمل.",
     "hero.feat1": "تعبئة سريعة للحقول من نصّك",
-    "hero.feat2": "5 تصاميم احترافية قابلة للتخصيص",
+    "hero.feat2": "12 قالباً متفرداً بدون تكرار وقابلة للتخصيص",
     "hero.feat3": "تصدير PDF فوري جاهز للإرسال",
     "hero.btn": "🚀 ابدأ الآن — مجاناً",
     "hero.note": "⚡ لا يتطلب تسجيل",
@@ -1006,11 +1328,12 @@ const i18n = {
     "how.tag": "خطوات بسيطة",
     "how.h2": "سيرتك الذاتية في 3 خطوات",
     "how.sub": "بدون تعقيد، فقط ثلاث خطوات وسيرتك جاهزة.",
-    "how.s1.num": "١", "how.s1.t": "اختر القالب", "how.s1.d": "اختر من بين 14 قالباً احترافياً مصممة لإبهار مسؤولي التوظيف مع ألوان قابلة للتخصيص.",
+    "how.s1.num": "١", "how.s1.t": "اختر القالب", "how.s1.d": "اختر من بين 12 قالباً مختلفاً كلياً في التصميم والهيكل مع ألوان قابلة للتخصيص.",
     "how.s2.num": "٢", "how.s2.t": "أضف معلوماتك", "how.s2.d": "اكتب بياناتك مباشرة، أو الصق نصاً عنك لتُستخرج معلوماتك وتُعبّأ الحقول تلقائياً.",
     "how.s3.num": "٣", "how.s3.t": "حمّل الـ PDF", "how.s3.d": "اضغط زر واحد واحصل على سيرتك كـ PDF احترافي جاهز للإرسال الفوري.",
-    "tpl.tag": "القوالب", "tpl.h2": "14 قالباً احترافياً مصمماً لتبهر مسؤولي التوظيف", "tpl.sub": "مختبرة ومعتمدة من خبراء التوظيف وأنظمة الفرز الآلي ATS.",
-    "tpl.filter.all": "🌟 الكل", "tpl.filter.photo": "📸 مع صورة", "tpl.filter.nophoto": "🚫 بدون صورة - ATS (2)",
+    "tpl.tag": "القوالب", "tpl.h2": "12 قالباً متفرداً — بدون أي تكرار", "tpl.sub": "كل قالب بهيكل وتصميم مختلف كلياً، مع 3 قوالب معتمدة لأنظمة الفرز الآلي ATS بدون صورة.",
+    "tpl.filter.all": "🌟 الكل (12)", "tpl.filter.modern": "💼 احترافي وعصري (5)", "tpl.filter.creative": "🎨 إبداعي واستوديو (4)", "tpl.filter.nophoto": "🚫 بدون صورة - ATS (3)",
+    "tpl.modal.title": "اختر القالب المناسب لسيرتك (12 قالباً متفرداً)", "tpl.modal.sub": "التبديل فوري دون فقدان أي معلومة من سيرتك الذاتية",
     "tpl.pop": "الأكثر طلباً", "tpl.new": "جديد", "tpl.nophoto": "بدون صورة",
     "tpl.free": "مجاني", "tpl.premium": "مميز", "tpl.btn": "🚀 جرب القوالب مجاناً",
     "feat.tag": "مميزات حصرية", "feat.h2": "أدوات تجعل سيرتك تتميز", "feat.sub": "كل ما تحتاجه لإنشاء سيرة ذاتية تفتح لك الأبواب.",
@@ -1035,7 +1358,7 @@ const i18n = {
     "footer.copy": "صنع بـ ❤️ —",
     "editor.back": "← الرئيسية", "editor.hint": "انقر على أي نص في السيرة لتعديله مباشرة ✏️",
     "editor.cv.lang": "🌐 لغة السيرة:", "editor.cv.ar": "العربية", "editor.cv.en": "English",
-    "editor.theme": "🎨 القالب:", "editor.ai": "⚡ تعبئة من نص", "editor.pdf": "📄 Save PDF",
+    "editor.theme": "🎨 القالب:", "editor.browseTpl": "🖼️ معرض القوالب", "editor.ai": "⚡ تعبئة من نص", "editor.pdf": "📄 Save PDF",
     "editor.photo": "🖼️ الصورة:", "editor.zoom": "🔍 تكبير:", "editor.posX": "↔️ أفقي:", "editor.posY": "↕️ عمودي:",
     "editor.reset": "إعادة ضبط", "editor.changePhoto": "📷 تغيير الصورة", "editor.uploadPhoto": "اضغط لتحميل صورتك",
     "editor.export": "⬇️ تصدير", "editor.import": "⬆️ استيراد",
@@ -1057,7 +1380,7 @@ const i18n = {
   },
   en: {
     "meta.title": "CV Studio — Professional Resume Builder",
-    "meta.desc": "A professional resume builder with 14 formal templates and quick fill-from-text, in Arabic and English.",
+    "meta.desc": "A professional resume builder with 12 distinct architectural templates and quick fill-from-text, in Arabic and English.",
     "nav.how": "How it Works",
     "nav.tpl": "Templates",
     "nav.feat": "Features",
@@ -1067,7 +1390,7 @@ const i18n = {
     "hero.h1.html": 'Build Your CV<br><span class="hl">Professionally</span> in Minutes',
     "hero.sub": "No design experience needed. No hassle. Your info + a few minutes = a CV that impresses employers.",
     "hero.feat1": "Quick fill from your pasted text",
-    "hero.feat2": "5 professional designs, fully customizable",
+    "hero.feat2": "12 distinct non-repetitive designs, fully customizable",
     "hero.feat3": "Instant PDF export ready to send",
     "hero.btn": "🚀 Start Now — Free",
     "hero.note": "⚡ No registration required",
@@ -1078,11 +1401,12 @@ const i18n = {
     "how.tag": "Simple Steps",
     "how.h2": "Your CV in 3 Steps",
     "how.sub": "No complexity — just three steps and your CV is ready.",
-    "how.s1.num": "1", "how.s1.t": "Choose a Template", "how.s1.d": "Pick from 5 professional templates designed to impress recruiters, with customizable colors.",
+    "how.s1.num": "1", "how.s1.t": "Choose a Template", "how.s1.d": "Pick from 12 completely distinct templates with unique layouts and customizable colors.",
     "how.s2.num": "2", "how.s2.t": "Add Your Info", "how.s2.d": "Type your details directly, or paste a short text to auto-extract and fill the fields.",
     "how.s3.num": "3", "how.s3.t": "Download PDF", "how.s3.d": "One click and get your CV as a professional PDF ready to send instantly.",
-    "tpl.tag": "Templates", "tpl.h2": "14 Professional Templates Designed to Impress Recruiters", "tpl.sub": "Tested and approved by recruitment specialists and ATS scanners.",
-    "tpl.filter.all": "🌟 All", "tpl.filter.photo": "📸 With Photo", "tpl.filter.nophoto": "🚫 No Photo - ATS (2)",
+    "tpl.tag": "Templates", "tpl.h2": "12 Distinct Templates — Zero Duplicates", "tpl.sub": "Every template features its own unique layout architecture, plus 3 ATS-certified no-photo designs.",
+    "tpl.filter.all": "🌟 All (12)", "tpl.filter.modern": "💼 Corporate & Modern (5)", "tpl.filter.creative": "🎨 Creative & Studio (4)", "tpl.filter.nophoto": "🚫 No Photo - ATS (3)",
+    "tpl.modal.title": "Choose Your CV Template (12 Distinct Designs)", "tpl.modal.sub": "Switch templates instantly without losing any of your CV content",
     "tpl.pop": "Most Popular", "tpl.new": "New", "tpl.nophoto": "No Photo",
     "tpl.free": "Free", "tpl.premium": "Premium", "tpl.btn": "🚀 Try Templates Free",
     "feat.tag": "Exclusive Features", "feat.h2": "Tools That Make Your CV Stand Out", "feat.sub": "Everything you need to create a CV that opens doors.",
@@ -1107,7 +1431,7 @@ const i18n = {
     "footer.copy": "Made with ❤️ —",
     "editor.back": "← Home", "editor.hint": "Click any text in the CV to edit it directly ✏️",
     "editor.cv.lang": "🌐 CV Language:", "editor.cv.ar": "العربية", "editor.cv.en": "English",
-    "editor.theme": "🎨 Template:", "editor.ai": "⚡ Fill From Text", "editor.pdf": "📄 Save PDF",
+    "editor.theme": "🎨 Template:", "editor.browseTpl": "🖼️ Browse Templates", "editor.ai": "⚡ Fill From Text", "editor.pdf": "📄 Save PDF",
     "editor.photo": "🖼️ Photo:", "editor.zoom": "🔍 Zoom:", "editor.posX": "↔️ Horizontal:", "editor.posY": "↕️ Vertical:",
     "editor.reset": "Reset", "editor.changePhoto": "📷 Change Photo", "editor.uploadPhoto": "Click to upload your photo",
     "editor.export": "⬇️ Export", "editor.import": "⬆️ Import",
@@ -1174,6 +1498,10 @@ function applyI18n(lang) {
       document.body.classList.add('lang-en');
     }
     document.body.classList.remove('switching');
+    if (typeof syncTplSelect === 'function') syncTplSelect();
+    if (typeof renderAllGalleries === 'function') renderAllGalleries();
+    const cur = allThemes.find(cls => document.body.classList.contains(cls));
+    if (cur && typeof updateAtsNotice === 'function') updateAtsNotice(cur);
   }, 180);
 }
 
@@ -1226,69 +1554,91 @@ function openEditor() {
 function filterTpls(cat, btn) {
   document.querySelectorAll('.tpl-sec .cp').forEach(b => b.classList.remove('active'));
   if (btn) btn.classList.add('active');
-  const items = document.querySelectorAll('#tplGrid .tpl-item');
-  items.forEach(item => {
-    if (cat === 'all') {
-      item.style.display = 'flex';
-    } else {
-      const itemCat = item.getAttribute('data-cat');
-      item.style.display = (itemCat === cat) ? 'flex' : 'none';
-    }
+  document.querySelectorAll('#tplGrid .tpl-item').forEach(item => {
+    item.style.display = (cat === 'all' || item.getAttribute('data-cat') === cat) ? 'flex' : 'none';
   });
+}
+
+function filterModalTpls(cat, btn) {
+  document.querySelectorAll('#tplModFilters .cp').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  document.querySelectorAll('#tplModGrid .tpl-item').forEach(item => {
+    item.style.display = (cat === 'all' || item.getAttribute('data-cat') === cat) ? 'flex' : 'none';
+  });
+}
+
+function openTplModal() {
+  renderAllGalleries();
+  document.getElementById('tplModal').style.display = 'flex';
+}
+function closeTplModal() {
+  document.getElementById('tplModal').style.display = 'none';
 }
 
 function openEditorWith(t) {
   openEditor();
-  const m = {
-    'theme-executive':'bT1', 'theme-ats':'bT2', 'theme-tech':'bT3', 'theme-harvard':'bT4',
-    'theme-nordic':'bT5', 'theme-adeline':'bT6', 'theme-corporate':'bT7', 'theme-ackerman':'bT8',
-    'theme-yonne':'bT9', 'theme-twocolumn':'bT10'
-  };
-  sTheme(t, document.getElementById(m[t]));
+  sTheme(t);
 }
 function goHome() {
   document.getElementById('ep').style.display = 'none';
   document.getElementById('lp').style.display = 'block';
   scrollTo(0, 0);
 }
-// EDITOR CONTROLS
+// EDITOR CONTROLS — 12 CURATED ZERO-DUPLICATE THEMES
 const allThemes = [
-  'theme-executive', 'theme-ats', 'theme-tech', 'theme-harvard',
-  'theme-nordic', 'theme-adeline', 'theme-corporate', 'theme-ackerman',
-  'theme-yonne', 'theme-twocolumn', 'theme-meridian', 'theme-onyx',
-  'theme-aurora', 'theme-azure', 'theme-garnet', 'theme-ember', 'theme-verdant'
+  'theme-executive', 'theme-ribbon', 'theme-bento', 'theme-swiss',
+  'theme-adeline', 'theme-ackerman', 'theme-yonne', 'theme-botanical',
+  'theme-terminal', 'theme-ats', 'theme-harvard', 'theme-metro'
 ];
+const legacyThemeMap = {
+  'theme-onyx': 'theme-executive',
+  'theme-corporate': 'theme-executive',
+  'theme-meridian': 'theme-swiss',
+  'theme-twocolumn': 'theme-swiss',
+  'theme-nordic': 'theme-ribbon',
+  'theme-azure': 'theme-ribbon',
+  'theme-aurora': 'theme-adeline',
+  'theme-garnet': 'theme-botanical',
+  'theme-ember': 'theme-terminal',
+  'theme-verdant': 'theme-bento',
+  'theme-tech': 'theme-terminal'
+};
+const noPhotoThemes = ['theme-ats', 'theme-harvard', 'theme-metro'];
 
-function sTheme(t, b) {
-  allThemes.forEach(cls => document.body.classList.remove(cls));
-  document.body.classList.add(t);
-  const sel = document.getElementById('tplSelect');
-  if (sel && sel.value !== t) sel.value = t;
-  
-  // Handle No-Photo Templates
-  const isNoPhoto = (t === 'theme-ats' || t === 'theme-harvard');
+function updateAtsNotice(t) {
+  const isNoPhoto = noPhotoThemes.includes(t);
   const phBar = document.querySelector('.phbar');
   let notice = document.getElementById('atsNotice');
   if (isNoPhoto) {
     if (phBar) phBar.style.display = 'none';
-    if (!notice) {
+    if (!notice && phBar) {
       notice = document.createElement('div');
       notice.id = 'atsNotice';
       notice.className = 'ats-notice-banner';
-      notice.innerHTML = siteLang === 'ar' ? 
-        '💡 <strong>قالب معتمد للـ ATS (بدون صورة):</strong> هذا القالب مُصمم لاجتياز أنظمة الفرز الآلي للشركات العالمية بدون إدراج صورة شخصية.' : 
-        '💡 <strong>ATS-Friendly (No Photo):</strong> Designed specifically to maximize compatibility with corporate ATS screening algorithms.';
       phBar.parentNode.insertBefore(notice, phBar.nextSibling);
-    } else {
+    }
+    if (notice) {
       notice.style.display = 'flex';
-      notice.innerHTML = siteLang === 'ar' ? 
-        '💡 <strong>قالب معتمد للـ ATS (بدون صورة):</strong> هذا القالب مُصمم لاجتياز أنظمة الفرز الآلي للشركات العالمية بدون إدراج صورة شخصية.' : 
-        '💡 <strong>ATS-Friendly (No Photo):</strong> Designed specifically to maximize compatibility with corporate ATS screening algorithms.';
+      notice.innerHTML = siteLang === 'ar'
+        ? '💡 <strong>قالب معتمد للـ ATS (بدون صورة):</strong> هذا القالب مُصمم لاجتياز أنظمة الفرز الآلي للشركات العالمية بدون إدراج صورة شخصية.'
+        : '💡 <strong>ATS-Friendly (No Photo):</strong> Designed specifically to maximize compatibility with corporate ATS screening algorithms.';
     }
   } else {
     if (phBar) phBar.style.display = 'flex';
     if (notice) notice.style.display = 'none';
   }
+}
+
+function sTheme(rawT) {
+  const t = allThemes.includes(rawT) ? rawT : (legacyThemeMap[rawT] || 'theme-executive');
+  allThemes.forEach(cls => document.body.classList.remove(cls));
+  document.body.classList.add(t);
+  const sel = document.getElementById('tplSelect');
+  if (sel && sel.value !== t) sel.value = t;
+  document.querySelectorAll('#tplModGrid .tpl-item').forEach(c => {
+    c.classList.toggle('active-tpl', c.getAttribute('data-theme') === t);
+  });
+  updateAtsNotice(t);
 }
 // CV language (separate from site language)
 
@@ -1625,11 +1975,358 @@ function enh(b) {
   }
 }
 
+// ===== 12 BESPOKE ARCHITECTURAL TEMPLATES REGISTRY & GALLERY =====
+const TEMPLATES = [
+  {
+    id: 'theme-executive', cat: 'modern', kind: 'executive',
+    ar: { name: '👔 Executive Pro', badge: 'تنفيذي', desc: 'شريط جانبي كحلي فخم وترويسة قيادية واضحة' },
+    en: { name: '👔 Executive Pro', badge: 'Executive', desc: 'Prestige dark sidebar & structured corporate header' },
+    badgeBg: '#E0E7FF', badgeClr: '#1E3A8A'
+  },
+  {
+    id: 'theme-ribbon', cat: 'modern', kind: 'ribbon',
+    ar: { name: '🎀 Ribbon Hero', badge: 'ترويسة علوية', desc: 'شريط علوي عريض يجمع الاسم والصورة بعمودين أسفله' },
+    en: { name: '🎀 Ribbon Hero', badge: 'Top Banner', desc: 'Full-width hero top banner with photo & split body' },
+    badgeBg: '#DBEAFE', badgeClr: '#1D4ED8'
+  },
+  {
+    id: 'theme-bento', cat: 'modern', kind: 'bento',
+    ar: { name: '🍱 Bento Cards', badge: 'بطاقات حديثة', desc: 'بطاقات بيضاء عائمة بتصميم Apple وشارات مهارات ملونة' },
+    en: { name: '🍱 Bento Cards', badge: 'Modular UI', desc: 'Floating white Bento cards with pill skill tags' },
+    badgeBg: '#E0F2FE', badgeClr: '#0369A1'
+  },
+  {
+    id: 'theme-swiss', cat: 'modern', kind: 'swiss',
+    ar: { name: '🇨🇭 Swiss Grid', badge: 'هندسي معكوس', desc: 'عمودان معكوسان بحواف حادة وتايبوغرافي سويسري جريء' },
+    en: { name: '🇨🇭 Swiss Grid', badge: 'Reversed', desc: 'Reversed asymmetric layout & bold Swiss typography' },
+    badgeBg: '#FEE2E2', badgeClr: '#B91C1C'
+  },
+  {
+    id: 'theme-terminal', cat: 'modern', kind: 'terminal',
+    ar: { name: '💻 Cyber Terminal', badge: 'برمجي تقني', desc: 'شريط كودي داكن + ترويسة تيرمينال ومسار Git للخبرات' },
+    en: { name: '💻 Cyber Terminal', badge: 'Developer', desc: 'Dark IDE sidebar, terminal header & Git timeline' },
+    badgeBg: '#CFFAFE', badgeClr: '#0E7490'
+  },
+  {
+    id: 'theme-adeline', cat: 'creative', kind: 'adeline',
+    ar: { name: '🎨 Adeline Curve', badge: 'وكالات إبداعية', desc: 'هالة صفراء دافئة حول صورة دائرية وخط زمني بنقاط' },
+    en: { name: '🎨 Adeline Curve', badge: 'Agency', desc: 'Golden halo portrait & connected dotted timeline' },
+    badgeBg: '#FEF3C7', badgeClr: '#B45309'
+  },
+  {
+    id: 'theme-ackerman', cat: 'creative', kind: 'ackerman',
+    ar: { name: '⬛ Ackerman Studio', badge: 'بروتاليست', desc: 'بوكسات سوداء جريئة وظلال صلبة وكتلة عنوان صفراء' },
+    en: { name: '⬛ Ackerman Studio', badge: 'Brutalist', desc: 'Bold black borders, hard shadows & amber title block' },
+    badgeBg: '#FEF9C3', badgeClr: '#854D0E'
+  },
+  {
+    id: 'theme-yonne', cat: 'creative', kind: 'yonne',
+    ar: { name: '🏛️ Yonne Editorial', badge: 'مجلاتي دافئ', desc: 'ورق دافئ بلون الطين المحروق وخط سيريف وأقواس {تاريخ}' },
+    en: { name: '🏛️ Yonne Editorial', badge: 'Editorial', desc: 'Warm eggshell paper, terracotta serif & {dates}' },
+    badgeBg: '#FFEDD5', badgeClr: '#C2410C'
+  },
+  {
+    id: 'theme-botanical', cat: 'creative', kind: 'botanical',
+    ar: { name: '🌿 Sage Boutique', badge: 'بوتيك فاخر', desc: 'صورة مقوّسة، لوحة زمردية هادئة وإطار ذهبي أنيق' },
+    en: { name: '🌿 Sage Boutique', badge: 'Luxury', desc: 'Arch portrait, soft sage sidebar & fine gold frame' },
+    badgeBg: '#DCFCE7', badgeClr: '#166534'
+  },
+  {
+    id: 'theme-ats', cat: 'nophoto', kind: 'ats',
+    ar: { name: '📄 ATS Clean', badge: 'بدون صورة • ATS', desc: 'عمود واحد نظيف بترويسة مركزية للفرز الآلي العالمي' },
+    en: { name: '📄 ATS Clean', badge: 'No Photo • ATS', desc: 'Pure single-column corporate ATS standard' },
+    badgeBg: '#F1F5F9', badgeClr: '#334155'
+  },
+  {
+    id: 'theme-harvard', cat: 'nophoto', kind: 'harvard',
+    ar: { name: '🎓 Harvard Classic', badge: 'بدون صورة • ATS', desc: 'كلاسيكي أكاديمي بخط سيريف وفواصل مزدوجة للبنوك والقانون' },
+    en: { name: '🎓 Harvard Classic', badge: 'No Photo • ATS', desc: 'Traditional serif academic & legal resume' },
+    badgeBg: '#F1F5F9', badgeClr: '#1E293B'
+  },
+  {
+    id: 'theme-metro', cat: 'nophoto', kind: 'metro',
+    ar: { name: '📐 Metro ATS', badge: 'بدون صورة • ATS', desc: 'ترويسة جانبية جريئة وأشرطة أقسام مظللة وشارات مهارات' },
+    en: { name: '📐 Metro ATS', badge: 'No Photo • ATS', desc: 'Accent-bar header, shaded section strips & skill chips' },
+    badgeBg: '#E2E8F0', badgeClr: '#0F172A'
+  }
+];
+
+function syncTplSelect() {
+  const sel = document.getElementById('tplSelect');
+  if (!sel) return;
+  const cur = allThemes.find(cls => document.body.classList.contains(cls)) || sel.value || 'theme-executive';
+  const lang = siteLang === 'en' ? 'en' : 'ar';
+  sel.innerHTML = TEMPLATES.map(o =>
+    `<option value="${o.id}">${o[lang].name} — ${o[lang].badge}</option>`
+  ).join('');
+  sel.value = allThemes.includes(cur) ? cur : 'theme-executive';
+}
+
+function buildMiniMarkup(o, i, lang) {
+  const AV = "data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Cdefs%3E%3ClinearGradient id=%22g%22 x1=%220%22 y1=%220%22 x2=%220%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%23eef2f7%22/%3E%3Cstop offset=%221%22 stop-color=%22%23cbd5e1%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%22100%22 height=%22100%22 fill=%22url(%23g)%22/%3E%3Ccircle cx=%2250%22 cy=%2239%22 r=%2217%22 fill=%22%238b9ab0%22/%3E%3Cpath d=%22M21 92c0-17 13-28 29-28s29 11 29 28z%22 fill=%22%238b9ab0%22/%3E%3C/svg%3E";
+  const samples = lang === 'en'
+    ? [
+        ['Sarah Al-Ahmad', 'Marketing Director'], ['Omar Farooq', 'Product Manager'], ['Noor Al-Ali', 'UI/UX Designer'],
+        ['Yousef Kareem', 'Principal Architect'], ['Laila Hassan', 'Software Engineer'], ['Dania Rateb', 'Creative Director'],
+        ['Tariq Waleed', 'Art Director'], ['Mariam Salem', 'Brand Strategist'], ['Aya Salah', 'HR Business Partner'],
+        ['Ahmed Khalid', 'Financial Analyst'], ['Bilal Nouri', 'Legal Counsel'], ['Karar Munem', 'Operations Lead']
+      ]
+    : [
+        ['سارة الأحمد', 'مديرة تسويق'], ['عمر فاروق', 'مدير منتجات'], ['نور العلي', 'مصممة واجهات'],
+        ['يوسف كريم', 'مهندس معماري'], ['ليلى حسن', 'مهندسة برمجيات'], ['دانيا راتب', 'مديرة إبداعية'],
+        ['طارق وليد', 'مخرج فني'], ['مريم سالم', 'خبيرة علامات'], ['آية صلاح', 'أخصائية موارد'],
+        ['أحمد خالد', 'محلل مالي'], ['بلال نوري', 'مستشار قانوني'], ['كرار منعم', 'مدير عمليات']
+      ];
+  const [nm, rl] = samples[i % samples.length];
+  const lblExp = lang === 'en' ? 'EXPERIENCE' : 'الخبرات';
+  const lblEdu = lang === 'en' ? 'EDUCATION' : 'التعليم';
+  const lblSkl = lang === 'en' ? 'SKILLS' : 'المهارات';
+
+  switch (o.kind) {
+    case 'ribbon':
+      return `<div class="mini" style="flex-direction:column;background:#fff">
+        <div class="mini-ribbon-top" style="background:linear-gradient(125deg,#0F1B2D,#1E3A8A)">
+          <div style="min-width:0;flex:1"><div class="mini-name" style="color:#fff">${nm}</div><div class="mini-role" style="color:rgba(255,255,255,.85)">${rl}</div></div>
+          <div class="mini-ava sq" style="width:34px;height:34px;background-image:url('${AV}');border:2px solid rgba(255,255,255,.9)"></div>
+        </div>
+        <div style="display:flex;flex:1">
+          <div class="mini-main" style="padding:9px 10px">
+            <div class="mini-h" style="color:#1E3A8A;border-bottom:1.5px solid #DBEAFE;padding-bottom:2px">${lblExp}</div>
+            <div class="mini-ln" style="color:#0F172A"></div><div class="mini-ln m" style="color:#0F172A"></div><div class="mini-ln s" style="color:#0F172A"></div>
+            <div class="mini-h" style="color:#1E3A8A;margin-top:4px">${lblEdu}</div>
+            <div class="mini-ln m" style="color:#0F172A"></div>
+          </div>
+          <div class="mini-side" style="width:34%;background:#F8FAFC;border-inline-start:1px solid #E2E8F0;padding:9px 7px;align-items:flex-start;color:#475569">
+            <div class="mini-h" style="color:#1E3A8A">${lblSkl}</div>
+            <div class="mini-ln"></div><div class="mini-ln s"></div><div class="mini-ln m"></div>
+          </div>
+        </div>
+      </div>`;
+
+    case 'bento':
+      return `<div class="mini">
+        <div class="mini-bento-grid">
+          <div style="display:flex;flex-direction:column;gap:5px">
+            <div class="mini-card" style="align-items:center;padding:6px 4px">
+              <div class="mini-ava sq" style="width:36px;height:36px;background-image:url('${AV}');border:2px solid #E2E8F0"></div>
+            </div>
+            <div class="mini-card" style="flex:1">
+              <div class="mini-h" style="color:#1E3A5F;margin-top:0">${lblSkl}</div>
+              <div class="mini-chips" style="justify-content:flex-start">
+                <span class="mini-chip" style="background:#DBEAFE;color:#1E40AF">UI</span>
+                <span class="mini-chip" style="background:#E0E7FF;color:#3730A3">KPIs</span>
+                <span class="mini-chip" style="background:#DBEAFE;color:#1E40AF">BI</span>
+              </div>
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:5px">
+            <div class="mini-card" style="border-top:3px solid #1E3A8A">
+              <div class="mini-name" style="color:#0F172A">${nm}</div>
+              <div class="mini-role" style="color:#1E3A8A;margin:0">${rl}</div>
+            </div>
+            <div class="mini-card" style="flex:1">
+              <div class="mini-h" style="color:#1E3A8A;margin-top:0">${lblExp}</div>
+              <div class="mini-ln" style="color:#0F172A"></div><div class="mini-ln m" style="color:#0F172A"></div><div class="mini-ln s" style="color:#0F172A"></div>
+              <div class="mini-h" style="color:#1E3A8A">${lblEdu}</div>
+              <div class="mini-ln m" style="color:#0F172A"></div>
+            </div>
+          </div>
+        </div>
+      </div>`;
+
+    case 'swiss':
+      return `<div class="mini" style="border-top:6px solid #DC2626;background:#fff">
+        <div class="mini-main" style="padding:10px 10px">
+          <div class="mini-name" style="color:#0F172A;font-size:12.5px;letter-spacing:-.4px">${nm}</div>
+          <div class="mini-role" style="color:#DC2626;border-bottom:2px solid #0F172A;padding-bottom:4px;margin-bottom:3px">${rl}</div>
+          <div class="mini-h" style="color:#0F172A;border-bottom:1.5px solid #0F172A;padding-bottom:1px">${lblExp}</div>
+          <div class="mini-ln" style="color:#0F172A"></div><div class="mini-ln m" style="color:#0F172A"></div><div class="mini-ln s" style="color:#0F172A"></div>
+          <div class="mini-h" style="color:#0F172A;border-bottom:1.5px solid #0F172A;padding-bottom:1px;margin-top:4px">${lblEdu}</div>
+          <div class="mini-ln m" style="color:#0F172A"></div>
+        </div>
+        <div class="mini-side" style="width:34%;background:#fff;border-inline-start:2px solid #0F172A;color:#0F172A">
+          <div class="mini-ava sharp" style="width:38px;height:42px;background-image:url('${AV}');border:1.5px solid #0F172A"></div>
+          <div class="mini-h" style="color:#0F172A;border-bottom:1.5px solid #0F172A;width:100%;text-align:start">${lblSkl}</div>
+          <div class="mini-ln"></div><div class="mini-ln s"></div><div class="mini-ln"></div>
+        </div>
+      </div>`;
+
+    case 'terminal':
+      return `<div class="mini" style="background:#fff">
+        <div class="mini-side" style="background:#0B1120;border-inline-end:2.5px solid #06B6D4;color:#CBD5E1">
+          <div class="mini-ava sq" style="width:36px;height:36px;background-image:url('${AV}');border:2px solid #06B6D4"></div>
+          <div class="mini-h" style="color:#22D3EE;font-family:'JetBrains Mono',monospace;font-size:6.5px">// ${lblSkl}</div>
+          <div class="mini-chips">
+            <span class="mini-chip" style="background:rgba(6,182,212,.18);color:#67E8F9;border:1px solid rgba(34,211,238,.4);border-radius:3px">JS</span>
+            <span class="mini-chip" style="background:rgba(6,182,212,.18);color:#67E8F9;border:1px solid rgba(34,211,238,.4);border-radius:3px">SQL</span>
+            <span class="mini-chip" style="background:rgba(6,182,212,.18);color:#67E8F9;border:1px solid rgba(34,211,238,.4);border-radius:3px">API</span>
+          </div>
+        </div>
+        <div class="mini-main" style="padding:9px">
+          <div style="background:#0F172A;border-radius:5px;padding:6px 8px;position:relative">
+            <div style="font-size:5px;color:#22D3EE;letter-spacing:1px;text-align:end;line-height:1">● ● ●</div>
+            <div class="mini-name" style="color:#F8FAFC;font-size:10.5px">${nm}</div>
+            <div class="mini-role" style="color:#34D399;margin:0;font-family:'JetBrains Mono',monospace;font-size:7px">${rl}</div>
+          </div>
+          <div class="mini-h" style="color:#0F172A;border-bottom:1.5px solid #06B6D4;padding-bottom:1px">${lblExp}</div>
+          <div class="mini-git-row"><div class="mini-ln" style="color:#0F172A"></div><div class="mini-ln s" style="color:#0F172A"></div></div>
+          <div class="mini-git-row"><div class="mini-ln m" style="color:#0F172A"></div><div class="mini-ln s" style="color:#0F172A"></div></div>
+        </div>
+      </div>`;
+
+    case 'adeline':
+      return `<div class="mini" style="background:#fff">
+        <div class="mini-side" style="background:radial-gradient(circle at 50% 34px,rgba(251,191,36,.28) 0,rgba(251,191,36,.28) 28px,transparent 29px),#fff;border-inline-end:1px solid #F1F5F9;color:#475569">
+          <div class="mini-ava" style="width:36px;height:36px;background-image:url('${AV}');border:2px solid #fff;box-shadow:0 0 0 3.5px #FBBF24;margin-bottom:4px"></div>
+          <div class="mini-h" style="color:#0F172A;border-bottom:2px solid #FBBF24;width:100%;text-align:start">${lblSkl}</div>
+          <div class="mini-ln"></div><div class="mini-ln s"></div><div class="mini-ln"></div>
+        </div>
+        <div class="mini-main">
+          <div class="mini-name" style="color:#0F172A">${nm}</div>
+          <div class="mini-role" style="color:#B45309">${rl}</div>
+          <div class="mini-h" style="color:#0F172A;border-bottom:2px solid #FBBF24;padding-bottom:1px">${lblExp}</div>
+          <div class="mini-tl-row"><div class="mini-ln" style="color:#0F172A"></div><div class="mini-ln s" style="color:#0F172A"></div></div>
+          <div class="mini-tl-row"><div class="mini-ln m" style="color:#0F172A"></div><div class="mini-ln s" style="color:#0F172A"></div></div>
+        </div>
+      </div>`;
+
+    case 'ackerman':
+      return `<div class="mini" style="background:#FAF8F5;border:2px solid #0F172A">
+        <div class="mini-side" style="background:transparent;border-inline-end:2px solid #0F172A;color:#0F172A">
+          <div class="mini-ava sq" style="width:38px;height:44px;background-image:url('${AV}');border:1.5px solid #0F172A;box-shadow:3px 3px 0 #0F172A"></div>
+          <div style="border:1.5px solid #0F172A;background:#fff;box-shadow:2px 2px 0 #0F172A;padding:1px 6px;font-size:6.5px;font-weight:900;margin-top:3px">${lblSkl}</div>
+          <div class="mini-ln"></div><div class="mini-ln s"></div>
+        </div>
+        <div class="mini-main" style="padding:9px">
+          <div style="border:1.5px solid #0F172A;background:#fff;box-shadow:2.5px 2.5px 0 #0F172A;padding:2px 6px;display:inline-block;align-self:flex-start"><div class="mini-name" style="color:#0F172A;font-size:10.5px">${nm}</div></div>
+          <div style="border:1.5px solid #0F172A;background:#F59E0B;box-shadow:2px 2px 0 #0F172A;padding:1px 6px;display:inline-block;align-self:flex-start;margin-bottom:4px"><div class="mini-role" style="color:#0F172A;margin:0;font-size:7px">${rl}</div></div>
+          <div style="border:1.5px solid #0F172A;background:#fff;box-shadow:2px 2px 0 #0F172A;padding:5px;display:flex;flex-direction:column;gap:3px">
+            <div class="mini-h" style="color:#0F172A;margin:0">${lblExp}</div>
+            <div class="mini-ln" style="color:#0F172A"></div><div class="mini-ln s" style="color:#0F172A"></div>
+          </div>
+        </div>
+      </div>`;
+
+    case 'yonne':
+      return `<div class="mini" style="background:#F8F5EE;border-inline-start:4px solid #C85A32">
+        <div class="mini-side" style="background:transparent;border-inline-end:1px solid #E5DFD5;color:#292524">
+          <div class="mini-ava sq" style="width:38px;height:46px;background-image:url('${AV}');border:1.5px solid #1F2421;box-shadow:3px 3px 0 rgba(200,90,50,.35)"></div>
+          <div class="mini-h" style="color:#C85A32;border-bottom:1.5px solid #C85A32;width:100%;font-family:'Playfair Display','Amiri',serif">${lblSkl}</div>
+          <div class="mini-ln"></div><div class="mini-ln s"></div>
+        </div>
+        <div class="mini-main" style="padding:9px">
+          <div style="background:#EAE5DC;border-radius:5px;padding:6px 8px;margin-bottom:3px">
+            <div class="mini-name" style="color:#C85A32;font-family:'Playfair Display','Amiri',serif;font-size:12px">${nm}</div>
+            <div class="mini-role" style="color:#44403C;margin:0">${rl}</div>
+          </div>
+          <div class="mini-h" style="color:#C85A32;border-bottom:1.5px solid #C85A32;font-family:'Playfair Display','Amiri',serif">${lblExp} <span style="opacity:.7">{2024}</span></div>
+          <div class="mini-ln" style="color:#292524"></div><div class="mini-ln m" style="color:#292524"></div><div class="mini-ln s" style="color:#292524"></div>
+        </div>
+      </div>`;
+
+    case 'botanical':
+      return `<div class="mini" style="background:#FCFDFB;outline:1px solid #C5A869;outline-offset:-5px">
+        <div class="mini-side" style="background:#E9F0EC;border-inline-end:1px solid #C5A869;color:#1E332A">
+          <div class="mini-ava arch" style="background-image:url('${AV}');border:2px solid #B08D57"></div>
+          <div class="mini-h" style="color:#1E332A;border-bottom:1px solid #C5A869;width:100%;font-family:'Playfair Display','Amiri',serif">${lblSkl}</div>
+          <div class="mini-ln"></div><div class="mini-ln s"></div>
+        </div>
+        <div class="mini-main" style="padding:12px 11px">
+          <div class="mini-name" style="color:#1E332A;font-family:'Playfair Display','Amiri',serif;font-size:12.5px">${nm}</div>
+          <div class="mini-role" style="color:#9A7B3E;border-bottom:1px solid #D5E0D9;padding-bottom:4px">${rl}</div>
+          <div class="mini-h" style="color:#1E332A;border-bottom:1px solid #C5A869;font-family:'Playfair Display','Amiri',serif">${lblExp}</div>
+          <div class="mini-ln" style="color:#1E332A"></div><div class="mini-ln m" style="color:#1E332A"></div><div class="mini-ln s" style="color:#1E332A"></div>
+        </div>
+      </div>`;
+
+    case 'ats':
+      return `<div class="mini" style="display:block;padding:13px 16px;background:#fff">
+        <div class="mini-name" style="color:#0F172A;text-align:center">${nm}</div>
+        <div class="mini-role" style="color:#1E3A8A;text-align:center;border-bottom:1.5px solid #1E3A8A;padding-bottom:5px;margin-bottom:6px">${rl}</div>
+        <div class="mini-h" style="color:#1E3A8A;border-bottom:1px solid #E2E8F0;padding-bottom:2px">${lblExp}</div>
+        <div class="mini-ln" style="color:#0F172A;margin-top:4px"></div><div class="mini-ln m" style="color:#0F172A;margin-top:3px"></div><div class="mini-ln s" style="color:#0F172A;margin-top:3px"></div>
+        <div class="mini-h" style="color:#1E3A8A;border-bottom:1px solid #E2E8F0;padding-bottom:2px;margin-top:8px">${lblEdu} & ${lblSkl}</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px"><div class="mini-ln" style="color:#0F172A"></div><div class="mini-ln m" style="color:#0F172A"></div></div>
+      </div>`;
+
+    case 'harvard':
+      return `<div class="mini" style="display:block;padding:13px 16px;background:#fff;font-family:'Playfair Display','Amiri',Georgia,serif">
+        <div class="mini-name" style="color:#0F172A;text-align:center;font-size:13px">${nm}</div>
+        <div class="mini-role" style="color:#475569;text-align:center;border-bottom:3px double #0F172A;padding-bottom:5px;margin-bottom:6px">${rl}</div>
+        <div class="mini-h" style="color:#0F172A;border-bottom:1px solid #0F172A;padding-bottom:1px">${lblExp}</div>
+        <div class="mini-ln" style="color:#0F172A;margin-top:4px"></div><div class="mini-ln m" style="color:#0F172A;margin-top:3px"></div><div class="mini-ln s" style="color:#0F172A;margin-top:3px"></div>
+        <div class="mini-h" style="color:#0F172A;border-bottom:1px solid #0F172A;padding-bottom:1px;margin-top:8px">${lblEdu}</div>
+        <div class="mini-ln m" style="color:#0F172A;margin-top:4px"></div>
+      </div>`;
+
+    case 'metro':
+      return `<div class="mini" style="display:block;padding:12px 15px;background:#fff;border-top:5px solid #1E3A8A">
+        <div style="border-inline-start:3.5px solid #1E3A8A;padding-inline-start:7px;margin-bottom:7px">
+          <div class="mini-name" style="color:#0F172A">${nm}</div>
+          <div class="mini-role" style="color:#1E3A8A;margin:0">${rl}</div>
+        </div>
+        <div class="mini-h" style="background:#F1F5F9;border-inline-start:3px solid #1E3A8A;padding:2px 6px;color:#0F172A">${lblExp}</div>
+        <div class="mini-ln" style="color:#0F172A;margin-top:4px"></div><div class="mini-ln s" style="color:#0F172A;margin-top:3px"></div>
+        <div class="mini-h" style="background:#F1F5F9;border-inline-start:3px solid #1E3A8A;padding:2px 6px;color:#0F172A;margin-top:7px">${lblSkl}</div>
+        <div class="mini-chips" style="justify-content:flex-start;margin-top:4px">
+          <span class="mini-chip" style="background:#F8FAFC;border:1px solid #CBD5E1;color:#1E293B;border-radius:3px">KPIs</span>
+          <span class="mini-chip" style="background:#F8FAFC;border:1px solid #CBD5E1;color:#1E293B;border-radius:3px">CRM</span>
+          <span class="mini-chip" style="background:#F8FAFC;border:1px solid #CBD5E1;color:#1E293B;border-radius:3px">Excel</span>
+        </div>
+      </div>`;
+
+    default: // executive
+      return `<div class="mini" style="background:#fff">
+        <div class="mini-side" style="background:#0F1B2D;color:#CFD8E3">
+          <div class="mini-ava sq" style="width:38px;height:42px;background-image:url('${AV}');border:2px solid rgba(255,255,255,.3)"></div>
+          <div class="mini-h" style="color:#93C5FD">${lblSkl}</div>
+          <div class="mini-ln"></div><div class="mini-ln s"></div><div class="mini-ln"></div>
+        </div>
+        <div class="mini-main">
+          <div style="background:rgba(30,58,95,.07);border-inline-start:3px solid #1E3A5F;padding:5px 7px;border-radius:3px;margin-bottom:3px">
+            <div class="mini-name" style="color:#0F172A">${nm}</div>
+            <div class="mini-role" style="color:#1E3A5F;margin:0">${rl}</div>
+          </div>
+          <div class="mini-h" style="color:#1E3A5F;border-bottom:1.5px solid #DEE4EC;padding-bottom:1px">${lblExp}</div>
+          <div class="mini-ln" style="color:#0F172A"></div><div class="mini-ln m" style="color:#0F172A"></div><div class="mini-ln s" style="color:#0F172A"></div>
+        </div>
+      </div>`;
+  }
+}
+
+function renderGalleryInto(containerId, isModal) {
+  const grid = document.getElementById(containerId);
+  if (!grid) return;
+  const lang = siteLang === 'en' ? 'en' : 'ar';
+  const activeTheme = allThemes.find(cls => document.body.classList.contains(cls)) || 'theme-executive';
+  grid.innerHTML = TEMPLATES.map((o, i) => {
+    const t = o[lang];
+    const clickFn = isModal ? `sTheme('${o.id}');closeTplModal()` : `openEditorWith('${o.id}')`;
+    const activeCls = (isModal && activeTheme === o.id) ? ' active-tpl' : '';
+    return `<div class="tc tpl-item${activeCls}" data-cat="${o.cat}" data-theme="${o.id}" onclick="${clickFn}">
+      ${buildMiniMarkup(o, i, lang)}
+      <div class="tlbl"><span class="tn">${t.name}</span><span class="tbdg" style="background:${o.badgeBg};color:${o.badgeClr}">${t.badge}</span></div>
+      <div class="t-desc">${t.desc}</div>
+    </div>`;
+  }).join('');
+}
+
+function renderAllGalleries() {
+  renderGalleryInto('tplGrid', false);
+  renderGalleryInto('tplModGrid', true);
+}
+
+syncTplSelect();
+renderAllGalleries();
+
 // Initialize language and view from URL hash, query, or localStorage
+let hashRequestedTheme = '';
 try {
   const urlP = new URLSearchParams(window.location.search);
   const hash = window.location.hash.replace('#', '').toLowerCase();
-  const isEn = hash.includes('en') || urlP.get('lang') === 'en' || (!hash.includes('ar') && localStorage.getItem('siteLang') === 'en');
+  const hasEnTok = /(^|[-_])en($|[-_])/.test(hash);
+  const hasArTok = /(^|[-_])ar($|[-_])/.test(hash);
+  const isEn = hasEnTok || urlP.get('lang') === 'en' || (!hasArTok && localStorage.getItem('siteLang') === 'en');
   if (isEn) {
     siteLang = 'en';
     applyI18n('en');
@@ -1644,65 +2341,11 @@ try {
     if (isEn) sLang('en');
     else sLang('ar');
     allThemes.forEach(t => {
-      if (hash.includes(t)) sTheme(t);
+      if (hash.includes(t)) { hashRequestedTheme = t; sTheme(t); }
     });
+    if (hash.includes('tplmodal')) openTplModal();
   }
 } catch(e){}
-
-// ===== Realistic template gallery (fake data + avatar) =====
-(function buildGallery() {
-  const grid = document.getElementById('tplGrid');
-  if (!grid) return;
-  const AV = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23eef2f7'/%3E%3Cstop offset='1' stop-color='%23d7deea'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' fill='url(%23g)'/%3E%3Ccircle cx='50' cy='40' r='17' fill='%23aab6c8'/%3E%3Cpath d='M22 90c0-16 13-27 28-27s28 11 28 27z' fill='%23aab6c8'/%3E%3C/svg%3E";
-  const names = ['سارة الأحمد', 'أحمد خالد', 'ليلى حسن', 'عمر فاروق', 'نور العلي', 'يوسف كريم', 'مريم سالم', 'حسن علي', 'دانيا راتب', 'كرار منعم', 'آية صلاح', 'طارق وليد', 'رهف ياسين', 'بلال نوري'];
-  const roles = ['مديرة تسويق', 'مهندس برمجيات', 'محاسبة قانونية', 'مصمم جرافيك', 'مديرة مشاريع', 'مطوّر واجهات', 'أخصائية موارد', 'مدير مبيعات'];
-  const T = [
-    { t: 'theme-executive', side: '#0F172A', dark: 1, ac: '#1E3A8A', nm: '#0F172A', lb: '👔 Executive', bd: 'تنفيذي' },
-    { t: 'theme-onyx', side: '#0F1B2D', dark: 1, ac: '#B08D57', nm: '#1E3A5F', lb: '🖤 Onyx', bd: 'فاخر' },
-    { t: 'theme-meridian', side: '#EDF1F6', ac: '#1E3A5F', nm: '#1E3A5F', lb: '🏢 Meridian', bd: 'عمودان' },
-    { t: 'theme-aurora', side: '#FAF7F0', ac: '#D97706', nm: '#92400E', round: 1, lb: '🟠 Aurora', bd: 'تايم‌لاين' },
-    { t: 'theme-azure', side: '#EEF3FB', ac: '#2563EB', nm: '#1E3A8A', round: 1, lb: '🔷 Azure', bd: 'ترويسة' },
-    { t: 'theme-garnet', side: '#FBF4F4', ac: '#9F1239', nm: '#831843', round: 1, lb: '🍷 Garnet', bd: 'عنابي' },
-    { t: 'theme-ember', side: '#1B1F27', dark: 1, ac: '#F97316', nm: '#C2410C', round: 1, lb: '🔥 Ember', bd: 'برتقالي' },
-    { t: 'theme-verdant', side: '#13233B', dark: 1, ac: '#059669', nm: '#065F46', bar: 1, lb: '🟢 Verdant', bd: 'تسويقي' },
-    { t: 'theme-tech', side: '#0F172A', dark: 1, ac: '#06B6D4', nm: '#0E7490', lb: '⚡ Silicon Tech', bd: 'تقني' },
-    { t: 'theme-adeline', side: '#0F172A', dark: 1, ac: '#D97706', nm: '#92400E', round: 1, lb: '🎨 Adeline', bd: 'إبداعي' },
-    { t: 'theme-ackerman', side: '#111111', dark: 1, ac: '#CA8A04', nm: '#1F2937', lb: '📦 Ackerman', bd: 'استوديو' },
-    { t: 'theme-yonne', side: '#EFE7DB', ac: '#8A6D3B', nm: '#5B4327', lb: '🏛️ Yonne', bd: 'تحريري' },
-    { t: 'theme-ats', photo: false, ac: '#1E3A8A', nm: '#0F172A', lb: '📄 ATS Clean', bd: 'بدون صورة' },
-    { t: 'theme-harvard', photo: false, ac: '#374151', nm: '#111827', lb: '🎓 Harvard', bd: 'بدون صورة' }
-  ];
-  grid.innerHTML = T.map((o, i) => {
-    const name = names[i % names.length], role = roles[i % roles.length];
-    const sideTxt = o.dark ? '#cfd8e3' : '#5b6b7f';
-    if (o.photo === false) {
-      return '<div class="tc tpl-item" data-cat="nophoto" onclick="openEditorWith(\'' + o.t + '\')">' +
-        '<div class="mini" style="display:block;padding:14px 16px">' +
-        '<div class="mini-name" style="color:' + o.nm + ';text-align:center">' + name + '</div>' +
-        '<div class="mini-role" style="color:' + o.ac + ';text-align:center;margin-bottom:7px">' + role + '</div>' +
-        '<div class="mini-h" style="color:' + o.ac + '">الخبرة المهنية</div>' +
-        '<div class="mini-ln" style="color:' + o.nm + '"></div><div class="mini-ln" style="color:' + o.nm + '"></div><div class="mini-ln s" style="color:' + o.nm + '"></div>' +
-        '<div class="mini-h" style="color:' + o.ac + ';margin-top:7px">التعليم</div>' +
-        '<div class="mini-ln" style="color:' + o.nm + '"></div><div class="mini-ln s" style="color:' + o.nm + '"></div></div>' +
-        '<div class="tlbl"><span class="tn">' + o.lb + '</span><span class="tbdg" style="background:#F1F5F9;color:#475569">' + o.bd + '</span></div></div>';
-    }
-    const head = o.bar
-      ? '<div class="mini-h bar" style="background:' + o.ac + '">الخبرة</div>'
-      : '<div class="mini-h" style="color:' + o.ac + '">الخبرة</div>';
-    return '<div class="tc tpl-item" data-cat="photo" onclick="openEditorWith(\'' + o.t + '\')">' +
-      '<div class="mini">' +
-      '<div class="mini-side" style="background:' + o.side + ';color:' + sideTxt + '">' +
-      '<div class="mini-ava' + (o.round ? '' : ' sq') + '" style="background-image:url(\'' + AV + '\');border-color:' + o.ac + '"></div>' +
-      '<div class="mini-h" style="color:' + o.ac + '">المهارات</div>' +
-      '<div class="mini-ln"></div><div class="mini-ln s"></div><div class="mini-ln"></div></div>' +
-      '<div class="mini-main">' +
-      '<div class="mini-name" style="color:' + o.nm + '">' + name + '</div>' +
-      '<div class="mini-role" style="color:' + o.ac + '">' + role + '</div>' + head +
-      '<div class="mini-ln" style="color:' + o.nm + '"></div><div class="mini-ln" style="color:' + o.nm + '"></div><div class="mini-ln s" style="color:' + o.nm + '"></div></div>' +
-      '</div>' +
-      '<div class="tlbl"><span class="tn">' + o.lb + '</span><span class="tbdg" style="background:#EEF2F7;color:#1E3A5F">' + o.bd + '</span></div></div>';
-  }).join('');
-})();
 
 // ===== Auto-save & restore of the CV (localStorage) =====
 (function () {
@@ -1751,7 +2394,7 @@ try {
     if (raw) {
       const d = JSON.parse(raw);
       if (d.cvp) cvp.innerHTML = d.cvp;
-      if (d.theme && typeof sTheme === 'function') sTheme(d.theme);
+      if (!hashRequestedTheme && d.theme && typeof sTheme === 'function') sTheme(d.theme);
     }
   } catch (e) {}
 
