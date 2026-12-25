@@ -1,0 +1,627 @@
+/* =====================================================================
+   CV & PDF STUDIO v2 — 15 ICONIC ZERO-DUPLICATE GLOBAL CV TEMPLATES
+   + Cover Letter Styles + Photo Shapes + KPI Strip + Smart QR + A4 Print
+   ===================================================================== */
+
+.cv-sheet-wrap {
+  max-width: 920px;
+  margin: 0 auto;
+}
+.cvp {
+  background: #FFFFFF;
+  color: #0F172A;
+  box-shadow: 0 20px 60px rgba(15, 23, 42, 0.16);
+  border-radius: 6px;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 275px 1fr;
+  min-height: 1120px;
+  position: relative;
+}
+.lang-ar .cvp { direction: rtl; text-align: right; }
+.lang-en .cvp { direction: ltr; text-align: left; }
+
+/* Density Modifiers (FlowCV Style) */
+body.density-compact .cvsb { padding: 22px 18px !important; gap: 16px !important; }
+body.density-compact .cvm { padding: 24px 26px !important; gap: 15px !important; }
+body.density-compact .expl { gap: 10px !important; }
+body.density-airy .cvsb { padding: 38px 26px !important; gap: 30px !important; }
+body.density-airy .cvm { padding: 42px 40px !important; gap: 28px !important; }
+
+/* Base CV Elements */
+.cvsb {
+  background: var(--cv-sidebar);
+  color: #F8FAFC;
+  padding: 30px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  transition: background .3s;
+}
+.cvm {
+  padding: 34px 34px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  background: #FFFFFF;
+}
+.phwrap {
+  width: 100%;
+  height: 205px;
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 12px;
+  overflow: hidden;
+  position: relative;
+  cursor: pointer;
+  border: 2px dashed rgba(255, 255, 255, 0.22);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all .25s;
+}
+.phwrap:hover { border-color: rgba(255, 255, 255, 0.55); }
+.phwrap img { width: 100%; height: 100%; object-fit: cover; cursor: move; }
+.phwrap.has-photo { border-style: solid; border-color: rgba(255, 255, 255, 0.2); background: transparent; cursor: move; }
+.phph { color: #94A3B8; text-align: center; font-size: 12px; padding: 10px; }
+
+/* Photo Shape Overrides (FlowCV Controls) */
+body.photo-circle .phwrap { width: 144px !important; height: 144px !important; border-radius: 50% !important; margin-inline: auto !important; }
+body.photo-rounded .phwrap { width: 156px !important; height: 180px !important; border-radius: 16px !important; margin-inline: auto !important; }
+body.photo-arch .phwrap { width: 156px !important; height: 194px !important; border-radius: 90px 90px 12px 12px !important; margin-inline: auto !important; }
+body.photo-square .phwrap { width: 156px !important; height: 180px !important; border-radius: 2px !important; margin-inline: auto !important; }
+body.photo-hidden .phwrap { display: none !important; }
+
+.sbt {
+  font-size: 11px;
+  font-weight: 800;
+  color: rgba(255, 255, 255, 0.52);
+  text-transform: uppercase;
+  letter-spacing: 1.4px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  padding-bottom: 7px;
+  margin-bottom: 11px;
+  outline: none;
+}
+.skl { display: flex; flex-direction: column; gap: 7px; }
+.ei { position: relative; padding: 5px 7px; border-radius: 6px; border: 1px solid transparent; transition: all .15s; }
+.cvsb .ei:hover { background: rgba(255, 255, 255, 0.08); border-color: rgba(255, 255, 255, 0.16); }
+.cvm .ei:hover { background: #F8FAFC; border-color: #E2E8F0; }
+.iact {
+  position: absolute;
+  top: 2px;
+  inset-inline-end: 3px;
+  display: none;
+  gap: 3px;
+  background: #FFFFFF;
+  padding: 2px 4px;
+  border-radius: 6px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.14);
+  border: 1px solid #E2E8F0;
+  z-index: 20;
+}
+.cvsb .iact { background: #1E293B; border-color: #475569; }
+.ei:hover .iact { display: flex; }
+.ab { background: none; border: none; cursor: pointer; padding: 3px 5px; font-size: 11px; border-radius: 4px; line-height: 1; }
+.ab.dl { color: #DC2626; } .ab.dl:hover { background: #FEE2E2; }
+.ab.cl { color: #2563EB; } .ab.cl:hover { background: #EFF6FF; }
+.ab.mg { color: #7C3AED; } .ab.mg:hover { background: #F5F3FF; }
+
+.addb {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: transparent;
+  border: 1.5px dashed #CBD5E1;
+  color: #64748B;
+  padding: 5px 12px;
+  border-radius: 6px;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  margin-top: 8px;
+  transition: all .2s;
+}
+.addb:hover { background: #EEF2FF; color: #4F46E5; border-color: #6366F1; }
+.cvsb .addb { border-color: rgba(255, 255, 255, 0.25); color: #94A3B8; }
+.cvsb .addb:hover { background: rgba(255, 255, 255, 0.08); color: #fff; }
+
+.hban {
+  background: rgba(var(--cv-rgb), 0.06);
+  padding: 20px 22px;
+  border-radius: 10px;
+  border-inline-start: 5px solid var(--cv-primary);
+}
+.cname { font-size: calc(27px * var(--cv-font-scale)); font-weight: 900; letter-spacing: .3px; outline: none; line-height: 1.2; }
+.ctit { font-size: calc(12.5px * var(--cv-font-scale)); font-weight: 700; color: var(--cv-primary); margin-top: 5px; letter-spacing: .4px; outline: none; }
+.ccon { display: flex; flex-wrap: wrap; gap: 10px; font-size: calc(12px * var(--cv-font-scale)); color: #64748B; margin-top: 10px; outline: none; }
+.stit {
+  font-size: calc(11.5px * var(--cv-font-scale));
+  font-weight: 800;
+  color: var(--cv-primary);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-bottom: 2px solid var(--cv-border);
+  padding-bottom: 6px;
+  margin-bottom: 12px;
+  outline: none;
+}
+.eb { outline: none; border-radius: 4px; padding: 1px 3px; transition: background .15s; }
+.cvm .eb:focus { background: #FEF9C3; color: #0F172A !important; }
+.cvsb .eb:focus { background: #FEF9C3 !important; color: #0F172A !important; outline: 1px dashed rgba(15, 23, 42, 0.35); }
+.theme-executive .cvsb .eb:focus,
+.theme-terminal .cvsb .eb:focus,
+.theme-metric .cvsb .eb:focus {
+  background: rgba(255, 255, 255, 0.16) !important;
+  color: #FFFFFF !important;
+  outline: 1px dashed rgba(255, 255, 255, 0.5);
+}
+
+.expl { display: flex; flex-direction: column; gap: 14px; }
+.jh { display: flex; justify-content: space-between; align-items: baseline; font-size: calc(13px * var(--cv-font-scale)); flex-wrap: wrap; gap: 4px; }
+.jr { font-weight: 800; color: #0F172A; }
+.jco { color: var(--cv-primary); font-weight: 700; }
+.jd { font-size: 11px; color: #64748B; background: #F8FAFC; padding: 2px 9px; border-radius: 999px; border: 1px solid #E2E8F0; font-weight: 700; }
+.buls { margin-top: 6px; font-size: calc(12.5px * var(--cv-font-scale)); color: #334155; line-height: 1.65; }
+.lang-ar .buls { padding-right: 16px; }
+.lang-en .buls { padding-left: 16px; }
+
+/* ===== OPTIONAL KPI METRICS STRIP (Enhancv / Executive Highlight) ===== */
+.kpi-strip {
+  display: none;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+body.show-kpis .kpi-strip,
+body.theme-metric .kpi-strip {
+  display: grid;
+}
+.kpi-card {
+  background: rgba(var(--cv-rgb), 0.06);
+  border: 1px solid rgba(var(--cv-rgb), 0.18);
+  border-radius: 10px;
+  padding: 10px 12px;
+  text-align: center;
+}
+.kpi-num { font-size: 18px; font-weight: 900; color: var(--cv-primary); line-height: 1.2; }
+.kpi-lbl { font-size: 11px; font-weight: 700; color: #475569; margin-top: 2px; }
+
+/* ===== OPTIONAL SMART QR CODE WIDGET ===== */
+.qr-widget {
+  display: none;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.92);
+  color: #0F172A;
+  border: 1px solid #E2E8F0;
+}
+body.show-qr .qr-widget { display: flex; }
+.qr-widget img { width: 58px; height: 58px; border-radius: 6px; flex-shrink: 0; background: #fff; }
+.qr-meta { font-size: 10.5px; line-height: 1.4; min-width: 0; overflow: hidden; }
+.qr-meta strong { display: block; font-size: 11px; color: #0F172A; }
+.qr-meta span { color: #475569; word-break: break-all; }
+
+/* =====================================================================
+   THE 15 WORLD-CLASS ZERO-DUPLICATE ARCHITECTURAL TEMPLATES
+   ===================================================================== */
+
+/* 1. NOVA SPLIT (Novorésumé-inspired) — Dark Split Top Band + Overlapping Circular Photo */
+.theme-nova .cvp {
+  position: relative;
+  display: grid !important;
+  grid-template-columns: 265px 1fr !important;
+  background: #FFFFFF !important;
+}
+.theme-nova .cvp::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 168px;
+  background: linear-gradient(120deg, #1E293B 0%, var(--cv-primary) 100%);
+  z-index: 0;
+}
+.theme-nova .cvsb {
+  position: relative;
+  z-index: 1;
+  background: linear-gradient(to bottom, transparent 0, transparent 168px, #F8FAFC 168px) !important;
+  color: #1E293B !important;
+  padding: 36px 22px 34px !important;
+}
+.theme-nova .phwrap {
+  width: 146px !important;
+  height: 146px !important;
+  border-radius: 50% !important;
+  margin: 48px auto 14px !important;
+  border: 5px solid #FFFFFF !important;
+  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.22);
+  background: #E2E8F0 !important;
+}
+.theme-nova .phph { color: #475569 !important; }
+.theme-nova .cvsb .sbt { color: var(--cv-primary) !important; border-bottom: 2px solid var(--cv-primary); padding-bottom: 5px; }
+.theme-nova .cvsb .eb { color: #334155 !important; }
+.theme-nova .cvsb .addb { border-color: #CBD5E1; color: #475569; }
+.theme-nova #skillsList { display: flex; flex-direction: row; flex-wrap: wrap; gap: 6px; }
+.theme-nova #skillsList .ei { padding: 0; border: none; }
+.theme-nova #skillsList .eb {
+  background: var(--cv-primary);
+  color: #FFFFFF !important;
+  border-radius: 6px;
+  padding: 4px 10px !important;
+  font-size: 11.5px !important;
+  font-weight: 700;
+}
+.theme-nova .cvm {
+  position: relative;
+  z-index: 1;
+  background: transparent !important;
+  padding: 0 34px 36px !important;
+}
+.theme-nova .hban {
+  height: 168px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  padding: 10px 0 !important;
+}
+.theme-nova .hban .cname { color: #FFFFFF !important; font-size: 30px !important; }
+.theme-nova .hban .ctit { color: #93C5FD !important; font-size: 13px !important; }
+.theme-nova .hban .ccon { color: rgba(255, 255, 255, 0.85) !important; }
+.theme-nova .hban .eb:focus { background: rgba(255, 255, 255, 0.18) !important; color: #fff !important; }
+.theme-nova .stit { color: var(--cv-primary); border-bottom: 2px solid #E2E8F0; }
+
+/* 2. METRIC PRO (Enhancv-inspired) — Emerald Deep Sidebar + KPI Highlight Cards + Visual Skill Dots */
+.theme-metric .cvp { background: #FFFFFF !important; grid-template-columns: 270px 1fr !important; }
+.theme-metric .cvsb { background: #064E3B !important; color: #ECFDF5 !important; }
+.theme-metric .phwrap { width: 138px !important; height: 138px !important; border-radius: 50% !important; margin: 0 auto 12px !important; border: 3px solid #34D399 !important; }
+.theme-metric .cvsb .sbt { color: #6EE7B7 !important; border-bottom: 1.5px solid rgba(110, 231, 183, 0.3); }
+.theme-metric #skillsList .ei {
+  background: rgba(255, 255, 255, 0.08);
+  border-inline-start: 3px solid #34D399;
+  border-radius: 4px;
+  padding: 5px 9px;
+}
+.theme-metric .hban {
+  background: #ECFDF5 !important;
+  border: 1px solid #A7F3D0 !important;
+  border-inline-start: 5px solid #059669 !important;
+}
+.theme-metric .ctit, .theme-metric .jco, .theme-metric .stit, .theme-metric .kpi-num { color: #047857 !important; }
+.theme-metric .kpi-card { background: #F0FDF4; border-color: #BBF7D0; }
+.theme-metric .stit { border-bottom: 2px solid #A7F3D0; }
+.theme-metric .jd { background: #ECFDF5; color: #065F46; border-color: #A7F3D0; }
+
+/* 3. STOCKHOLM MINIMAL (FlowCV-inspired) — Reversed 30/70 European Airy Minimalism */
+.theme-stockholm .cvp {
+  background: #FFFFFF !important;
+  grid-template-columns: 1fr 245px !important;
+  border-top: 6px solid #0F172A !important;
+  border-radius: 0 !important;
+}
+.theme-stockholm .cvm { order: 1 !important; padding: 40px 38px !important; gap: 26px !important; }
+.theme-stockholm .cvsb {
+  order: 2 !important;
+  background: #FAFAFA !important;
+  color: #18181B !important;
+  border-inline-start: 1px solid #E4E4E7 !important;
+  padding: 40px 22px !important;
+}
+.theme-stockholm .phwrap { width: 126px !important; height: 126px !important; border-radius: 50% !important; margin: 0 auto 14px !important; border: 2px solid #E4E4E7 !important; background: #fff !important; }
+.theme-stockholm .phph { color: #71717A !important; }
+.theme-stockholm .hban { background: transparent !important; border: none !important; border-bottom: 1px solid #E4E4E7 !important; border-radius: 0 !important; padding: 0 0 20px !important; }
+.theme-stockholm .cname { font-family: 'Space Grotesk', 'Cairo', sans-serif !important; font-size: 34px !important; font-weight: 800 !important; letter-spacing: -1px; color: #09090B !important; }
+.theme-stockholm .ctit { color: #52525B !important; font-weight: 600 !important; font-size: 13.5px !important; }
+.theme-stockholm .stit, .theme-stockholm .cvsb .sbt {
+  color: #09090B !important;
+  font-size: 11px !important;
+  letter-spacing: 2px !important;
+  border-bottom: 1px solid #D4D4D8 !important;
+  padding-bottom: 6px !important;
+}
+.theme-stockholm .stit span:first-child { display: none; }
+.theme-stockholm .cvsb .eb { color: #3F3F46 !important; }
+.theme-stockholm .cvsb .addb { border-color: #D4D4D8; color: #52525B; }
+.theme-stockholm .jco { color: #09090B !important; font-weight: 700; }
+.theme-stockholm .jd { background: transparent !important; border: none !important; color: #71717A !important; padding: 0 !important; }
+
+/* 4. KINETIC TIMELINE (Kickresume-inspired) — Diagonal Gradient Header + Graphic Connected Timeline */
+.theme-kick .cvp { background: #FFFFFF !important; grid-template-columns: 270px 1fr !important; }
+.theme-kick .cvsb { background: #F5F3FF !important; color: #1E1B4B !important; border-inline-end: 1.5px solid #DDD6FE; }
+.theme-kick .phwrap { width: 142px !important; height: 142px !important; border-radius: 50% !important; margin: 0 auto 14px !important; border: 4px solid #7C3AED !important; box-shadow: 0 8px 20px rgba(124, 58, 237, 0.25); background: #fff !important; }
+.theme-kick .phph { color: #6D28D9 !important; }
+.theme-kick .cvsb .sbt { color: #6D28D9 !important; border-bottom: 2px solid #C4B5FD; }
+.theme-kick .cvsb .eb { color: #312E81 !important; }
+.theme-kick .cvsb .addb { border-color: #C4B5FD; color: #6D28D9; }
+.theme-kick .hban {
+  background: linear-gradient(125deg, #4F46E5 0%, #9333EA 100%) !important;
+  color: #FFFFFF !important;
+  border: none !important;
+  border-radius: 14px !important;
+  padding: 26px 26px 34px !important;
+  clip-path: polygon(0 0, 100% 0, 100% 84%, 0 100%);
+}
+.theme-kick .hban .cname { color: #FFFFFF !important; }
+.theme-kick .hban .ctit { color: #E9D5FF !important; }
+.theme-kick .hban .ccon { color: rgba(255, 255, 255, 0.88) !important; }
+.theme-kick .hban .eb:focus { background: rgba(255, 255, 255, 0.2) !important; color: #fff !important; }
+.theme-kick .stit { color: #6D28D9 !important; border-bottom: 2px solid #EDE9FE !important; }
+.theme-kick .expl .ei { border-inline-start: 3px solid #7C3AED !important; padding-inline-start: 18px !important; position: relative; border-radius: 0; }
+.theme-kick .expl .ei::before { content: ''; position: absolute; inset-inline-start: -7.5px; top: 8px; width: 12px; height: 12px; border-radius: 50%; background: #7C3AED; border: 3px solid #FFFFFF; box-shadow: 0 0 0 2px #7C3AED; }
+.theme-kick .jco { color: #7C3AED !important; }
+.theme-kick .jd { background: #F5F3FF; color: #6D28D9; border-color: #DDD6FE; }
+
+/* 5. RIBBON HERO — Seamless Full-Width Top Hero Banner + Reversed 2-Col Below */
+.theme-ribbon .cvp { position: relative; display: grid !important; grid-template-columns: 1fr 255px !important; background: #FFFFFF !important; }
+.theme-ribbon .cvp::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 186px; background: linear-gradient(125deg, var(--cv-sidebar) 0%, var(--cv-primary) 100%); z-index: 0; }
+.theme-ribbon .cvm { order: 1 !important; position: relative; z-index: 1; background: transparent !important; padding: 0 34px 36px !important; gap: 22px !important; }
+.theme-ribbon .hban { height: 186px; display: flex; flex-direction: column; justify-content: center; background: transparent !important; border: none !important; border-radius: 0 !important; padding: 12px 0 !important; margin-bottom: 6px; }
+.theme-ribbon .hban .cname { color: #FFFFFF !important; font-size: 29px !important; }
+.theme-ribbon .hban .ctit { color: rgba(255, 255, 255, 0.92) !important; font-size: 13px !important; }
+.theme-ribbon .hban .ccon { color: rgba(255, 255, 255, 0.84) !important; }
+.theme-ribbon .hban .eb:focus { background: rgba(255, 255, 255, 0.18) !important; color: #FFFFFF !important; }
+.theme-ribbon .cvsb { order: 2 !important; position: relative; z-index: 1; background: linear-gradient(to bottom, transparent 0, transparent 186px, #F8FAFC 186px) !important; color: #1E293B !important; padding: 0 22px 36px !important; gap: 22px !important; }
+.theme-ribbon .cvsb::after { content: ''; position: absolute; top: 186px; bottom: 0; inset-inline-start: 0; width: 1px; background: #E2E8F0; }
+.theme-ribbon .phwrap { width: 126px !important; height: 126px !important; margin: 30px auto 30px !important; border-radius: 20px !important; border: 3px solid rgba(255, 255, 255, 0.9) !important; background: rgba(255, 255, 255, 0.12) !important; box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22); }
+.theme-ribbon .phph { color: rgba(255, 255, 255, 0.88) !important; }
+.theme-ribbon .cvsb .sbt { color: var(--cv-primary) !important; border-bottom: 2px solid rgba(var(--cv-rgb), 0.2); }
+.theme-ribbon .cvsb .eb { color: #334155 !important; }
+.theme-ribbon .cvsb .addb { border-color: #CBD5E1; color: #475569; }
+
+/* 6. EXECUTIVE PRO — Classic Deep Navy Corporate Prestige */
+.theme-executive .cvsb { background: var(--cv-sidebar); color: #F8FAFC; }
+.theme-executive .hban { background: rgba(var(--cv-rgb), 0.06); border-inline-start: 5px solid var(--cv-primary); }
+
+/* 7. BENTO CARDS — Floating Modular Apple/Linear White Cards + Pill Skill Chips */
+.theme-bento .cvp { background: #EEF2F7 !important; padding: 22px !important; gap: 18px !important; grid-template-columns: 270px 1fr !important; }
+.theme-bento .cvsb { background: transparent !important; color: #1E293B !important; padding: 0 !important; gap: 16px !important; }
+.theme-bento .phwrap { width: 100% !important; height: 200px !important; border-radius: 18px !important; border: 4px solid #FFFFFF !important; background: #E2E8F0 !important; box-shadow: 0 6px 20px rgba(15, 23, 42, 0.07); }
+.theme-bento .phph { color: #64748B !important; }
+.theme-bento .cvsb > div:not(.phwrap) { background: #FFFFFF; border-radius: 16px; padding: 18px; border: 1px solid #E2E8F0; box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04); }
+.theme-bento .cvsb .sbt { color: var(--cv-primary) !important; border-bottom: none !important; margin-bottom: 10px; padding-bottom: 0; }
+.theme-bento #skillsList { display: flex; flex-direction: row; flex-wrap: wrap; gap: 6px; }
+.theme-bento #skillsList .ei { padding: 0; border: none; }
+.theme-bento #skillsList .eb { background: rgba(var(--cv-rgb), 0.09); color: var(--cv-primary) !important; border: 1px solid rgba(var(--cv-rgb), 0.22); border-radius: 999px; padding: 4px 11px !important; font-size: 11.5px !important; font-weight: 700; }
+.theme-bento .cvsb .eb { color: #334155 !important; }
+.theme-bento .cvsb .addb { border-color: #CBD5E1; color: #64748B; }
+.theme-bento .cvm { background: transparent !important; padding: 0 !important; gap: 16px !important; }
+.theme-bento .hban { background: #FFFFFF !important; border: 1px solid #E2E8F0 !important; border-top: 5px solid var(--cv-primary) !important; border-radius: 16px !important; padding: 22px 24px !important; box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05); }
+.theme-bento .cvm > div:not(.hban):not(.kpi-strip) { background: #FFFFFF; border-radius: 16px; padding: 20px 24px; border: 1px solid #E2E8F0; box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04); }
+.theme-bento .stit { border-bottom: none !important; padding-bottom: 0 !important; margin-bottom: 12px !important; }
+.theme-bento .jd { background: var(--cv-primary) !important; color: #FFFFFF !important; border: none !important; }
+
+/* 8. CYBER TERMINAL — IDE Dark Sidebar + Terminal Header + Git Branch Timeline */
+.theme-terminal .cvp { background: #FFFFFF !important; display: grid !important; grid-template-columns: 275px 1fr !important; }
+.theme-terminal .cvsb { background: #0B1120 !important; color: #CBD5E1 !important; padding: 30px 22px !important; border-inline-end: 3px solid #06B6D4 !important; }
+.theme-terminal .phwrap { width: 146px !important; height: 146px !important; border-radius: 16px !important; margin: 0 auto 14px !important; border: 2px solid #06B6D4 !important; box-shadow: 0 0 0 4px rgba(6, 182, 212, 0.16) !important; }
+.theme-terminal .sbt { font-family: 'JetBrains Mono', 'Cairo', monospace !important; color: #22D3EE !important; font-size: 11.5px !important; border-bottom: 1px dashed rgba(34, 211, 238, 0.3) !important; }
+.theme-terminal .sbt::before { content: '// '; color: #10B981; font-weight: 900; }
+.theme-terminal #skillsList { display: flex; flex-direction: row; flex-wrap: wrap; gap: 6px; }
+.theme-terminal #skillsList .ei { padding: 0; border: none; }
+.theme-terminal #skillsList .eb { font-family: 'JetBrains Mono', 'Cairo', monospace !important; font-size: 11px !important; background: rgba(6, 182, 212, 0.12); color: #67E8F9 !important; border: 1px solid rgba(34, 211, 238, 0.35); border-radius: 5px; padding: 4px 8px !important; }
+.theme-terminal .hban { background: #0F172A !important; color: #F8FAFC !important; border: 1px solid #1E293B !important; border-radius: 10px !important; padding: 26px 24px 20px !important; position: relative; }
+.theme-terminal .hban::before { content: '●  ●  ●'; position: absolute; top: 8px; inset-inline-end: 14px; font-size: 9px; letter-spacing: 2px; color: #22D3EE; opacity: .85; }
+.theme-terminal .hban .cname { color: #F8FAFC !important; font-family: 'Space Grotesk', 'Cairo', sans-serif !important; font-size: 26px !important; }
+.theme-terminal .hban .ctit { color: #34D399 !important; font-family: 'JetBrains Mono', 'Cairo', monospace !important; font-size: 12px !important; }
+.theme-terminal .hban .ccon { color: #94A3B8 !important; }
+.theme-terminal .hban .eb:focus { background: rgba(255, 255, 255, 0.16) !important; color: #FFFFFF !important; }
+.theme-terminal .stit { font-family: 'JetBrains Mono', 'Cairo', monospace !important; color: #0F172A !important; border-bottom: 2px solid #06B6D4 !important; font-size: 12.5px !important; }
+.theme-terminal .expl .ei { border-inline-start: 2px solid #06B6D4 !important; padding-inline-start: 16px !important; position: relative; margin-bottom: 14px; border-radius: 0; }
+.theme-terminal .expl .ei::before { content: ''; position: absolute; inset-inline-start: -6px; top: 8px; width: 10px; height: 10px; border-radius: 2px; transform: rotate(45deg); background: #06B6D4; border: 2px solid #FFFFFF; box-shadow: 0 0 0 1.5px #06B6D4; }
+.theme-terminal .jco { color: #0891B2 !important; }
+.theme-terminal .jd { font-family: 'JetBrains Mono', 'Cairo', monospace !important; background: #ECFEFF !important; color: #0E7490 !important; border-color: #A5F3FC !important; }
+
+/* 9. ADELINE AGENCY — Golden Halo Portrait + Connected Dotted Timeline */
+.theme-adeline .cvp { background: #FFFFFF !important; display: grid !important; grid-template-columns: 285px 1fr !important; }
+.theme-adeline .cvsb { background: radial-gradient(circle at 50% 98px, rgba(251, 191, 36, 0.2) 0, rgba(251, 191, 36, 0.2) 96px, transparent 97px), #FFFFFF !important; color: #1E293B !important; border-inline-end: 1.5px solid #F1F5F9; padding: 34px 24px !important; }
+.theme-adeline .phwrap { width: 138px !important; height: 138px !important; border-radius: 50% !important; margin: 0 auto 22px !important; border: 4px solid #FFFFFF !important; box-shadow: 0 0 0 7px #FBBF24, 0 10px 24px rgba(251, 191, 36, 0.3) !important; background: #0F172A; }
+.theme-adeline .cvsb .sbt { color: #0F172A !important; font-size: 13px; font-weight: 900; border-bottom: 2.5px solid #FBBF24; }
+.theme-adeline .cvsb .eb { color: #475569 !important; }
+.theme-adeline .cvsb .addb { border-color: #CBD5E1; color: #64748B; }
+.theme-adeline .hban { background: transparent !important; border: none !important; padding: 8px 0 20px !important; border-bottom: 2px solid #F1F5F9 !important; border-radius: 0 !important; }
+.theme-adeline .cname { font-size: 32px !important; font-weight: 900 !important; color: #0F172A !important; }
+.theme-adeline .ctit { color: #B45309 !important; font-weight: 700 !important; }
+.theme-adeline .stit { color: #0F172A !important; border-bottom: 2.5px solid #FBBF24 !important; }
+.theme-adeline .expl .ei { border-inline-start: 2.5px solid #0F172A !important; padding-inline-start: 18px !important; position: relative; margin-bottom: 16px; border-radius: 0; }
+.theme-adeline .expl .ei::before { content: ''; position: absolute; inset-inline-start: -6.5px; top: 7px; width: 11px; height: 11px; border-radius: 50%; background: #FBBF24; box-shadow: 0 0 0 2.5px #0F172A; }
+.theme-adeline .jd { color: #0F172A; background: #FEF3C7; border-color: #FCD34D; }
+
+/* 10. ACKERMAN STUDIO — Neo-Brutalist Boxed Magazine Studio */
+.theme-ackerman .cvp { background: #FAF8F5 !important; display: grid !important; grid-template-columns: 280px 1fr !important; border: 2.5px solid #0F172A; border-radius: 0 !important; }
+.theme-ackerman .cvsb { background: transparent !important; color: #0F172A !important; border-inline-end: 2.5px solid #0F172A; padding: 30px 22px !important; }
+.theme-ackerman .phwrap { width: 155px !important; height: 180px !important; border-radius: 4px !important; border: 2.5px solid #0F172A !important; background: #F59E0B !important; margin: 0 auto 18px !important; box-shadow: 5px 5px 0 #0F172A !important; }
+.theme-ackerman .phph { color: #0F172A !important; font-weight: 800; }
+.theme-ackerman .sbt, .theme-ackerman .stit { color: #0F172A !important; border: 2px solid #0F172A !important; padding: 5px 12px !important; display: inline-flex !important; font-size: 12px !important; font-weight: 900 !important; background: #FFFFFF; box-shadow: 3px 3px 0 #0F172A; }
+.theme-ackerman .cvsb .eb { color: #0F172A !important; }
+.theme-ackerman .cvsb .addb { border-color: #0F172A; color: #0F172A; }
+.theme-ackerman .hban { background: transparent !important; border: none !important; padding: 6px 0 18px !important; }
+.theme-ackerman .cname { display: inline-block !important; border: 2.5px solid #0F172A !important; padding: 6px 18px !important; font-size: 27px !important; font-weight: 900 !important; background: #FFFFFF; box-shadow: 4px 4px 0 #0F172A; margin-bottom: 10px; }
+.theme-ackerman .ctit { display: inline-block !important; background: #F59E0B !important; color: #0F172A !important; border: 2px solid #0F172A !important; padding: 5px 14px !important; font-weight: 900 !important; box-shadow: 3px 3px 0 #0F172A; }
+.theme-ackerman .cvm { background: transparent !important; }
+.theme-ackerman .expl .ei { background: #FFFFFF !important; border: 2px solid #0F172A !important; padding: 14px !important; box-shadow: 3px 3px 0 #0F172A; border-radius: 2px; }
+.theme-ackerman .jd { background: #FEF3C7 !important; color: #0F172A !important; border: 1.5px solid #0F172A !important; border-radius: 2px; }
+
+/* 11. YONNE EDITORIAL — Warm Paper & Terracotta Magazine */
+.theme-yonne .cvp { background: #F8F5EE !important; display: grid !important; grid-template-columns: 275px 1fr !important; border-inline-start: 5px solid #C85A32; }
+.theme-yonne .cvsb { background: transparent !important; color: #1F2421 !important; padding: 32px 22px !important; border-inline-end: 1px solid #E5DFD5; }
+.theme-yonne .cvm { background: transparent !important; }
+.theme-yonne .phwrap { width: 158px !important; height: 196px !important; border-radius: 4px !important; border: 2px solid #1F2421 !important; background: #EAE5DC !important; margin: 0 auto 20px !important; box-shadow: 5px 5px 0 rgba(200, 90, 50, 0.35); }
+.theme-yonne .phph { color: #57534E !important; }
+.theme-yonne .hban { background: #EAE5DC !important; border-radius: 8px !important; padding: 22px 26px !important; border: none !important; }
+.theme-yonne .cname { font-family: 'Playfair Display', 'Amiri', Georgia, serif !important; font-size: 34px !important; font-weight: 700 !important; color: #C85A32 !important; }
+.theme-yonne .ctit { color: #44403C !important; font-weight: 700; letter-spacing: 1px; }
+.theme-yonne .sbt, .theme-yonne .stit { font-family: 'Playfair Display', 'Amiri', Georgia, serif !important; color: #C85A32 !important; font-size: 15.5px !important; border-bottom: 2px solid #C85A32; }
+.theme-yonne .cvsb .eb { color: #292524 !important; }
+.theme-yonne .cvsb .addb { border-color: #D6D3D1; color: #57534E; }
+.theme-yonne .jco { color: #C85A32 !important; }
+.theme-yonne .jd { font-family: 'Playfair Display', Georgia, serif; color: #C85A32; background: transparent; border: none; padding: 0; }
+.theme-yonne .jd::before { content: '{ '; }
+.theme-yonne .jd::after { content: ' }'; }
+.theme-yonne .expl .ei { border-bottom: 1px dashed #D5CFC5; padding-bottom: 14px; }
+
+/* 12. SAGE BOUTIQUE — Arch Portrait + Sage Sidebar + Gold Hairline Frame */
+.theme-botanical .cvp { background: #FCFDFB !important; display: grid !important; grid-template-columns: 270px 1fr !important; outline: 1.5px solid #C5A869; outline-offset: -10px; }
+.theme-botanical .cvsb { background: #E9F0EC !important; color: #1E332A !important; padding: 40px 24px !important; border-inline-end: 1.5px solid #C5A869; }
+.theme-botanical .cvm { background: transparent !important; padding: 40px 36px !important; }
+.theme-botanical .phwrap { width: 156px !important; height: 196px !important; border-radius: 90px 90px 12px 12px !important; margin: 0 auto 20px !important; border: 2.5px solid #B08D57 !important; background: #FFFFFF !important; box-shadow: 0 8px 22px rgba(30, 51, 42, 0.12); }
+.theme-botanical .phph { color: #4A6459 !important; }
+.theme-botanical .hban { background: transparent !important; border: none !important; border-bottom: 1.5px solid #D5E0D9 !important; border-radius: 0 !important; padding: 4px 0 20px !important; }
+.theme-botanical .cname { font-family: 'Playfair Display', 'Amiri', Georgia, serif !important; font-size: 33px !important; color: #1E332A !important; }
+.theme-botanical .ctit { color: #9A7B3E !important; letter-spacing: 1.3px; }
+.theme-botanical .sbt, .theme-botanical .stit { font-family: 'Playfair Display', 'Amiri', Georgia, serif !important; color: #1E332A !important; font-size: 15px !important; border-bottom: 1.5px solid #C5A869 !important; }
+.theme-botanical .cvsb .eb { color: #263E34 !important; }
+.theme-botanical .cvsb .addb { border-color: #A8BDB2; color: #3A564A; }
+.theme-botanical .jco { color: #2F6F55 !important; }
+.theme-botanical .jd { background: #E9F0EC !important; color: #1E332A !important; border: 1px solid #C5A869 !important; }
+
+/* 13. ATS CLEAN (NO PHOTO #1) — Centered Corporate Single-Column */
+.theme-ats .phwrap { display: none !important; }
+.theme-ats .cvp { display: flex !important; flex-direction: column !important; max-width: 850px; margin: 0 auto; }
+.theme-ats .cvm { order: 1 !important; padding: 32px 42px 12px !important; }
+.theme-ats .hban { background: transparent !important; border: none !important; border-bottom: 2px solid var(--cv-primary) !important; border-radius: 0 !important; text-align: center !important; padding: 10px 0 18px !important; }
+.theme-ats .ccon { justify-content: center !important; }
+.theme-ats .cvsb { order: 2 !important; background: transparent !important; color: #1E293B !important; padding: 18px 42px 35px !important; border-top: 2px solid #E2E8F0; display: grid !important; grid-template-columns: 1.2fr 1fr 1fr; gap: 22px; }
+.theme-ats .cvsb .sbt { color: var(--cv-primary) !important; border-bottom: 2px solid var(--cv-primary); }
+.theme-ats .cvsb .eb { color: #334155 !important; }
+.theme-ats .cvsb .addb { border-color: #CBD5E1; color: #475569; }
+
+/* 14. IVY LEAGUE HARVARD (NO PHOTO #2) — Traditional Academic & Legal Serif */
+.theme-harvard .phwrap { display: none !important; }
+.theme-harvard .cvp { display: flex !important; flex-direction: column !important; max-width: 850px; margin: 0 auto; font-family: 'Playfair Display', 'Amiri', Georgia, serif !important; }
+.theme-harvard .cvm { order: 1 !important; padding: 32px 42px 12px !important; }
+.theme-harvard .hban { background: transparent !important; border: none !important; text-align: center !important; border-bottom: 3px double #0F172A !important; border-radius: 0 !important; padding: 10px 0 18px !important; }
+.theme-harvard .cname { font-family: 'Playfair Display', 'Amiri', Georgia, serif !important; font-size: 33px; color: #0F172A !important; }
+.theme-harvard .ctit { color: #334155 !important; }
+.theme-harvard .ccon { justify-content: center !important; font-family: 'Cairo', 'Plus Jakarta Sans', sans-serif; }
+.theme-harvard .stit { border-bottom: 1px solid #0F172A; font-family: 'Playfair Display', 'Amiri', Georgia, serif; color: #0F172A !important; }
+.theme-harvard .stit span:first-child { display: none; }
+.theme-harvard .cvsb { order: 2 !important; background: transparent !important; color: #0F172A !important; padding: 18px 42px 35px !important; border-top: 2px double #0F172A; display: grid !important; grid-template-columns: 1.2fr 1fr 1fr; gap: 22px; }
+.theme-harvard .cvsb .sbt { color: #0F172A !important; border-bottom: 1px solid #475569; }
+.theme-harvard .cvsb .eb { color: #1E293B !important; }
+.theme-harvard .cvsb .addb { border-color: #94A3B8; color: #475569; }
+
+/* 15. SILICON METRO ATS (NO PHOTO #3) — FAANG Accent Bar + Shaded Strips + Skill Chips */
+.theme-metro .phwrap { display: none !important; }
+.theme-metro .cvp { display: flex !important; flex-direction: column !important; max-width: 850px; margin: 0 auto; border-top: 8px solid var(--cv-primary) !important; }
+.theme-metro .cvm { order: 1 !important; padding: 30px 42px 10px !important; gap: 18px !important; }
+.theme-metro .hban { background: transparent !important; border: none !important; border-inline-start: 5px solid var(--cv-primary) !important; border-radius: 0 !important; padding: 4px 18px !important; }
+.theme-metro .cname { font-size: 31px !important; color: #0F172A !important; }
+.theme-metro .stit, .theme-metro .cvsb .sbt { background: #F1F5F9 !important; color: #0F172A !important; border-bottom: none !important; border-inline-start: 4px solid var(--cv-primary) !important; padding: 7px 14px !important; border-radius: 4px !important; }
+.theme-metro .stit span:first-child { display: none; }
+.theme-metro .cvsb { order: 2 !important; background: transparent !important; color: #0F172A !important; padding: 12px 42px 36px !important; display: flex !important; flex-direction: column !important; gap: 16px !important; }
+.theme-metro #skillsList { display: flex; flex-direction: row; flex-wrap: wrap; gap: 8px; }
+.theme-metro #skillsList .ei { padding: 0; border: none; }
+.theme-metro #skillsList .eb { background: #F8FAFC; border: 1px solid #CBD5E1; color: #1E293B !important; padding: 4px 12px !important; border-radius: 5px; font-weight: 700; font-size: 12.5px !important; }
+.theme-metro #languagesList, .theme-metro #contactList { display: flex; flex-direction: row; flex-wrap: wrap; gap: 16px; }
+.theme-metro .cvsb .eb { color: #334155 !important; }
+.theme-metro .cvsb .addb { border-color: #CBD5E1; color: #475569; }
+
+/* ===== COVER LETTER SHEET (MATCHES ACTIVE CV COLOR & IDENTITY) ===== */
+.cl-sheet {
+  display: none;
+  background: #FFFFFF;
+  color: #0F172A;
+  max-width: 850px;
+  min-height: 1120px;
+  margin: 0 auto;
+  border-radius: 6px;
+  box-shadow: 0 20px 60px rgba(15, 23, 42, 0.16);
+  overflow: hidden;
+  border-top: 8px solid var(--cv-primary);
+}
+.cl-sheet.active { display: block; }
+body.printing-cover .cvp { display: none !important; }
+.lang-ar .cl-sheet { direction: rtl; text-align: right; }
+.lang-en .cl-sheet { direction: ltr; text-align: left; }
+.cl-head {
+  background: rgba(var(--cv-rgb), 0.06);
+  padding: 34px 44px;
+  border-bottom: 2px solid rgba(var(--cv-rgb), 0.18);
+}
+.cl-body {
+  padding: 38px 44px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  font-size: 14px;
+  line-height: 1.9;
+  color: #1E293B;
+}
+.cl-meta { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: 13px; color: #475569; font-weight: 700; }
+.cl-sign { margin-top: 24px; padding-top: 16px; border-top: 1px dashed #CBD5E1; }
+
+/* ===== MOBILE CV STACKING (SCREEN ONLY) ===== */
+@media screen and (max-width: 820px) {
+  .cvp { grid-template-columns: 1fr !important; min-height: auto; }
+  .theme-ribbon .cvp::before, .theme-nova .cvp::before { display: none; }
+  .theme-ribbon .hban, .theme-nova .hban { height: auto; background: var(--cv-primary) !important; padding: 20px !important; border-radius: 10px !important; }
+  .theme-ribbon .cvsb, .theme-nova .cvsb { background: #F8FAFC !important; padding: 20px !important; }
+  .theme-ats .cvsb, .theme-harvard .cvsb { grid-template-columns: 1fr !important; }
+  .kpi-strip { grid-template-columns: 1fr !important; }
+}
+
+/* ===== PIXEL-PERFECT A4 PDF PRINT ENGINE ===== */
+@page { size: A4 portrait; margin: 0; }
+@media print {
+  *, *::before, *::after {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  html, body {
+    width: 210mm !important;
+    min-height: 297mm !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #FFFFFF !important;
+    overflow: visible !important;
+  }
+  .top-nav, #view-landing, #view-pdf, .studio-panel, .stage-top, .ats-notice-banner, .iact, .addb, .mov, .toast {
+    display: none !important;
+  }
+  #view-cv { display: block !important; }
+  .studio-shell { display: block !important; }
+  .studio-stage { padding: 0 !important; margin: 0 !important; background: #fff !important; }
+  .cv-sheet-wrap { max-width: 100% !important; margin: 0 !important; }
+  .cvp, .cl-sheet.active {
+    width: 210mm !important;
+    min-height: 297mm !important;
+    max-width: 210mm !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    margin: 0 !important;
+    overflow: hidden !important;
+    page-break-inside: avoid;
+  }
+  body.printing-cover .cvp { display: none !important; }
+  body:not(.printing-cover) .cl-sheet { display: none !important; }
+
+  .theme-nova .cvp, .theme-metric .cvp, .theme-stockholm .cvp, .theme-kick .cvp,
+  .theme-ribbon .cvp, .theme-executive .cvp, .theme-bento .cvp, .theme-terminal .cvp,
+  .theme-adeline .cvp, .theme-ackerman .cvp, .theme-yonne .cvp, .theme-botanical .cvp {
+    display: grid !important;
+  }
+  .theme-nova .cvsb, .theme-metric .cvsb, .theme-stockholm .cvsb, .theme-kick .cvsb,
+  .theme-ribbon .cvsb, .theme-executive .cvsb, .theme-bento .cvsb, .theme-terminal .cvsb,
+  .theme-adeline .cvsb, .theme-ackerman .cvsb, .theme-yonne .cvsb, .theme-botanical .cvsb {
+    display: flex !important;
+    flex-direction: column !important;
+    flex-wrap: nowrap !important;
+  }
+  .theme-ats .cvp, .theme-harvard .cvp, .theme-metro .cvp {
+    display: flex !important;
+    flex-direction: column !important;
+  }
+  .theme-ats .cvsb, .theme-harvard .cvsb {
+    display: grid !important;
+    grid-template-columns: 1.2fr 1fr 1fr !important;
+  }
+  .theme-metro .cvsb {
+    display: flex !important;
+    flex-direction: column !important;
+  }
+}
