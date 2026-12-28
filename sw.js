@@ -1,4 +1,4 @@
-const CACHE_NAME = 'cv-pdf-studio-v2';
+const CACHE_NAME = 'cv-pdf-studio-v3';
 const CORE_ASSETS = [
   '/',
   '/index.html',

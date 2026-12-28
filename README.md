@@ -2,7 +2,7 @@
 
 <div align="center">
 
-![CV & PDF Studio Landing](assets/v2_landing_ar.png)
+![CV & PDF Studio Landing](assets/v3_landing_light.png)
 
 **منصة متكاملة مجانية 100% لإنشاء السيرة الذاتية بـ 15 قالباً عالمياً غير متكرر + خطاب التقديم + استوديو PDF كامل بـ 7 أدوات محلية**  
 *100% Free & Private Client-Side Career & PDF Suite — Arabic (RTL) & English (LTR) — Dark/Light Mode & Installable PWA*
@@ -41,23 +41,19 @@
 
 ---
 
-## 📸 Screenshots / لقطات من النسخة الجديدة
+## 📸 Screenshots / لقطات من النسخة الجديدة (v3)
 
-| الواجهة الرئيسية (عربي) | Landing Page (English) |
+| الوضع النهاري الموحّد (Light Mode) | الوضع الداكن الموحّد (Dark Mode) |
 | :---: | :---: |
-| ![Landing AR](assets/v2_landing_ar.png) | ![Landing EN](assets/v2_landing_en.png) |
+| ![Landing Light](assets/v3_landing_light.png) | ![Landing Dark](assets/v3_landing_dark.png) |
 
-| 🔹 Nova Split (Novorésumé) | ⚡ Metric Pro (Enhancv KPIs) |
+| ⚡ Metric Pro (English + Crimson Theme) | 🎨 Adeline Agency (English + Crimson Theme) |
 | :---: | :---: |
-| ![Nova Split](assets/v2_theme_nova.png) | ![Metric Pro](assets/v2_theme_metric.png) |
+| ![Metric Pro EN](assets/v3_metric_crimson_en.png) | ![Adeline Agency EN](assets/v3_adeline_crimson_en.png) |
 
-| 🎯 Stockholm Minimal (FlowCV) | 🎨 Kinetic Timeline (Kickresume) |
+| 🧰 استوديو PDF — نهاري (Light) | 🧰 استوديو PDF — داكن (Dark) |
 | :---: | :---: |
-| ![Stockholm](assets/v2_theme_stockholm.png) | ![Kinetic](assets/v2_theme_kick.png) |
-
-| 🧰 استوديو PDF (7 أدوات) | ✉️ خطاب التقديم المتطابق |
-| :---: | :---: |
-| ![PDF Studio](assets/v2_pdf_studio.png) | ![Cover Letter](assets/v2_cover.png) |
+| ![PDF Studio Light](assets/v3_pdf_light.png) | ![PDF Studio Dark](assets/v3_pdf_dark.png) |
 
 ---
 
@@ -68,8 +64,8 @@ d:\CV\
 ├── manifest.json       # PWA Manifest
 ├── sw.js               # Offline-First Service Worker
 ├── css/
-│   ├── app.css         # Obsidian Glow Design System + Dark/Light Mode + PDF Studio UI
-│   └── templates.css   # 15 Distinct Global CV Templates + Cover Letter + A4 Print CSS
+│   ├── app.css         # Unified Light/Dark Modern SaaS UI + PDF Studio UI
+│   └── templates.css   # 15 Distinct 100% Color-Themeable CV Templates + A4 Print CSS
 ├── js/
 │   ├── i18n.js         # Complete Arabic (RTL) & English (LTR) Dictionary + Samples
 │   ├── templates.js    # 15 Template Registry + Mini Previews + Live ATS Score + QR

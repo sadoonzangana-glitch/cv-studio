@@ -3,99 +3,98 @@
    + LIVE ATS SCORE ENGINE + SMART QR CODE GENERATOR
    ===================================================================== */
 window.TEMPLATES = [
-  // 🏆 GLOBAL PRO (6)
   {
-    id: 'theme-nova', cat: 'pro', kind: 'nova',
-    ar: { name: '🔹 Nova Split', badge: 'أسلوب Novorésumé', desc: 'ترويسة مقسومة + صورة متداخلة وشارات مهارات بارزة' },
-    en: { name: '🔹 Nova Split', badge: 'Novorésumé Style', desc: 'Split dark header, overlapping portrait & bold skill pills' },
+    id: 'theme-nova', cat: 'pro', kind: 'nova', palette: ['#1E3A8A', '30,58,138', '#0F172A'],
+    ar: { name: 'Nova Split', badge: 'أسلوب Novorésumé', desc: 'ترويسة مقسومة + صورة متداخلة وشارات مهارات بارزة' },
+    en: { name: 'Nova Split', badge: 'Novorésumé Style', desc: 'Split dark header, overlapping portrait & bold skill pills' },
     badgeBg: '#DBEAFE', badgeClr: '#1D4ED8'
   },
   {
-    id: 'theme-metric', cat: 'pro', kind: 'metric',
-    ar: { name: '⚡ Metric Pro', badge: 'أسلوب Enhancv', desc: 'بطاقات إنجازات رقمية (KPIs) + شريط زمردي أنيق' },
-    en: { name: '⚡ Metric Pro', badge: 'Enhancv Style', desc: 'KPI achievement cards + deep emerald executive sidebar' },
+    id: 'theme-metric', cat: 'pro', kind: 'metric', palette: ['#047857', '4,120,87', '#064E3B'],
+    ar: { name: 'Metric Pro', badge: 'أسلوب Enhancv', desc: 'بطاقات إنجازات رقمية (KPIs) + شريط احترافي' },
+    en: { name: 'Metric Pro', badge: 'Enhancv Style', desc: 'KPI achievement cards + executive colored sidebar' },
     badgeBg: '#D1FAE5', badgeClr: '#047857'
   },
   {
-    id: 'theme-stockholm', cat: 'pro', kind: 'stockholm',
-    ar: { name: '🎯 Stockholm Minimal', badge: 'أسلوب FlowCV', desc: 'تقسيم أوروبي 30/70 معكوس وفائق النظافة والأناقة' },
-    en: { name: '🎯 Stockholm Minimal', badge: 'FlowCV Style', desc: 'Reversed 30/70 European minimalism with airy typography' },
+    id: 'theme-stockholm', cat: 'pro', kind: 'stockholm', palette: ['#0F172A', '15,23,42', '#09090B'],
+    ar: { name: 'Stockholm Minimal', badge: 'أسلوب FlowCV', desc: 'تقسيم أوروبي 30/70 معكوس وفائق النظافة والأناقة' },
+    en: { name: 'Stockholm Minimal', badge: 'FlowCV Style', desc: 'Reversed 30/70 European minimalism with airy typography' },
     badgeBg: '#F4F4F5', badgeClr: '#18181B'
   },
   {
-    id: 'theme-ribbon', cat: 'pro', kind: 'ribbon',
-    ar: { name: '🎀 Ribbon Hero', badge: 'ترويسة علوية', desc: 'شريط علوي كامل العرض يجمع الاسم والصورة بعمودين أسفله' },
-    en: { name: '🎀 Ribbon Hero', badge: 'Full Top Banner', desc: 'Seamless full-width hero top banner with split body below' },
+    id: 'theme-ribbon', cat: 'pro', kind: 'ribbon', palette: ['#1E3A8A', '30,58,138', '#0F172A'],
+    ar: { name: 'Ribbon Hero', badge: 'ترويسة علوية', desc: 'شريط علوي كامل العرض يجمع الاسم والصورة بعمودين أسفله' },
+    en: { name: 'Ribbon Hero', badge: 'Full Top Banner', desc: 'Seamless full-width hero top banner with split body below' },
     badgeBg: '#E0E7FF', badgeClr: '#3730A3'
   },
   {
-    id: 'theme-executive', cat: 'pro', kind: 'executive',
-    ar: { name: '👔 Executive Pro', badge: 'تنفيذي كلاسيكي', desc: 'شريط جانبي كحلي فخم وترويسة قيادية واضحة' },
-    en: { name: '👔 Executive Pro', badge: 'Executive', desc: 'Classic prestige navy sidebar & corporate header' },
+    id: 'theme-executive', cat: 'pro', kind: 'executive', palette: ['#1E3A8A', '30,58,138', '#0F172A'],
+    ar: { name: 'Executive Pro', badge: 'تنفيذي كلاسيكي', desc: 'شريط جانبي فخم وترويسة قيادية واضحة' },
+    en: { name: 'Executive Pro', badge: 'Executive', desc: 'Classic prestige dark sidebar & corporate header' },
     badgeBg: '#E2E8F0', badgeClr: '#0F172A'
   },
   {
-    id: 'theme-bento', cat: 'pro', kind: 'bento',
-    ar: { name: '🍱 Bento Modular', badge: 'بطاقات حديثة', desc: 'بطاقات بيضاء عائمة بتصميم Apple وشارات مهارات ملونة' },
-    en: { name: '🍱 Bento Modular', badge: 'Apple Bento', desc: 'Floating white modular cards with rounded skill chips' },
+    id: 'theme-bento', cat: 'pro', kind: 'bento', palette: ['#4F46E5', '79,70,229', '#1E1B4B'],
+    ar: { name: 'Bento Modular', badge: 'بطاقات حديثة', desc: 'بطاقات بيضاء عائمة بتصميم Apple وشارات مهارات ملونة' },
+    en: { name: 'Bento Modular', badge: 'Apple Bento', desc: 'Floating white modular cards with rounded skill chips' },
     badgeBg: '#E0F2FE', badgeClr: '#0369A1'
   },
 
-  // 🎨 CREATIVE & TECH (6)
+  // CREATIVE & TECH (6)
   {
-    id: 'theme-kick', cat: 'creative', kind: 'kick',
-    ar: { name: '🎨 Kinetic Timeline', badge: 'أسلوب Kickresume', desc: 'ترويسة مائلة متدرجة ومسار زمني متصل بنقاط ملونة' },
-    en: { name: '🎨 Kinetic Timeline', badge: 'Kickresume Style', desc: 'Diagonal violet gradient banner & graphic timeline' },
+    id: 'theme-kick', cat: 'creative', kind: 'kick', palette: ['#6D28D9', '109,40,217', '#4C1D95'],
+    ar: { name: 'Kinetic Timeline', badge: 'أسلوب Kickresume', desc: 'ترويسة مائلة متدرجة ومسار زمني متصل بنقاط ملونة' },
+    en: { name: 'Kinetic Timeline', badge: 'Kickresume Style', desc: 'Diagonal gradient banner & graphic connected timeline' },
     badgeBg: '#F3E8FF', badgeClr: '#6D28D9'
   },
   {
-    id: 'theme-terminal', cat: 'creative', kind: 'terminal',
-    ar: { name: '💻 Cyber Terminal', badge: 'برمجي تقني', desc: 'شريط IDE داكن (//) + ترويسة تيرمينال ومسار Git' },
-    en: { name: '💻 Cyber Terminal', badge: 'Developer IDE', desc: 'Dark IDE sidebar, terminal header & Git commit nodes' },
+    id: 'theme-terminal', cat: 'creative', kind: 'terminal', palette: ['#0891B2', '8,145,178', '#0B1120'],
+    ar: { name: 'Cyber Terminal', badge: 'برمجي تقني', desc: 'شريط IDE داكن (//) + ترويسة تيرمينال ومسار Git' },
+    en: { name: 'Cyber Terminal', badge: 'Developer IDE', desc: 'Dark IDE sidebar, terminal header & Git commit nodes' },
     badgeBg: '#CFFAFE', badgeClr: '#0E7490'
   },
   {
-    id: 'theme-adeline', cat: 'creative', kind: 'adeline',
-    ar: { name: '✨ Adeline Agency', badge: 'أسلوب Canva', desc: 'هالة صفراء دافئة حول صورة دائرية وخط زمني بنقاط' },
-    en: { name: '✨ Adeline Agency', badge: 'Canva Creative', desc: 'Golden halo portrait & connected agency timeline' },
+    id: 'theme-adeline', cat: 'creative', kind: 'adeline', palette: ['#D97706', '217,119,6', '#78350F'],
+    ar: { name: 'Adeline Agency', badge: 'أسلوب Canva', desc: 'هالة لونية دافئة حول صورة دائرية وخط زمني بنقاط' },
+    en: { name: 'Adeline Agency', badge: 'Canva Creative', desc: 'Halo portrait & connected agency timeline' },
     badgeBg: '#FEF3C7', badgeClr: '#B45309'
   },
   {
-    id: 'theme-ackerman', cat: 'creative', kind: 'ackerman',
-    ar: { name: '⬛ Ackerman Studio', badge: 'بروتاليست جريء', desc: 'بوكسات سوداء جريئة وظلال هندسية وكتلة اسم صفراء' },
-    en: { name: '⬛ Ackerman Studio', badge: 'Brutalist', desc: 'Bold black borders, hard shadows & amber title box' },
+    id: 'theme-ackerman', cat: 'creative', kind: 'ackerman', palette: ['#D97706', '217,119,6', '#111827'],
+    ar: { name: 'Ackerman Studio', badge: 'بروتاليست جريء', desc: 'بوكسات سوداء جريئة وظلال هندسية وكتلة اسم ملونة' },
+    en: { name: 'Ackerman Studio', badge: 'Brutalist', desc: 'Bold black borders, hard shadows & vivid title box' },
     badgeBg: '#FEF9C3', badgeClr: '#854D0E'
   },
   {
-    id: 'theme-yonne', cat: 'creative', kind: 'yonne',
-    ar: { name: '🏛️ Yonne Editorial', badge: 'مجلاتي دافئ', desc: 'ورق دافئ بلون الطين المحروق وخط سيريف وأقواس {تاريخ}' },
-    en: { name: '🏛️ Yonne Editorial', badge: 'Editorial', desc: 'Warm eggshell paper, terracotta serif & {dates}' },
+    id: 'theme-yonne', cat: 'creative', kind: 'yonne', palette: ['#C85A32', '200,90,50', '#7C2D12'],
+    ar: { name: 'Yonne Editorial', badge: 'مجلاتي دافئ', desc: 'ورق دافئ وخط سيريف فاخر وأقواس {تاريخ}' },
+    en: { name: 'Yonne Editorial', badge: 'Editorial', desc: 'Warm eggshell paper, serif headlines & {dates}' },
     badgeBg: '#FFEDD5', badgeClr: '#C2410C'
   },
   {
-    id: 'theme-botanical', cat: 'creative', kind: 'botanical',
-    ar: { name: '🌿 Sage Boutique', badge: 'بوتيك فاخر', desc: 'صورة مقوّسة (Arch)، لوحة زمردية هادئة وإطار ذهبي' },
-    en: { name: '🌿 Sage Boutique', badge: 'Arch Luxury', desc: 'Arch portrait, soft sage sidebar & antique gold frame' },
+    id: 'theme-botanical', cat: 'creative', kind: 'botanical', palette: ['#2F6F55', '47,111,85', '#1E332A'],
+    ar: { name: 'Sage Boutique', badge: 'بوتيك فاخر', desc: 'صورة مقوّسة (Arch)، شريط ناعم وإطار رفيع أنيق' },
+    en: { name: 'Sage Boutique', badge: 'Arch Luxury', desc: 'Arch portrait, soft tinted sidebar & fine inner frame' },
     badgeBg: '#DCFCE7', badgeClr: '#166534'
   },
 
-  // 🚫 NO PHOTO - ATS (3)
+  // NO PHOTO - ATS (3)
   {
-    id: 'theme-ats', cat: 'nophoto', kind: 'ats',
-    ar: { name: '📄 ATS Clean', badge: 'بدون صورة • ATS', desc: 'عمود واحد نظيف بترويسة مركزية للفرز الآلي العالمي' },
-    en: { name: '📄 ATS Clean', badge: 'No Photo • ATS', desc: 'Pure single-column corporate ATS standard' },
+    id: 'theme-ats', cat: 'nophoto', kind: 'ats', palette: ['#1E3A8A', '30,58,138', '#0F172A'],
+    ar: { name: 'ATS Clean', badge: 'بدون صورة • ATS', desc: 'عمود واحد نظيف بترويسة مركزية للفرز الآلي العالمي' },
+    en: { name: 'ATS Clean', badge: 'No Photo • ATS', desc: 'Pure single-column corporate ATS standard' },
     badgeBg: '#F1F5F9', badgeClr: '#334155'
   },
   {
-    id: 'theme-harvard', cat: 'nophoto', kind: 'harvard',
-    ar: { name: '🎓 Ivy League ATS', badge: 'بدون صورة • ATS', desc: 'أكاديمي وبنكي بخط سيريف وفواصل مزدوجة (أسلوب Harvard)' },
-    en: { name: '🎓 Ivy League ATS', badge: 'No Photo • ATS', desc: 'Harvard & Wall Street formal serif academic layout' },
+    id: 'theme-harvard', cat: 'nophoto', kind: 'harvard', palette: ['#0F172A', '15,23,42', '#0F172A'],
+    ar: { name: 'Ivy League ATS', badge: 'بدون صورة • ATS', desc: 'أكاديمي وبنكي بخط سيريف وفواصل مزدوجة (أسلوب Harvard)' },
+    en: { name: 'Ivy League ATS', badge: 'No Photo • ATS', desc: 'Harvard & Wall Street formal serif academic layout' },
     badgeBg: '#F1F5F9', badgeClr: '#0F172A'
   },
   {
-    id: 'theme-metro', cat: 'nophoto', kind: 'metro',
-    ar: { name: '📐 Silicon Metro ATS', badge: 'بدون صورة • ATS', desc: 'عمود واحد عصري بأشرطة أقسام مظللة وشارات مهارات' },
-    en: { name: '📐 Silicon Metro ATS', badge: 'No Photo • ATS', desc: 'FAANG-style accent header, shaded strips & skill chips' },
+    id: 'theme-metro', cat: 'nophoto', kind: 'metro', palette: ['#1E3A8A', '30,58,138', '#0F172A'],
+    ar: { name: 'Silicon Metro ATS', badge: 'بدون صورة • ATS', desc: 'عمود واحد عصري بأشرطة أقسام مظللة وشارات مهارات' },
+    en: { name: 'Silicon Metro ATS', badge: 'No Photo • ATS', desc: 'FAANG-style accent header, shaded strips & skill chips' },
     badgeBg: '#E2E8F0', badgeClr: '#1E293B'
   }
 ];

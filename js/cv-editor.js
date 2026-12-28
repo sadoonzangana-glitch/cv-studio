@@ -1,13 +1,15 @@
 /* =====================================================================
-   CV & PDF STUDIO v2 — CORE APP NAVIGATION, CV EDITOR, COVER LETTER,
-   DARK/LIGHT MODE, AUTO-SAVE & PWA INSTALLER
+   CV & PDF STUDIO v3 — CORE APP CONTROLLER
+   - 100% Unified Light/Dark Mode Toggle
+   - 100% Color Theme Sync across ALL 15 CV Templates
+   - 100% Complete Bilingual AR/EN Switching (UI + CV Headings + Samples)
    ===================================================================== */
 (function () {
   window.siteLang = 'ar';
   window.currentCvLang = 'ar';
   let activeView = 'landing';
-  let activeDoc = 'cv'; // 'cv' | 'cover'
   let deferredPwaPrompt = null;
+  let userPickedColor = null; // persists user's chosen swatch or custom color
 
   /* ===== TOAST ===== */
   let toastTimer;
@@ -20,7 +22,7 @@
     toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
   };
 
-  /* ===== VIEW NAVIGATION (LANDING / CV STUDIO / PDF STUDIO) ===== */
+  /* ===== VIEW NAVIGATION ===== */
   window.switchView = function (view, opts = {}) {
     activeView = view;
     document.querySelectorAll('.app-view').forEach(v => v.classList.remove('active'));
@@ -33,9 +35,6 @@
     if (view === 'cv') {
       if (opts.theme) sTheme(opts.theme);
       if (opts.doc) switchDocMode(opts.doc);
-      if (window.siteLang === 'en' && window.currentCvLang !== 'en' && !localStorage.getItem('cvStudioV2')) {
-        sLang('en');
-      }
       computeCvScore(window.siteLang);
       updateQrWidget();
     }
@@ -48,13 +47,21 @@
     switchView('cv', { theme: themeId, doc: 'cv' });
   };
 
-  /* ===== DARK / LIGHT UI MODE ===== */
+  /* ===== UNIFIED DARK / LIGHT MODE ===== */
+  function syncDarkBtnLabel() {
+    const isDark = document.body.classList.contains('dark-ui');
+    const ico = document.getElementById('darkModeIco');
+    const lbl = document.getElementById('darkModeLbl');
+    const dict = window.I18N[window.siteLang] || window.I18N.ar;
+    if (ico) ico.textContent = isDark ? '☀️' : '🌙';
+    if (lbl) lbl.textContent = isDark ? dict['nav.modeLight'] : dict['nav.modeDark'];
+  }
+
   window.toggleDarkUi = function () {
     document.body.classList.toggle('dark-ui');
     const isDark = document.body.classList.contains('dark-ui');
     try { localStorage.setItem('studioDarkUi', isDark ? '1' : '0'); } catch (e) {}
-    const btn = document.getElementById('darkToggleBtn');
-    if (btn) btn.textContent = isDark ? '☀️' : '🌙';
+    syncDarkBtnLabel();
   };
 
   /* ===== HERO STAGE TAB ===== */
@@ -67,12 +74,25 @@
     if (pdfBox) pdfBox.style.display = tab === 'pdf' ? 'grid' : 'none';
   };
 
-  /* ===== I18N ENGINE ===== */
+  /* ===== TRANSLATE CV HEADINGS & BUTTONS SPECIFICALLY BY CV LANGUAGE ===== */
+  function translateCvChrome(cvLang) {
+    const dict = window.I18N[cvLang] || window.I18N.ar;
+    const cvRoot = document.getElementById('cvPageEl');
+    if (!cvRoot) return;
+    cvRoot.querySelectorAll('[data-i18n^="cv."]').forEach(el => {
+      const k = el.getAttribute('data-i18n');
+      if (dict[k]) el.textContent = dict[k];
+    });
+  }
+
+  /* ===== FULL SITE I18N ENGINE ===== */
   window.applyI18n = function (lang) {
     window.siteLang = lang;
     const dict = window.I18N[lang] || window.I18N.ar;
     document.querySelectorAll('[data-i18n]').forEach(el => {
       const k = el.getAttribute('data-i18n');
+      // Leave cv.* headings to follow currentCvLang when inside CV sheet
+      if (k.startsWith('cv.')) return;
       const v = dict[k];
       if (!v) return;
       if (k.endsWith('.html')) el.innerHTML = v;
@@ -89,6 +109,7 @@
     document.documentElement.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
     document.body.classList.toggle('lang-ar', lang === 'ar');
     document.body.classList.toggle('lang-en', lang === 'en');
+    syncDarkBtnLabel();
     syncTplSelect();
     renderAllGalleries();
     const cur = window.ALL_THEMES.find(c => document.body.classList.contains(c)) || 'theme-nova';
@@ -100,7 +121,8 @@
     const next = window.siteLang === 'ar' ? 'en' : 'ar';
     try { localStorage.setItem('siteLang', next); } catch (e) {}
     applyI18n(next);
-    if (activeView === 'cv') sLang(next);
+    // Sync CV language too so zero Arabic remains when switching site to English (and vice versa!)
+    sLang(next);
   };
 
   /* ===== SIDEBAR PANEL TABS ===== */
@@ -115,17 +137,13 @@
 
   /* ===== CV vs COVER LETTER MODE ===== */
   window.switchDocMode = function (mode) {
-    activeDoc = mode;
-    const cvEl = document.getElementById('cvPageEl');
     const clEl = document.getElementById('coverLetterEl');
     document.querySelectorAll('.doc-btn').forEach(b => b.classList.toggle('active', b.getAttribute('data-doc') === mode));
     if (mode === 'cover') {
       syncCoverFromCv();
-      if (cvEl) cvEl.style.display = 'none';
       if (clEl) clEl.classList.add('active');
       document.body.classList.add('printing-cover');
     } else {
-      if (cvEl) cvEl.style.display = '';
       if (clEl) clEl.classList.remove('active');
       document.body.classList.remove('printing-cover');
     }
@@ -135,14 +153,11 @@
     const nm = document.querySelector('.cname')?.innerText || '';
     const tt = document.querySelector('.ctit')?.innerText || '';
     const cn = document.querySelector('.ccon')?.innerHTML || '';
-    const clN = document.getElementById('clName');
-    const clT = document.getElementById('clTitle');
-    const clC = document.getElementById('clContact');
-    const clSig = document.getElementById('clSigName');
-    if (clN) clN.innerText = nm;
-    if (clT) clT.innerText = tt;
-    if (clC) clC.innerHTML = cn;
-    if (clSig) clSig.innerText = nm;
+    const set = (id, v, html) => { const el = document.getElementById(id); if (el) { if (html) el.innerHTML = v; else el.innerText = v; } };
+    set('clName', nm);
+    set('clTitle', tt);
+    set('clContact', cn, true);
+    set('clSigName', nm);
   };
 
   /* ===== GALLERIES & TEMPLATE SWITCHER ===== */
@@ -203,12 +218,22 @@
     if (isNoPhoto) {
       banner.style.display = 'flex';
       banner.innerHTML = window.siteLang === 'ar'
-        ? '💡 <strong>قالب ATS معتمد بدون صورة:</strong> مصمم لاجتياز أنظمة الفرز الآلي للشركات العالمية بنسبة 100%.'
-        : '💡 <strong>ATS-Certified (No Photo):</strong> Engineered for maximum compatibility with global corporate ATS scanners.';
+        ? '<strong>قالب ATS معتمد بدون صورة:</strong> مصمم لاجتياز أنظمة الفرز الآلي للشركات العالمية بنسبة 100%.'
+        : '<strong>ATS-Certified (No Photo):</strong> Engineered for maximum compatibility with global corporate ATS scanners.';
     } else {
       banner.style.display = 'none';
     }
   };
+
+  function applyColorVars(p, r, s) {
+    document.documentElement.style.setProperty('--cv-primary', p);
+    document.documentElement.style.setProperty('--cv-rgb', r);
+    if (s) document.documentElement.style.setProperty('--cv-sidebar', s);
+    document.querySelectorAll('.cd').forEach(d => {
+      const hex = (d.getAttribute('data-hex') || '').toLowerCase();
+      d.classList.toggle('active', hex === p.toLowerCase());
+    });
+  }
 
   window.sTheme = function (rawT) {
     const t = window.ALL_THEMES.includes(rawT) ? rawT : (window.LEGACY_THEME_MAP[rawT] || 'theme-nova');
@@ -219,22 +244,34 @@
     document.querySelectorAll('#tplModGrid .tpl-item').forEach(c => {
       c.classList.toggle('active-tpl', c.getAttribute('data-theme') === t);
     });
+    // Apply template's signature default palette unless user already chose a custom color swatch
+    const meta = window.TEMPLATES.find(x => x.id === t);
+    if (userPickedColor) {
+      applyColorVars(userPickedColor[0], userPickedColor[1], userPickedColor[2]);
+    } else if (meta && meta.palette) {
+      applyColorVars(meta.palette[0], meta.palette[1], meta.palette[2]);
+    }
     updateAtsNotice(t);
   };
 
-  /* ===== FLOWCV-STYLE DESIGN CONTROLS ===== */
+  /* ===== COLOR SWATCHES & CUSTOM COLOR (WORKS ON ALL 15 TEMPLATES!) ===== */
   window.sClr = function (p, r, s, el) {
-    document.documentElement.style.setProperty('--cv-primary', p);
-    document.documentElement.style.setProperty('--cv-rgb', r);
-    if (s) document.documentElement.style.setProperty('--cv-sidebar', s);
-    document.querySelectorAll('.cd').forEach(d => d.classList.remove('active'));
-    if (el && el.classList.contains('cd')) el.classList.add('active');
+    userPickedColor = [p, r, s];
+    applyColorVars(p, r, s);
+    if (el && el.classList.contains('cd')) {
+      document.querySelectorAll('.cd').forEach(d => d.classList.remove('active'));
+      el.classList.add('active');
+    }
   };
   window.sCclr = function (i) {
     const h = i.value;
     const r = parseInt(h.slice(1, 3), 16), g = parseInt(h.slice(3, 5), 16), b = parseInt(h.slice(5, 7), 16);
-    sClr(h, `${r},${g},${b}`, h, null);
+    const dark = `rgb(${Math.round(r * 0.45)},${Math.round(g * 0.45)},${Math.round(b * 0.45)})`;
+    userPickedColor = [h, `${r},${g},${b}`, dark];
+    applyColorVars(h, `${r},${g},${b}`, dark);
+    document.querySelectorAll('.cd').forEach(d => d.classList.remove('active'));
   };
+
   window.setPhotoShape = function (shape, btn) {
     ['photo-circle', 'photo-rounded', 'photo-arch', 'photo-square', 'photo-hidden'].forEach(c => document.body.classList.remove(c));
     if (shape !== 'auto') document.body.classList.add('photo-' + shape);
@@ -256,19 +293,16 @@
     const lbl = document.getElementById('fontScaleVal');
     if (lbl) lbl.textContent = Math.round(v * 100) + '%';
   };
-  window.toggleKpis = function (checked) {
-    document.body.classList.toggle('show-kpis', !!checked);
-  };
-  window.toggleQr = function (checked) {
-    document.body.classList.toggle('show-qr', !!checked);
-    if (checked) updateQrWidget();
-  };
+  window.toggleKpis = function (checked) { document.body.classList.toggle('show-kpis', !!checked); };
+  window.toggleQr = function (checked) { document.body.classList.toggle('show-qr', !!checked); if (checked) updateQrWidget(); };
 
   /* ===== LOAD BILINGUAL CV & COVER LETTER SAMPLE ===== */
   window.loadCvSample = function (l) {
     window.currentCvLang = l;
     const s = window.CV_SAMPLES[l];
     if (!s) return;
+    translateCvChrome(l);
+
     const q = sel => document.querySelector(sel);
     if (q('.cname')) q('.cname').innerText = s.name;
     if (q('.ctit')) q('.ctit').innerText = s.title;
@@ -276,33 +310,28 @@
     const sumEl = document.getElementById('sumEl');
     if (sumEl) sumEl.innerText = s.summary;
 
-    // KPIs
     const kpiBox = document.getElementById('kpiStrip');
     if (kpiBox && s.kpis) {
       kpiBox.innerHTML = s.kpis.map(k =>
         `<div class="kpi-card"><div class="kpi-num eb" contenteditable="true">${k.n}</div><div class="kpi-lbl eb" contenteditable="true">${k.l}</div></div>`
       ).join('');
     }
-    // Skills
     const sList = document.getElementById('skillsList');
     if (sList) {
       sList.innerHTML = s.skills.map(sk =>
         `<div class="ei"><div class="iact"><button type="button" class="ab cl" onclick="cln(this)" title="Copy">📋</button><button type="button" class="ab dl" onclick="dl(this)" title="Delete">🗑️</button></div><div class="eb" contenteditable="true" style="font-size:12.5px">${sk}</div></div>`
       ).join('');
     }
-    // Languages
     const langBox = document.getElementById('languagesList');
     if (langBox) {
       langBox.innerHTML = s.languages.map(lg =>
         `<div class="ei"><div class="iact"><button type="button" class="ab dl" onclick="dl(this)" title="Delete">🗑️</button></div><div class="eb" contenteditable="true" style="font-size:12.5px">${lg}</div></div>`
       ).join('');
     }
-    // Contact
     const contactBox = document.getElementById('contactList');
     if (contactBox) {
       contactBox.innerHTML = `<div class="ei"><div class="iact"><button type="button" class="ab dl" onclick="dl(this)" title="Delete">🗑️</button></div><div class="eb" contenteditable="true" style="font-size:12px">${s.social}</div></div>`;
     }
-    // Experiences
     const expList = document.getElementById('expList');
     if (expList) {
       const enhTxt = l === 'ar' ? 'حسّن' : 'Enhance';
@@ -314,7 +343,6 @@
         </div>`
       ).join('');
     }
-    // Educations
     const eduList = document.getElementById('eduList');
     if (eduList) {
       eduList.innerHTML = s.educations.map(edu =>
@@ -325,7 +353,6 @@
         </div>`
       ).join('');
     }
-    // Cover Letter
     if (s.cover) {
       const set = (id, v) => { const el = document.getElementById(id); if (el) el.innerText = v; };
       set('clDate', s.cover.date);
@@ -345,22 +372,24 @@
   };
 
   window.sLang = function (l, btn, preserve = false) {
+    window.currentCvLang = l;
     document.querySelectorAll('.cv-lang-btn').forEach(b => b.classList.toggle('active', b.getAttribute('data-cvlang') === l));
     const cvp = document.getElementById('cvPageEl');
-    if (cvp) {
-      cvp.style.direction = l === 'ar' ? 'rtl' : 'ltr';
-      cvp.style.textAlign = l === 'ar' ? 'right' : 'left';
-    }
+    const cl = document.getElementById('coverLetterEl');
+    [cvp, cl].forEach(el => {
+      if (!el) return;
+      el.classList.toggle('cv-rtl', l === 'ar');
+      el.classList.toggle('cv-ltr', l === 'en');
+    });
+    // Always translate CV headings, buttons, and photo prompt immediately!
+    translateCvChrome(l);
     if (!preserve) loadCvSample(l);
   };
 
   /* ===== INLINE ITEM CRUD ===== */
   window.dl = function (b) {
     const i = b.closest('.ei');
-    if (i && confirm(window.siteLang === 'ar' ? 'حذف هذا العنصر؟' : 'Delete this item?')) {
-      i.remove();
-      computeCvScore(window.siteLang);
-    }
+    if (i && confirm(window.siteLang === 'ar' ? 'حذف هذا العنصر؟' : 'Delete this item?')) { i.remove(); computeCvScore(window.siteLang); }
   };
   window.cln = function (b) {
     const i = b.closest('.ei');
@@ -370,25 +399,22 @@
     const l = document.getElementById('skillsList'), ar = window.currentCvLang === 'ar';
     const d = document.createElement('div'); d.className = 'ei';
     d.innerHTML = `<div class="iact"><button type="button" class="ab cl" onclick="cln(this)">📋</button><button type="button" class="ab dl" onclick="dl(this)">🗑️</button></div><div class="eb" contenteditable="true" style="font-size:12.5px">${t || (ar ? '• مهارة جديدة' : '• New Skill')}</div>`;
-    l.appendChild(d);
-    computeCvScore(window.siteLang);
+    l.appendChild(d); computeCvScore(window.siteLang);
   };
   window.addExp = function () {
     const l = document.getElementById('expList'), ar = window.currentCvLang === 'ar';
     const d = document.createElement('div'); d.className = 'ei';
-    d.innerHTML = `<div class="iact"><button type="button" class="ab mg" onclick="enh(this)">🪄 <span>${ar ? 'حسّن' : 'Enhance'}</span></button><button type="button" class="ab cl" onclick="cln(this)">📋</button><button type="button" class="ab dl" onclick="dl(this)">🗑️</button></div><div class="jh"><div><span class="jr eb" contenteditable="true">${ar ? 'المسمى الوظيفي' : 'Job Title'}</span><span style="color:#94a3b8;margin:0 4px">—</span><span class="jco eb" contenteditable="true">${ar ? 'اسم الشركة' : 'Company Name'}</span></div><div class="jd eb" contenteditable="true">2025 – Present</div></div><ul class="buls eb" contenteditable="true"><li>${ar ? 'اكتب أبرز إنجاز رقمي حققته هنا...' : 'Key quantifiable achievement here...'}</li></ul>`;
-    l.appendChild(d);
-    computeCvScore(window.siteLang);
+    d.innerHTML = `<div class="iact"><button type="button" class="ab mg" onclick="enh(this)">🪄 <span>${ar ? 'حسّن' : 'Enhance'}</span></button><button type="button" class="ab cl" onclick="cln(this)">📋</button><button type="button" class="ab dl" onclick="dl(this)">🗑️</button></div><div class="jh"><div><span class="jr eb" contenteditable="true">${ar ? 'المسمى الوظيفي' : 'Job Title'}</span><span style="color:#94a3b8;margin:0 4px">—</span><span class="jco eb" contenteditable="true">${ar ? 'اسم الشركة' : 'Company Name'}</span></div><div class="jd eb" contenteditable="true">${ar ? '2025 – الحالي' : '2025 – Present'}</div></div><ul class="buls eb" contenteditable="true"><li>${ar ? 'اكتب أبرز إنجاز رقمي حققته هنا...' : 'Key quantifiable achievement here...'}</li></ul>`;
+    l.appendChild(d); computeCvScore(window.siteLang);
   };
   window.addEdu = function () {
     const l = document.getElementById('eduList'), ar = window.currentCvLang === 'ar';
     const d = document.createElement('div'); d.className = 'ei';
     d.innerHTML = `<div class="iact"><button type="button" class="ab cl" onclick="cln(this)">📋</button><button type="button" class="ab dl" onclick="dl(this)">🗑️</button></div><div class="jh"><span class="jr eb" contenteditable="true">${ar ? 'اسم الشهادة أو الدبلوم' : 'Degree Title'}</span><div class="jd eb" contenteditable="true">2024</div></div><div class="buls eb" contenteditable="true">${ar ? 'اسم الجامعة' : 'University Name'}</div>`;
-    l.appendChild(d);
-    computeCvScore(window.siteLang);
+    l.appendChild(d); computeCvScore(window.siteLang);
   };
 
-  /* ===== PHOTO UPLOAD & DRAG TO REPOSITION ===== */
+  /* ===== PHOTO UPLOAD & DRAG ===== */
   window.ldImg = function (e) {
     const f = e.target.files[0]; if (!f) return;
     if (!f.type.startsWith('image/')) { alert(window.siteLang === 'ar' ? 'الرجاء اختيار ملف صورة.' : 'Please pick an image file.'); return; }
@@ -396,10 +422,7 @@
     const r = new FileReader();
     r.onload = ev => {
       const img = document.getElementById('pImg');
-      img.src = ev.target.result;
-      img.style.display = 'block';
-      img.style.objectPosition = '50% 50%';
-      img.setAttribute('draggable', 'false');
+      img.src = ev.target.result; img.style.display = 'block'; img.style.objectPosition = '50% 50%'; img.setAttribute('draggable', 'false');
       document.getElementById('pPh').style.display = 'none';
       img.closest('.phwrap')?.classList.add('has-photo');
     };
@@ -433,7 +456,7 @@
     img.addEventListener('pointercancel', () => dragging = false);
   })();
 
-  /* ===== QUICK-FILL ASSISTANT MODAL ===== */
+  /* ===== QUICK-FILL ASSISTANT ===== */
   const skD = {
     cc: ['Customer Operations (CRM)', 'SLA & KPI Tracking', 'Escalation Management', 'Quality Assurance', 'Workforce Management', 'Zendesk & Freshdesk', 'CSAT Optimization'],
     da: ['Data Analysis & BI', 'SQL Optimization', 'Power BI & Tableau', 'Advanced Excel', 'Python Analytics', 'Dashboard Automation', 'ETL Pipelines'],
@@ -452,14 +475,10 @@
   window.swTab = function (t, b) {
     document.querySelectorAll('.mtabs .mtab').forEach(x => x.classList.remove('active'));
     if (b) b.classList.add('active');
-    ['p', 's', 'su'].forEach(k => {
-      const el = document.getElementById('t' + k.toUpperCase());
-      if (el) el.style.display = k === t ? 'flex' : 'none';
-    });
+    ['p', 's', 'su'].forEach(k => { const el = document.getElementById('t' + k.toUpperCase()); if (el) el.style.display = k === t ? 'flex' : 'none'; });
   };
   window.pFill = function () {
-    const tx = document.getElementById('rawT').value.trim();
-    if (!tx) return;
+    const tx = document.getElementById('rawT').value.trim(); if (!tx) return;
     const em = tx.match(/([a-zA-Z0-9._-]+@[a-zA-Z0-9._-]+\.[a-zA-Z0-9_-]+)/);
     const ph = tx.match(/(\+?\d[\d -]{7,}\d)/);
     const ls = tx.split('\n').map(l => l.trim()).filter(Boolean);
@@ -474,30 +493,20 @@
     if (cs.length) document.querySelector('.ccon').innerText = cs.join(' | ');
     const bio = ls.find(l => l.length > 42 && !l.includes('@'));
     if (bio) document.getElementById('sumEl').innerText = bio;
-    showToast(window.siteLang === 'ar' ? '✨ تم استخراج البيانات وتعبئة السيرة!' : '✨ Details extracted and applied!');
-    computeCvScore(window.siteLang);
-    cAI();
+    showToast(window.siteLang === 'ar' ? 'تم استخراج البيانات وتعبئة السيرة' : 'Details extracted and applied');
+    computeCvScore(window.siteLang); cAI();
   };
   window.sugSkl = function () {
     const d = document.getElementById('domS').value, g = document.getElementById('sGrid');
     g.innerHTML = '';
     (skD[d] || skD.cc).forEach(s => {
       const p = document.createElement('div'); p.className = 'ap'; p.textContent = '+ ' + s;
-      p.onclick = () => { addSkill('• ' + s); p.style.background = '#10B981'; p.style.color = '#fff'; p.textContent = '✓ ' + s; };
+      p.onclick = () => { addSkill('• ' + s); p.style.background = '#059669'; p.style.color = '#fff'; p.textContent = '✓ ' + s; };
       g.appendChild(p);
     });
   };
-  window.gSum = function (t) {
-    draftSum = window.currentCvLang === 'ar' ? sT[t].ar : sT[t].en;
-    document.getElementById('sumOut').innerText = draftSum;
-  };
-  window.aSum = function () {
-    if (!draftSum) gSum('ex');
-    document.getElementById('sumEl').innerText = draftSum;
-    computeCvScore(window.siteLang);
-    showToast(window.siteLang === 'ar' ? '✅ تم تطبيق النبذة المهنية' : '✅ Summary applied');
-    cAI();
-  };
+  window.gSum = function (t) { draftSum = window.currentCvLang === 'ar' ? sT[t].ar : sT[t].en; document.getElementById('sumOut').innerText = draftSum; };
+  window.aSum = function () { if (!draftSum) gSum('ex'); document.getElementById('sumEl').innerText = draftSum; computeCvScore(window.siteLang); showToast(window.siteLang === 'ar' ? 'تم تطبيق النبذة المهنية' : 'Summary applied'); cAI(); };
   window.enh = function (b) {
     const ul = b.closest('.ei')?.querySelector('.buls'); if (!ul) return;
     const ar = window.currentCvLang === 'ar';
@@ -505,11 +514,11 @@
       ? '<li>قيادة وتوجيه فريق العمل لتحقيق التزام 98% باتفاقيات مستوى الخدمة (SLA).</li><li>بناء لوحات تقارير مؤتمتة خفّضت وقت العمل اليدوي بنسبة 40%.</li><li>حل الشكاوى الحرجة والتنسيق المباشر مع الإدارات التقنية.</li>'
       : '<li>Led high-performing operations team, maintaining 98% SLA compliance.</li><li>Engineered automated BI dashboards, cutting manual reporting time by 40%.</li><li>Resolved critical customer escalations across cross-functional teams.</li>';
     computeCvScore(window.siteLang);
-    showToast(ar ? '🪄 تم تحسين الصياغة بأرقام إنجاز' : '🪄 Enhanced with impact metrics');
+    showToast(ar ? 'تم تحسين الصياغة بأرقام إنجاز' : 'Enhanced with impact metrics');
   };
 
   /* ===== AUTO-SAVE + JSON EXPORT/IMPORT ===== */
-  const KEY = 'cvStudioV2';
+  const KEY = 'cvStudioV3';
   const cvp = document.getElementById('cvPageEl');
   function currentTheme() { return window.ALL_THEMES.find(c => document.body.classList.contains(c)) || 'theme-nova'; }
   function saveCV() {
@@ -519,6 +528,7 @@
         cvp: cvp.innerHTML,
         theme: currentTheme(),
         cvLang: window.currentCvLang,
+        color: userPickedColor,
         kpis: document.body.classList.contains('show-kpis'),
         qr: document.body.classList.contains('show-qr'),
         qrUrl: document.getElementById('qrUrlInput')?.value || '',
@@ -536,9 +546,8 @@
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([data], { type: 'application/json' }));
     a.download = 'cv-studio-' + new Date().toISOString().slice(0, 10) + '.json';
-    a.click();
-    URL.revokeObjectURL(a.href);
-    showToast(window.siteLang === 'ar' ? '⬇️ تم تصدير نسخة JSON' : '⬇️ JSON backup exported');
+    a.click(); URL.revokeObjectURL(a.href);
+    showToast(window.siteLang === 'ar' ? 'تم تصدير نسخة JSON' : 'JSON backup exported');
   };
   window.importCV = function (input) {
     const f = input?.files?.[0]; if (!f) return;
@@ -551,43 +560,35 @@
         location.reload();
       } catch (e) { alert(window.siteLang === 'ar' ? 'ملف JSON غير صالح.' : 'Invalid JSON file.'); }
     };
-    r.readAsText(f);
-    input.value = '';
+    r.readAsText(f); input.value = '';
   };
   window.clearSavedCV = function () {
     if (!confirm(window.siteLang === 'ar' ? 'هل تريد إعادة السيرة الذاتية للبيانات الافتراضية؟' : 'Reset CV to default sample?')) return;
-    try { localStorage.removeItem(KEY); localStorage.removeItem('cvStudioData'); } catch (e) {}
+    try { localStorage.removeItem(KEY); localStorage.removeItem('cvStudioV2'); localStorage.removeItem('cvStudioData'); } catch (e) {}
     location.reload();
   };
 
-  /* ===== PWA SERVICE WORKER & INSTALL PROMPT ===== */
+  /* ===== PWA ===== */
   if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     navigator.serviceWorker.register('/sw.js').catch(() => {});
   }
   window.addEventListener('beforeinstallprompt', e => {
-    e.preventDefault();
-    deferredPwaPrompt = e;
-    const btn = document.getElementById('pwaInstallBtn');
-    if (btn) btn.style.display = 'inline-flex';
+    e.preventDefault(); deferredPwaPrompt = e;
+    const btn = document.getElementById('pwaInstallBtn'); if (btn) btn.style.display = 'inline-flex';
   });
   window.installPwa = async function () {
     if (!deferredPwaPrompt) return;
-    deferredPwaPrompt.prompt();
-    await deferredPwaPrompt.userChoice;
-    deferredPwaPrompt = null;
-    const btn = document.getElementById('pwaInstallBtn');
-    if (btn) btn.style.display = 'none';
+    deferredPwaPrompt.prompt(); await deferredPwaPrompt.userChoice; deferredPwaPrompt = null;
+    const btn = document.getElementById('pwaInstallBtn'); if (btn) btn.style.display = 'none';
   };
 
   /* ===== BOOTSTRAP INIT ===== */
   try {
-    if (localStorage.getItem('studioDarkUi') === '1') {
-      document.body.classList.add('dark-ui');
-      const b = document.getElementById('darkToggleBtn');
-      if (b) b.textContent = '☀️';
-    }
     const urlP = new URLSearchParams(window.location.search);
     const hash = window.location.hash.replace('#', '').toLowerCase();
+    if (hash.includes('dark') || localStorage.getItem('studioDarkUi') === '1') {
+      document.body.classList.add('dark-ui');
+    }
     const hasEn = /(^|[-_])en($|[-_])/.test(hash);
     const hasAr = /(^|[-_])ar($|[-_])/.test(hash);
     const isEn = hasEn || urlP.get('lang') === 'en' || (!hasAr && localStorage.getItem('siteLang') === 'en');
@@ -596,13 +597,14 @@
     applyI18n(initLang);
     sLang(initLang);
 
-    // Restore previous saved session unless hash forces specific theme
     const hashTheme = window.ALL_THEMES.find(t => hash.includes(t)) || '';
-    const raw = localStorage.getItem(KEY) || localStorage.getItem('cvStudioData');
-    if (raw && !hashTheme) {
+    const raw = localStorage.getItem(KEY);
+    if (raw && !hashTheme && !hasEn && !hasAr) {
       try {
         const d = JSON.parse(raw);
         if (d.cvp && cvp) cvp.innerHTML = d.cvp;
+        if (d.cvLang) sLang(d.cvLang, null, true);
+        if (d.color) userPickedColor = d.color;
         if (d.theme) sTheme(d.theme);
         if (d.kpis) { document.body.classList.add('show-kpis'); const c = document.getElementById('kpiToggleEl'); if (c) c.checked = true; }
         if (d.qr) { document.body.classList.add('show-qr'); const c = document.getElementById('qrToggleEl'); if (c) c.checked = true; }
@@ -611,6 +613,9 @@
     } else {
       sTheme(hashTheme || 'theme-nova');
     }
+
+    // Optional URL test color param (?clr=crimson)
+    if (urlP.get('clr') === 'crimson') sClr('#9F1239', '159,18,57', '#4C0519');
 
     if (hash.includes('pdf')) {
       switchView('pdf');
