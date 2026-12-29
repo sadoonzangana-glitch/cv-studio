@@ -97,15 +97,25 @@ body.dark-ui {
   -webkit-print-color-adjust: exact !important;
   print-color-adjust: exact !important;
 }
-html { scroll-behavior: smooth; }
+html {
+  scroll-behavior: smooth;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: contain;
+  max-width: 100%;
+  overflow-x: hidden;
+}
 body {
   font-family: 'Cairo', 'Plus Jakarta Sans', sans-serif;
   color: var(--text);
   background: var(--bg);
+  max-width: 100%;
   overflow-x: hidden;
   transition: background .25s ease, color .25s ease;
   line-height: 1.58;
+  touch-action: manipulation;
 }
+body.sheet-locked { overflow: hidden; }
+body.is-android-app .web-only-apk { display: none !important; }
 body.lang-en, html[lang="en"] body {
   font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 }
@@ -142,18 +152,22 @@ svg.ico-lg { width: 22px; height: 22px; }
   user-select: none;
 }
 .brand-mark {
-  width: 34px;
-  height: 34px;
-  border-radius: 9px;
-  background: var(--accent);
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: transparent;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-weight: 900;
-  font-size: 13px;
-  color: #FFFFFF;
-  box-shadow: 0 3px 10px rgba(79, 70, 229, 0.28);
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.28);
   flex-shrink: 0;
+}
+.brand-mark img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 .brand-name {
   font-size: 16.5px;
@@ -607,10 +621,11 @@ svg.ico-lg { width: 22px; height: 22px; }
 /* ===== CV STUDIO WORKSPACE (FLOWCV-STYLE SIDEBAR + CLEAN STAGE) ===== */
 .studio-shell {
   display: grid;
-  grid-template-columns: 325px 1fr;
+  grid-template-columns: 325px minmax(0, 1fr);
   min-height: calc(100vh - 64px);
   align-items: start;
 }
+.studio-shell > *, .hero-inner > *, .apk-banner-left { min-width: 0; }
 .studio-panel {
   position: sticky;
   top: 64px;
@@ -882,17 +897,390 @@ svg.ico-lg { width: 22px; height: 22px; }
 .toast { position: fixed; bottom: 18px; inset-inline-end: 18px; background: var(--green); color: #fff; padding: 9px 16px; border-radius: 999px; font-size: 12.5px; font-weight: 800; box-shadow: 0 8px 24px rgba(5, 150, 105, 0.35); z-index: 9999; opacity: 0; transform: translateY(10px); transition: all .22s; pointer-events: none; }
 .toast.show { opacity: 1; transform: translateY(0); }
 
-/* ===== RESPONSIVE (SCREEN ONLY) ===== */
+/* ===== ANDROID APK DOWNLOAD BUTTONS & PROMO BANNER ===== */
+.apk-pill {
+  background: var(--green-soft);
+  border: 1px solid rgba(5, 150, 105, 0.34);
+  color: var(--green);
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 800;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  transition: transform .16s ease, background .18s ease, box-shadow .18s ease;
+}
+.apk-pill:hover {
+  background: var(--green);
+  color: #FFFFFF;
+  box-shadow: 0 6px 18px rgba(5, 150, 105, 0.28);
+}
+.apk-pill:active, .btn-apk-hero:active, .apk-dl-btn:active,
+.mob-bar-btn:active, .mbn-btn:active, .btn-primary:active,
+.btn-hero-lg:active, .btn-secondary:active, .suite-card:active, .tc:active {
+  transform: scale(0.97);
+}
+
+.btn-apk-hero {
+  background: var(--green-soft);
+  border: 1.5px solid rgba(5, 150, 105, 0.42);
+  color: var(--green);
+  padding: 12px 20px;
+  border-radius: 12px;
+  font-size: 14.5px;
+  font-weight: 800;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all .2s ease;
+}
+.btn-apk-hero:hover {
+  background: var(--green);
+  color: #FFFFFF;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(5, 150, 105, 0.28);
+}
+
+.apk-banner {
+  background: var(--pdf-banner-bg);
+  border: 1.5px solid var(--pdf-banner-border);
+  border-radius: var(--r-xl);
+  padding: clamp(20px, 3vw, 30px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 22px;
+  flex-wrap: wrap;
+  box-shadow: var(--shadow-md);
+}
+.apk-banner-left {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex: 1;
+  min-width: 260px;
+}
+.apk-icon-img {
+  width: 78px;
+  height: 78px;
+  border-radius: 20px;
+  box-shadow: 0 14px 30px rgba(79, 70, 229, 0.28);
+  flex-shrink: 0;
+  object-fit: cover;
+}
+.apk-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--green-soft);
+  color: var(--green);
+  font-size: 11.5px;
+  font-weight: 800;
+  padding: 4px 11px;
+  border-radius: 999px;
+  margin-bottom: 6px;
+}
+.apk-title {
+  font-size: clamp(18px, 2.2vw, 23px);
+  font-weight: 900;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+.apk-desc {
+  font-size: 13.5px;
+  color: var(--text-2);
+  line-height: 1.6;
+  max-width: 580px;
+}
+.apk-meta {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--text-3);
+  margin-top: 6px;
+}
+.apk-dl-btn {
+  background: linear-gradient(135deg, var(--green), #047857);
+  color: #FFFFFF;
+  text-decoration: none;
+  padding: 13px 22px;
+  border-radius: 13px;
+  font-size: 14.5px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  white-space: nowrap;
+  box-shadow: 0 10px 24px rgba(5, 150, 105, 0.3);
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+.apk-dl-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px rgba(5, 150, 105, 0.4);
+}
+
+/* Smooth View Entrance */
+@keyframes viewFadeSlide {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.app-view.active {
+  animation: viewFadeSlide .22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Mobile-Only Controls (Hidden on Desktop) */
+.mob-cv-bar, .mob-sheet-hd, .sheet-backdrop, .mob-bottom-nav { display: none; }
+
+/* ===== RESPONSIVE & NATIVE MOBILE APP EXPERIENCE (SCREEN ONLY) ===== */
 @media screen and (max-width: 1024px) {
-  .hero-inner { grid-template-columns: 1fr; gap: 32px; }
-  .studio-shell { grid-template-columns: 1fr; }
-  .studio-panel { position: relative; top: 0; height: auto; border-inline-end: none; border-bottom: 1px solid var(--border); }
+  .hero-inner { grid-template-columns: 1fr; gap: 28px; }
   .sign-grid { grid-template-columns: 1fr; }
 }
-@media screen and (max-width: 680px) {
-  .top-nav { height: auto; padding: 10px 12px; flex-wrap: wrap; }
-  .mode-switch { order: 3; width: 100%; justify-content: center; }
-  .mode-btn { flex: 1; justify-content: center; font-size: 12px; padding: 7px 8px; }
-  .stage-grid-cv, .stage-pdf-grid { grid-template-columns: 1fr; }
-  .studio-stage { padding: 14px 10px 44px; }
+
+@media screen and (max-width: 960px) {
+  .studio-shell { grid-template-columns: 1fr; }
+
+  /* Transform FlowCV Sidebar into Silky Slide-Up Bottom Sheet on Phones/Tablets */
+  .sheet-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.55);
+    backdrop-filter: blur(4px);
+    z-index: 480;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .24s ease;
+  }
+  .sheet-backdrop.open { opacity: 1; pointer-events: auto; }
+
+  .studio-panel {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    top: auto;
+    height: 80vh;
+    max-height: 82dvh;
+    z-index: 500;
+    border-inline-end: none;
+    border-top: 1px solid var(--border-strong);
+    border-radius: 22px 22px 0 0;
+    box-shadow: 0 -16px 48px rgba(15, 23, 42, 0.28);
+    transform: translateY(105%);
+    transition: transform .3s cubic-bezier(0.22, 1, 0.36, 1);
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 18px;
+  }
+  .studio-panel.mob-open { transform: translateY(0); }
+
+  .mob-sheet-hd {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 10px 16px 8px;
+    background: var(--surface);
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    border-bottom: 1px solid var(--border);
+  }
+  .mob-sheet-grab {
+    width: 40px;
+    height: 4px;
+    border-radius: 99px;
+    background: var(--border-strong);
+    margin-bottom: 8px;
+  }
+  .mob-sheet-row {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 14px;
+    color: var(--text);
+  }
+  .mob-sheet-done {
+    background: var(--accent);
+    color: #FFFFFF;
+    border: none;
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  /* Sticky Mobile CV Quick-Toolbar above live A4 paper */
+  .mob-cv-bar {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr auto;
+    gap: 8px;
+    position: sticky;
+    top: 62px;
+    z-index: 220;
+    background: var(--nav-bg);
+    backdrop-filter: blur(14px);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 7px;
+    margin-bottom: 12px;
+    box-shadow: var(--shadow-sm);
+  }
+  .mob-bar-btn {
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--text);
+    padding: 9px 10px;
+    border-radius: 10px;
+    font-size: 12.5px;
+    font-weight: 800;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    white-space: nowrap;
+    min-height: 40px;
+    transition: transform .15s ease, background .18s ease, border-color .18s ease;
+  }
+  .mob-bar-btn.accent {
+    background: var(--accent-soft);
+    border-color: rgba(79, 70, 229, 0.35);
+    color: var(--accent);
+  }
+  .mob-bar-btn.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #FFFFFF;
+  }
+  .mob-bar-btn.save {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #FFFFFF;
+    padding-inline: 14px;
+  }
+  .desktop-pdf-btn, .ed-hint-txt { display: none; }
+  .stage-top { justify-content: center; margin-bottom: 10px; }
+  .doc-switch { width: 100%; }
+  .doc-btn { flex: 1; padding: 8px 10px; }
+}
+
+@media screen and (max-width: 768px) {
+  body { padding-bottom: 74px; }
+
+  /* Sleek Single-Row Native Mobile Top Bar */
+  .top-nav {
+    height: 56px;
+    padding: 0 10px;
+    gap: 6px;
+  }
+  .mode-switch, .nav-start-btn, #darkToggleBtn, #pwaInstallBtn { display: none !important; }
+  .brand { gap: 7px; min-width: 0; }
+  .brand-mark { width: 30px; height: 30px; border-radius: 8px; }
+  .brand-name { font-size: 13.5px; white-space: nowrap; }
+  .nav-actions { gap: 6px; flex-shrink: 0; }
+  .apk-pill { padding: 5px 9px; font-size: 11px; }
+  .icon-pill { padding: 5px 9px; font-size: 11.5px; }
+  .hero-pill { white-space: normal; text-align: center; font-size: 11px; padding: 6px 12px; }
+  .hero-stage { padding: 12px; max-width: 100%; overflow: hidden; }
+  .stage-bar { flex-wrap: wrap; gap: 8px; }
+  .pdf-hero { padding: 16px; }
+  .privacy-chip { white-space: normal; text-align: center; font-size: 11px; }
+  .apk-banner-left { flex-direction: column; align-items: flex-start; min-width: 0; }
+
+  .mob-cv-bar { top: 60px; }
+
+  /* Native-Style Frosted Bottom Tab Bar */
+  .mob-bottom-nav {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 350;
+    background: var(--nav-bg);
+    backdrop-filter: blur(18px);
+    border-top: 1px solid var(--border);
+    padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px));
+    box-shadow: 0 -6px 24px rgba(15, 23, 42, 0.08);
+  }
+  .mbn-btn {
+    border: none;
+    background: transparent;
+    color: var(--text-3);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    padding: 6px 4px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: color .18s ease, background .18s ease, transform .14s ease;
+  }
+  .mbn-btn svg.ico { width: 19px; height: 19px; }
+  .mbn-btn.active {
+    color: var(--accent);
+    background: var(--accent-soft);
+  }
+
+  /* Silky Phone Layout Polish */
+  .hero-modern { padding: 26px 14px 30px; }
+  .hero-title { font-size: 27px; letter-spacing: -.4px; }
+  .hero-desc { font-size: 14px; }
+  .hero-ctas { flex-direction: column; gap: 10px; }
+  .btn-hero-lg, .btn-secondary, .btn-apk-hero { width: 100%; min-height: 46px; }
+  .hero-metrics { gap: 16px; }
+  .stage-grid-cv, .stage-pdf-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .stage-tile { padding: 10px; }
+  .stage-tile p { font-size: 10.5px; }
+
+  .sec { padding: 34px 14px; }
+  .suite-grid { grid-template-columns: 1fr; gap: 12px; }
+  .suite-card { padding: 18px; }
+
+  .apk-banner { padding: 18px; gap: 14px; }
+  .apk-icon-img { width: 62px; height: 62px; border-radius: 16px; }
+  .apk-dl-btn { width: 100%; min-height: 46px; }
+
+  /* Horizontal Swipeable Filter Pills & PDF Tool Tabs (No Messy Multi-Row Wrapping!) */
+  .filter-bar, .pdf-tabs {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+    padding-bottom: 4px;
+  }
+  .filter-bar::-webkit-scrollbar, .pdf-tabs::-webkit-scrollbar { display: none; }
+  .pill-btn, .pdf-tab { flex: 0 0 auto; scroll-snap-align: start; min-height: 38px; }
+
+  /* Clean 2-Column Mobile Template Gallery */
+  .tpl-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .tpl-item .mini { height: 142px; }
+  .tlbl { padding: 9px 9px 3px; flex-direction: column; align-items: flex-start; gap: 4px; }
+  .tn { font-size: 12px; }
+  .t-desc { padding: 0 9px 9px; font-size: 10.5px; }
+
+  .studio-stage { padding: 10px 10px 30px; }
+  .pdf-shell { padding: 14px 12px 26px; }
+  .pdf-hero { padding: 18px; }
+  .pdf-pane { padding: 16px; }
+  .dropzone { padding: 24px 14px; }
+  .pdf-options { flex-direction: column; align-items: stretch; }
+  .pdf-opt { min-width: 100%; }
+  .thumb-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .toast { bottom: 78px; inset-inline-end: 12px; inset-inline-start: 12px; text-align: center; }
+  .site-footer { padding-bottom: 24px; justify-content: center; text-align: center; }
 }

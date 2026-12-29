@@ -1,9 +1,2 @@
-# Operating System Files
-.DS_Store
-Thumbs.db
-desktop.ini
-
-# Logs & Temporary Files
+CV-PDF-Studio-v3.apk
 *.log
-*.tmp
-.temp/

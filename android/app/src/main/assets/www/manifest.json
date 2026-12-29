@@ -1,0 +1,30 @@
+{
+  "name": "CV & PDF Studio — Career & Document Suite",
+  "short_name": "CV & PDF Studio",
+  "description": "منصة متكاملة لإنشاء السيرة الذاتية بـ 15 قالباً عالمياً، خطاب التقديم، واستوديو تحويل ودمج وتوقيع ملفات PDF مجاناً 100%.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#090D16",
+  "theme_color": "#4F46E5",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "assets/app-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/app-icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/app-icon-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

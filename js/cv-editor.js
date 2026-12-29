@@ -25,10 +25,11 @@
   /* ===== VIEW NAVIGATION ===== */
   window.switchView = function (view, opts = {}) {
     activeView = view;
+    toggleMobileControls(false);
     document.querySelectorAll('.app-view').forEach(v => v.classList.remove('active'));
     const target = document.getElementById('view-' + view);
     if (target) target.classList.add('active');
-    document.querySelectorAll('.mode-btn').forEach(b => {
+    document.querySelectorAll('.mode-btn, .mbn-btn[data-view]').forEach(b => {
       b.classList.toggle('active', b.getAttribute('data-view') === view);
     });
     window.scrollTo({ top: 0, behavior: 'instant' });
@@ -37,11 +38,72 @@
       if (opts.doc) switchDocMode(opts.doc);
       computeCvScore(window.siteLang);
       updateQrWidget();
+      requestAnimationFrame(fitCvToPhoneViewport);
     }
     if (view === 'pdf' && opts.tool && typeof window.switchPdfTab === 'function') {
       window.switchPdfTab(opts.tool);
     }
   };
+
+  /* ===== MOBILE BOTTOM SHEET DRAWER & PHONE A4 VIEWPORT SCALING ===== */
+  window.toggleMobileControls = function (open) {
+    const panel = document.getElementById('studioPanel');
+    const bg = document.getElementById('sheetBackdrop');
+    if (!panel || !bg) return;
+    const shouldOpen = typeof open === 'boolean' ? open : !panel.classList.contains('mob-open');
+    panel.classList.toggle('mob-open', shouldOpen);
+    bg.classList.toggle('open', shouldOpen);
+    document.body.classList.toggle('sheet-locked', shouldOpen);
+  };
+
+  function syncMobModeBtnLabel() {
+    const lbl = document.getElementById('mobModeToggleLbl');
+    const btn = document.getElementById('mobModeToggleBtn');
+    const isEdit = document.body.classList.contains('mob-edit-mode');
+    const dict = window.I18N[window.siteLang] || window.I18N.ar;
+    if (lbl) lbl.textContent = isEdit ? (dict['mob.viewFit'] || 'منظور A4') : (dict['mob.viewEdit'] || 'تعديل مريح');
+    if (btn) btn.classList.toggle('active', isEdit);
+  }
+
+  window.toggleMobileCvMode = function () {
+    document.body.classList.toggle('mob-edit-mode');
+    syncMobModeBtnLabel();
+    requestAnimationFrame(fitCvToPhoneViewport);
+  };
+
+  window.fitCvToPhoneViewport = function () {
+    const wrap = document.getElementById('cvSheetWrap');
+    const cvEl = document.getElementById('cvPageEl');
+    const clEl = document.getElementById('coverLetterEl');
+    if (!wrap || !cvEl) return;
+
+    const isMobile = window.innerWidth <= 900;
+    const isEdit = document.body.classList.contains('mob-edit-mode');
+    const isCover = document.body.classList.contains('printing-cover');
+    const activeSheet = (isCover && clEl) ? clEl : cvEl;
+    const inactiveSheet = (isCover && clEl) ? cvEl : clEl;
+
+    if (inactiveSheet) inactiveSheet.style.transform = '';
+
+    if (!isMobile || isEdit) {
+      cvEl.style.transform = '';
+      if (clEl) clEl.style.transform = '';
+      wrap.style.height = '';
+      return;
+    }
+
+    const availW = wrap.clientWidth || (window.innerWidth - 20);
+    const baseW = 850;
+    const scale = Math.min(1, availW / baseW);
+    activeSheet.style.transform = 'scale(' + scale.toFixed(4) + ')';
+    // Adjust wrapper height so there is zero trailing blank space below scaled paper
+    const naturalH = activeSheet.scrollHeight || 1120;
+    wrap.style.height = Math.ceil(naturalH * scale) + 'px';
+  };
+
+  window.addEventListener('resize', () => {
+    if (activeView === 'cv') fitCvToPhoneViewport();
+  });
 
   window.openEditorWith = function (themeId) {
     switchView('cv', { theme: themeId, doc: 'cv' });
@@ -51,9 +113,11 @@
   function syncDarkBtnLabel() {
     const isDark = document.body.classList.contains('dark-ui');
     const ico = document.getElementById('darkModeIco');
+    const mobIco = document.getElementById('mobDarkIco');
     const lbl = document.getElementById('darkModeLbl');
     const dict = window.I18N[window.siteLang] || window.I18N.ar;
     if (ico) ico.textContent = isDark ? '☀️' : '🌙';
+    if (mobIco) mobIco.textContent = isDark ? '☀️' : '🌙';
     if (lbl) lbl.textContent = isDark ? dict['nav.modeLight'] : dict['nav.modeDark'];
   }
 
@@ -110,6 +174,7 @@
     document.body.classList.toggle('lang-ar', lang === 'ar');
     document.body.classList.toggle('lang-en', lang === 'en');
     syncDarkBtnLabel();
+    syncMobModeBtnLabel();
     syncTplSelect();
     renderAllGalleries();
     const cur = window.ALL_THEMES.find(c => document.body.classList.contains(c)) || 'theme-nova';
@@ -147,6 +212,7 @@
       if (clEl) clEl.classList.remove('active');
       document.body.classList.remove('printing-cover');
     }
+    requestAnimationFrame(fitCvToPhoneViewport);
   };
 
   window.syncCoverFromCv = function () {
@@ -585,6 +651,9 @@
   /* ===== BOOTSTRAP INIT ===== */
   try {
     const urlP = new URLSearchParams(window.location.search);
+    if (window.AndroidBridge || urlP.get('app') === 'android') {
+      document.body.classList.add('is-android-app');
+    }
     const hash = window.location.hash.replace('#', '').toLowerCase();
     if (hash.includes('dark') || localStorage.getItem('studioDarkUi') === '1') {
       document.body.classList.add('dark-ui');
@@ -632,8 +701,15 @@
     computeCvScore(window.siteLang);
 
     if (cvp) {
-      new MutationObserver(debouncedSave).observe(cvp, { subtree: true, childList: true, characterData: true, attributes: true });
-      new MutationObserver(debouncedSave).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+      new MutationObserver(() => {
+        debouncedSave();
+        if (activeView === 'cv') requestAnimationFrame(fitCvToPhoneViewport);
+      }).observe(cvp, { subtree: true, childList: true, characterData: true, attributes: true });
+      new MutationObserver(() => {
+        debouncedSave();
+        if (activeView === 'cv') requestAnimationFrame(fitCvToPhoneViewport);
+      }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
     }
+    setTimeout(fitCvToPhoneViewport, 120);
   } catch (e) { console.error(e); }
 })();

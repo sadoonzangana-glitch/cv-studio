@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n="meta.title">CV &amp; PDF Studio — منصة السيرة الذاتية وصانع الـ PDF</title>
+  <meta name="description" content="منصة عصرية مجانية 100% لإنشاء السيرة الذاتية بـ 15 قالباً عالمياً قابلاً لتخصيص الألوان بالكامل، خطاب التقديم، فاحص ATS، واستوديو PDF بـ 7 أدوات محلية.">
+  <meta name="theme-color" content="#4F46E5">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="canonical" href="https://cv.iraqrun.com/">
+  <link rel="icon" type="image/png" href="assets/app-icon-192.png">
+  <link rel="apple-touch-icon" href="assets/app-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="CV & PDF Studio — Global Resume Builder & PDF Suite">
+  <meta property="og:description" content="15 distinct color-themeable CV templates, Cover Letter, Live ATS Score, and 7 local PDF tools — 100% Free & Private.">
+  <meta property="og:url" content="https://cv.iraqrun.com/">
+  <meta property="og:image" content="https://cv.iraqrun.com/assets/v3_landing_light.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/templates.css">
+</head>
+<body class="theme-nova lang-ar">
+
+<!-- ==================== UNIFIED LIGHT/DARK TOP NAVIGATION ==================== -->
+<header class="top-nav">
+  <div class="brand" onclick="switchView('landing')">
+    <div class="brand-mark"><img src="assets/app-icon-192.png" alt="CV & PDF Studio"></div>
+    <span class="brand-name">CV <em>&amp; PDF Studio</em></span>
+  </div>
+
+  <nav class="mode-switch" aria-label="Workspace Switcher">
+    <button type="button" class="mode-btn active" data-view="landing" onclick="switchView('landing')">
+      <svg class="ico" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+      <span data-i18n="nav.home">الرئيسية</span>
+    </button>
+    <button type="button" class="mode-btn" data-view="cv" onclick="switchView('cv')">
+      <svg class="ico" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+      <span data-i18n="nav.cv">منشئ السيرة</span>
+    </button>
+    <button type="button" class="mode-btn" data-view="pdf" onclick="switchView('pdf')">
+      <svg class="ico" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+      <span data-i18n="nav.pdf">استوديو PDF</span>
+    </button>
+  </nav>
+
+  <div class="nav-actions">
+    <a class="apk-pill web-only-apk" href="assets/CV-PDF-Studio.apk" download="CV-PDF-Studio.apk">
+      <svg class="ico" viewBox="0 0 24 24"><path d="M5 12V7a7 7 0 0 1 14 0v5"/><rect x="4" y="11" width="16" height="10" rx="2"/><line x1="9" y1="3" x2="7" y2="1"/><line x1="15" y1="3" x2="17" y2="1"/></svg>
+      <span data-i18n="nav.apk">تطبيق APK</span>
+    </a>
+    <button type="button" class="icon-pill" id="pwaInstallBtn" onclick="installPwa()" style="display:none"><span data-i18n="nav.install">تثبيت</span></button>
+    <button type="button" class="icon-pill" id="darkToggleBtn" onclick="toggleDarkUi()" aria-label="Toggle Light/Dark Mode">
+      <span id="darkModeIco">🌙</span>
+      <span id="darkModeLbl" data-i18n="nav.modeDark">داكن</span>
+    </button>
+    <button type="button" class="icon-pill" onclick="toggleSiteLang()">
+      <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+      <span id="siteLangTxt">EN</span>
+    </button>
+    <button type="button" class="btn-primary nav-start-btn" onclick="switchView('cv')" data-i18n="nav.start">ابدأ مجاناً</button>
+  </div>
+</header>
+
+<!-- ==================== VIEW 1: LANDING PAGE ==================== -->
+<div id="view-landing" class="app-view active">
+  <section class="hero-modern">
+    <div class="hero-inner">
+      <div>
+        <div class="hero-pill">
+          <span class="pulse-dot"></span>
+          <span data-i18n="hero.pill">مجاني 100% • يعمل محلياً داخل متصفحك بخصوصية تامة • بدون تسجيل</span>
+        </div>
+        <h1 class="hero-title" data-i18n="hero.title.html">اصنع <span class="hl">سيرة ذاتية عالمية</span><br>وحوّل أي ملف إلى PDF بثوانٍ</h1>
+        <p class="hero-desc" data-i18n="hero.desc">منصة عصرية واحدة تجمع 15 قالباً عالمياً غير متكرر، خطاب تقديم متطابق، فاحص ATS حي، واستوديو كامل لتحويل الصور وملفات Word/Excel ودمج وتوقيع الـ PDF مجاناً.</p>
+        <div class="hero-ctas">
+          <button type="button" class="btn-hero-lg" onclick="switchView('cv')">
+            <svg class="ico" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            <span data-i18n="hero.ctaCv">إنشاء سيرة ذاتية</span>
+          </button>
+          <button type="button" class="btn-secondary" onclick="switchView('pdf')">
+            <svg class="ico" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+            <span data-i18n="hero.ctaPdf">فتح استوديو PDF</span>
+          </button>
+          <a class="btn-apk-hero web-only-apk" href="assets/CV-PDF-Studio.apk" download="CV-PDF-Studio.apk">
+            <svg class="ico" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span data-i18n="hero.ctaApk">تحميل تطبيق الأندرويد</span>
+          </a>
+        </div>
+        <div class="hero-metrics">
+          <div class="hm-item"><strong data-i18n="hero.m1.v">15 قالباً</strong><span data-i18n="hero.m1.l">بتصاميم عالمية مختلفة كلياً</span></div>
+          <div class="hm-item"><strong data-i18n="hero.m2.v">7 أدوات PDF</strong><span data-i18n="hero.m2.l">صور، Word، دمج، تقسيم وتوقيع</span></div>
+          <div class="hm-item"><strong data-i18n="hero.m3.v">100% محلي</strong><span data-i18n="hero.m3.l">ملفاتك لا تغادر جهازك أبداً</span></div>
+        </div>
+      </div>
+
+      <!-- Clean Interactive Hero Preview Stage -->
+      <div class="hero-stage">
+        <div class="stage-bar">
+          <div class="stage-dots">
+            <i style="background:#EF4444"></i>
+            <i style="background:#F59E0B"></i>
+            <i style="background:#10B981"></i>
+          </div>
+          <div class="stage-tabs">
+            <button type="button" class="stage-tab active" onclick="switchHeroStage('cv',this)" data-i18n="stage.tabCv">قوالب السيرة</button>
+            <button type="button" class="stage-tab" onclick="switchHeroStage('pdf',this)" data-i18n="stage.tabPdf">أدوات PDF</button>
+          </div>
+        </div>
+
+        <div class="stage-grid-cv" id="heroStageCv">
+          <div class="stage-tile" onclick="openEditorWith('theme-nova')">
+            <div class="stage-tile-top"><span class="stage-dot-tag" style="background:#1E3A8A"></span><span data-i18n="stage.cv1.t">Nova Split</span></div>
+            <p data-i18n="stage.cv1.d">ترويسة مقسومة + صورة دائرية متداخلة</p>
+          </div>
+          <div class="stage-tile" onclick="openEditorWith('theme-metric')">
+            <div class="stage-tile-top"><span class="stage-dot-tag" style="background:#047857"></span><span data-i18n="stage.cv2.t">Metric Pro</span></div>
+            <p data-i18n="stage.cv2.d">بطاقات إنجازات KPI + شريط احترافي</p>
+          </div>
+          <div class="stage-tile" onclick="openEditorWith('theme-stockholm')">
+            <div class="stage-tile-top"><span class="stage-dot-tag" style="background:#0F172A"></span><span data-i18n="stage.cv3.t">Stockholm Minimal</span></div>
+            <p data-i18n="stage.cv3.d">تقسيم أوروبي 30/70 فائق النظافة</p>
+          </div>
+          <div class="stage-tile" onclick="openEditorWith('theme-kick')">
+            <div class="stage-tile-top"><span class="stage-dot-tag" style="background:#6D28D9"></span><span data-i18n="stage.cv4.t">Kinetic Timeline</span></div>
+            <p data-i18n="stage.cv4.d">ترويسة مائلة + خط زمني متصل</p>
+          </div>
+          <div class="stage-tile" onclick="openEditorWith('theme-botanical')">
+            <div class="stage-tile-top"><span class="stage-dot-tag" style="background:#2F6F55"></span><span data-i18n="stage.cv5.t">Sage Boutique</span></div>
+            <p data-i18n="stage.cv5.d">صورة مقوّسة (Arch) وإطار فاخر</p>
+          </div>
+          <div class="stage-tile" onclick="openEditorWith('theme-metro')">
+            <div class="stage-tile-top"><span class="stage-dot-tag" style="background:#0284C7"></span><span data-i18n="stage.cv6.t">Silicon Metro ATS</span></div>
+            <p data-i18n="stage.cv6.d">بدون صورة — معتمد 100% للـ ATS</p>
+          </div>
+        </div>
+
+        <div class="stage-pdf-grid" id="heroStagePdf" style="display:none">
+          <div class="stage-tile" onclick="switchView('pdf',{tool:'img'})">
+            <div class="stage-tile-top"><span class="stage-dot-tag" style="background:#4F46E5"></span><span data-i18n="stage.pdf1.t">صور إلى PDF</span></div>
+            <p data-i18n="stage.pdf1.d">JPG و PNG و WebP بمقاس A4</p>
+          </div>
+          <div class="stage-tile" onclick="switchView('pdf',{tool:'doc'})">
+            <div class="stage-tile-top"><span class="stage-dot-tag" style="background:#0891B2"></span><span data-i18n="stage.pdf2.t">Word و Excel إلى PDF</span></div>
+            <p data-i18n="stage.pdf2.d">ملفات .docx و .xlsx والنصوص العربية</p>
+          </div>
+          <div class="stage-tile" onclick="switchView('pdf',{tool:'merge'})">
+            <div class="stage-tile-top"><span class="stage-dot-tag" style="background:#059669"></span><span data-i18n="stage.pdf3.t">دمج ملفات PDF</span></div>
+            <p data-i18n="stage.pdf3.d">تجميع عدة ملفات بملف واحد</p>
+          </div>
+          <div class="stage-tile" onclick="switchView('pdf',{tool:'split'})">
+            <div class="stage-tile-top"><span class="stage-dot-tag" style="background:#D97706"></span><span data-i18n="stage.pdf4.t">تقسيم وتدوير PDF</span></div>
+            <p data-i18n="stage.pdf4.d">استخراج الصفحات المطلوبة فقط</p>
+          </div>
+          <div class="stage-tile" onclick="switchView('pdf',{tool:'sign'})">
+            <div class="stage-tile-top"><span class="stage-dot-tag" style="background:#9F1239"></span><span data-i18n="stage.pdf5.t">توقيع إلكتروني</span></div>
+            <p data-i18n="stage.pdf5.d">ارسم توقيعك وضعه على أي صفحة</p>
+          </div>
+          <div class="stage-tile" onclick="switchView('pdf',{tool:'pack'})">
+            <div class="stage-tile-top"><span class="stage-dot-tag" style="background:#7C3AED"></span><span data-i18n="stage.pdf6.t">حزمة التقديم</span></div>
+            <p data-i18n="stage.pdf6.d">السيرة + الشهادات في PDF واحد</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SUITE SHOWCASE -->
+  <section class="sec">
+    <div class="sec-head">
+      <div class="sec-badge" data-i18n="suite.badge">منصة متكاملة للمسار المهني والمستندات</div>
+      <h2 class="sec-h2" data-i18n="suite.h2">كل ما تحتاجه للتوظيف وإدارة ملفات PDF في مكان واحد</h2>
+      <p class="sec-sub" data-i18n="suite.sub">بدون اشتراكات، بدون علامة مائية، وبأداء فائق السرعة مع دعم كامل للعربية والإنجليزية.</p>
+    </div>
+    <div class="suite-grid">
+      <div class="suite-card" onclick="switchView('cv')">
+        <div class="suite-ico"><svg class="ico ico-lg" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg></div>
+        <h3 data-i18n="suite.c1.t">منشئ السيرة الذاتية العالمي</h3>
+        <p data-i18n="suite.c1.d">15 قالباً متفرداً قابلاً لتغيير الألوان بالكامل، تحكم بشكل الصورة والتباعد، رمز QR، وفاحص ATS حي.</p>
+        <span class="suite-link" data-i18n="suite.c1.l">افتح المحرر ←</span>
+      </div>
+      <div class="suite-card" onclick="switchView('pdf',{tool:'img'})">
+        <div class="suite-ico"><svg class="ico ico-lg" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></div>
+        <h3 data-i18n="suite.c2.t">استوديو PDF المتكامل</h3>
+        <p data-i18n="suite.c2.d">حوّل الصور وملفات Word و Excel والنصوص العربية إلى PDF، ادمج وقسّم ووقّع ملفاتك محلياً بخصوصية تامة.</p>
+        <span class="suite-link" data-i18n="suite.c2.l">افتح أدوات PDF ←</span>
+      </div>
+      <div class="suite-card" onclick="switchView('cv',{doc:'cover'})">
+        <div class="suite-ico"><svg class="ico ico-lg" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+        <h3 data-i18n="suite.c3.t">منشئ خطاب التقديم</h3>
+        <p data-i18n="suite.c3.d">خطاب تقديم احترافي يتطابق تلقائياً مع اسمك وتفاصيلك ولون قالب سيرتك وجاهز للطباعة A4.</p>
+        <span class="suite-link" data-i18n="suite.c3.l">أنشئ خطاب التقديم ←</span>
+      </div>
+      <div class="suite-card" onclick="switchView('pdf',{tool:'pack'})">
+        <div class="suite-ico"><svg class="ico ico-lg" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg></div>
+        <h3 data-i18n="suite.c4.t">حزمة التقديم الذكية</h3>
+        <p data-i18n="suite.c4.d">ادمج سيرتك الذاتية + خطاب التقديم + صور شهاداتك الجامعية في ملف PDF واحد منسّق للشركات.</p>
+        <span class="suite-link" data-i18n="suite.c4.l">جهّز حزمة التقديم ←</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- OFFICIAL ANDROID APK DOWNLOAD CARD (AUTO-HIDDEN INSIDE APK) -->
+  <section class="sec apk-sec web-only-apk" style="padding-top:6px;padding-bottom:16px">
+    <div class="apk-banner">
+      <div class="apk-banner-left">
+        <img class="apk-icon-img" src="assets/app-icon.png" alt="CV & PDF Studio Android App">
+        <div>
+          <div class="apk-badge" data-i18n="apk.badge">تطبيق الأندرويد الرسمي • v3.1</div>
+          <h2 class="apk-title" data-i18n="apk.title">حمّل CV &amp; PDF Studio على هاتفك الأندرويد</h2>
+          <p class="apk-desc" data-i18n="apk.desc">واجهة هاتف فائقة السلاسة، معاينة قوالب A4 ملائمة لشاشة الجوال، حفظ ومشاركة PDF مباشرةً، ويعمل بدون إنترنت.</p>
+          <div class="apk-meta" data-i18n="apk.meta">يدعم Android 7 إلى 16 • مجاني 100% بدون إعلانات</div>
+        </div>
+      </div>
+      <a class="apk-dl-btn" href="assets/CV-PDF-Studio.apk" download="CV-PDF-Studio.apk">
+        <svg class="ico ico-lg" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        <span data-i18n="apk.btn">تحميل APK مجاناً</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- 15 GLOBAL TEMPLATES GALLERY -->
+  <section class="sec" id="sec-tpl" style="padding-top:10px">
+    <div class="sec-head">
+      <div class="sec-badge" data-i18n="tpl.badge">15 قالباً عالمياً — بدون تكرار</div>
+      <h2 class="sec-h2" data-i18n="tpl.h2">اختر القالب المناسب لمجالك وخصّص ألوانه بحرية</h2>
+      <p class="sec-sub" data-i18n="tpl.sub">كل قالب يمتلك هيكلاً مختلفاً كلياً ويستجيب لجميع الألوان، مع 3 قوالب بدون صورة لأنظمة الفرز الآلي ATS.</p>
+    </div>
+    <div class="filter-bar">
+      <button type="button" class="pill-btn active" onclick="filterTpls('all',this,'tplGrid')" data-i18n="tpl.filter.all">الكل (15)</button>
+      <button type="button" class="pill-btn" onclick="filterTpls('pro',this,'tplGrid')" data-i18n="tpl.filter.pro">عالمي واحترافي (6)</button>
+      <button type="button" class="pill-btn" onclick="filterTpls('creative',this,'tplGrid')" data-i18n="tpl.filter.creative">إبداعي وتقني (6)</button>
+      <button type="button" class="pill-btn" onclick="filterTpls('nophoto',this,'tplGrid')" data-i18n="tpl.filter.nophoto">بدون صورة - ATS (3)</button>
+    </div>
+    <div class="tpl-grid" id="tplGrid"></div>
+  </section>
+
+  <footer class="site-footer">
+    <div><strong>CV &amp; PDF Studio</strong> — <span data-i18n="footer.txt">مجانية 100% بخصوصية كاملة داخل متصفحك</span></div>
+    <div>cv.iraqrun.com © 2026</div>
+  </footer>
+</div>
+
+<!-- ==================== VIEW 2: CV & COVER LETTER STUDIO ==================== -->
+<div id="view-cv" class="app-view">
+  <div class="sheet-backdrop" id="sheetBackdrop" onclick="toggleMobileControls(false)"></div>
+  <div class="studio-shell">
+    <aside class="studio-panel" id="studioPanel">
+      <div class="mob-sheet-hd">
+        <div class="mob-sheet-grab"></div>
+        <div class="mob-sheet-row">
+          <strong data-i18n="mob.customize">تخصيص القالب</strong>
+          <button type="button" class="mob-sheet-done" onclick="toggleMobileControls(false)" data-i18n="mob.done">تم ✓</button>
+        </div>
+      </div>
+      <div class="panel-tabs">
+        <button type="button" class="ptab active" onclick="switchPanelTab('design',this)">
+          <svg class="ico" viewBox="0 0 24 24"><circle cx="13.5" cy="6.5" r=".5"/><circle cx="17.5" cy="10.5" r=".5"/><circle cx="8.5" cy="7.5" r=".5"/><circle cx="6.5" cy="12.5" r=".5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.9 0 1.6-.7 1.6-1.6 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.9.7-1.6 1.6-1.6H16c3.3 0 6-2.7 6-6 0-4.9-4.5-8.6-10-8.6z"/></svg>
+          <span data-i18n="ed.tab.design">التصميم</span>
+        </button>
+        <button type="button" class="ptab" onclick="switchPanelTab('extras',this)">
+          <svg class="ico" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <span data-i18n="ed.tab.extras">إضافات</span>
+        </button>
+        <button type="button" class="ptab" onclick="switchPanelTab('score',this)">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          <span data-i18n="ed.tab.score">تقييم ATS</span>
+        </button>
+        <button type="button" class="ptab" onclick="switchPanelTab('tools',this)">
+          <svg class="ico" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          <span data-i18n="ed.tab.tools">أدوات</span>
+        </button>
+      </div>
+
+      <div class="panel-body">
+        <!-- PANE 1: DESIGN -->
+        <div class="panel-pane active" id="pane-design">
+          <div class="ctrl-box">
+            <div class="ctrl-lbl" data-i18n="ed.cvLang">لغة السيرة الذاتية</div>
+            <div class="seg-row">
+              <button type="button" class="seg-btn cv-lang-btn active" data-cvlang="ar" onclick="sLang('ar',this)">العربية (RTL)</button>
+              <button type="button" class="seg-btn cv-lang-btn" data-cvlang="en" onclick="sLang('en',this)">English (LTR)</button>
+            </div>
+          </div>
+
+          <div class="ctrl-box">
+            <div class="ctrl-lbl" data-i18n="ed.template">القالب الحالي</div>
+            <select id="tplSelect" class="ctrl-select" onchange="sTheme(this.value)"></select>
+            <button type="button" class="btn-full" onclick="openTplModal()" data-i18n="ed.browseTpl">تصفح الـ 15 قالباً بصرياً</button>
+          </div>
+
+          <div class="ctrl-box">
+            <div class="ctrl-lbl" data-i18n="ed.colors">ألوان الثيم (تعمل على كل القوالب)</div>
+            <div class="swatches">
+              <div class="cd active" data-hex="#1E3A8A" style="background:#1E3A8A" onclick="sClr('#1E3A8A','30,58,138','#0F172A',this)" title="Navy"></div>
+              <div class="cd" data-hex="#4F46E5" style="background:#4F46E5" onclick="sClr('#4F46E5','79,70,229','#1E1B4B',this)" title="Indigo"></div>
+              <div class="cd" data-hex="#047857" style="background:#047857" onclick="sClr('#047857','4,120,87','#064E3B',this)" title="Emerald"></div>
+              <div class="cd" data-hex="#0891B2" style="background:#0891B2" onclick="sClr('#0891B2','8,145,178','#083344',this)" title="Cyan"></div>
+              <div class="cd" data-hex="#9F1239" style="background:#9F1239" onclick="sClr('#9F1239','159,18,57','#4C0519',this)" title="Crimson"></div>
+              <div class="cd" data-hex="#C85A32" style="background:#C85A32" onclick="sClr('#C85A32','200,90,50','#7C2D12',this)" title="Terracotta"></div>
+              <div class="cd" data-hex="#D97706" style="background:#D97706" onclick="sClr('#D97706','217,119,6','#78350F',this)" title="Amber Gold"></div>
+              <div class="cd" data-hex="#0F172A" style="background:#0F172A" onclick="sClr('#0F172A','15,23,42','#09090B',this)" title="Charcoal"></div>
+              <input type="color" id="cclr" onchange="sCclr(this)" title="Custom Color" style="width:24px;height:24px;border:none;cursor:pointer;border-radius:50%;background:none">
+            </div>
+          </div>
+
+          <div class="ctrl-box">
+            <div class="ctrl-lbl" data-i18n="ed.photo">الصورة الشخصية والشكل</div>
+            <input type="file" id="imgUp" accept="image/*" style="display:none" onchange="ldImg(event)">
+            <div style="display:flex;gap:6px">
+              <button type="button" class="btn-full" style="flex:1" onclick="document.getElementById('imgUp').click()" data-i18n="ed.photoUp">رفع / تغيير الصورة</button>
+              <button type="button" class="btn-full danger" style="width:auto;padding:8px 12px" onclick="clearPhoto()" data-i18n="ed.photoDel">مسح</button>
+            </div>
+            <div class="seg-row">
+              <button type="button" class="seg-btn active" onclick="setPhotoShape('auto',this)" data-i18n="ed.shape.auto">تلقائي</button>
+              <button type="button" class="seg-btn" onclick="setPhotoShape('circle',this)" data-i18n="ed.shape.circle">دائري</button>
+              <button type="button" class="seg-btn" onclick="setPhotoShape('rounded',this)" data-i18n="ed.shape.rounded">مستدير</button>
+              <button type="button" class="seg-btn" onclick="setPhotoShape('arch',this)" data-i18n="ed.shape.arch">قوس</button>
+              <button type="button" class="seg-btn" onclick="setPhotoShape('square',this)" data-i18n="ed.shape.square">مربع</button>
+              <button type="button" class="seg-btn" onclick="setPhotoShape('hidden',this)" data-i18n="ed.shape.hidden">إخفاء</button>
+            </div>
+          </div>
+
+          <div class="ctrl-box">
+            <div class="ctrl-lbl"><span data-i18n="ed.density">التباعد والكثافة</span></div>
+            <div class="seg-row">
+              <button type="button" class="seg-btn" onclick="setDensity('compact',this)" data-i18n="ed.dens.compact">مضغوط</button>
+              <button type="button" class="seg-btn active" onclick="setDensity('normal',this)" data-i18n="ed.dens.normal">متوازن</button>
+              <button type="button" class="seg-btn" onclick="setDensity('airy',this)" data-i18n="ed.dens.airy">مريح</button>
+            </div>
+            <div class="ctrl-lbl" style="margin-top:4px"><span data-i18n="ed.fontSize">حجم الخط</span><span id="fontScaleVal">100%</span></div>
+            <input type="range" min="0.88" max="1.12" step="0.02" value="1" oninput="setFontScale(this.value)" style="width:100%;accent-color:var(--accent)">
+          </div>
+
+          <button type="button" class="btn-full primary" onclick="window.print()" data-i18n="ed.savePdf">حفظ / طباعة PDF</button>
+        </div>
+
+        <!-- PANE 2: EXTRAS -->
+        <div class="panel-pane" id="pane-extras">
+          <div class="ctrl-box">
+            <label class="toggle-row">
+              <span data-i18n="ed.kpiToggle">إظهار شريط الإنجازات الرقمية (KPIs)</span>
+              <span class="switch"><input type="checkbox" id="kpiToggleEl" onchange="toggleKpis(this.checked)"><span class="slider"></span></span>
+            </label>
+          </div>
+          <div class="ctrl-box">
+            <label class="toggle-row">
+              <span data-i18n="ed.qrToggle">إظهار رمز QR ذكي داخل السيرة</span>
+              <span class="switch"><input type="checkbox" id="qrToggleEl" onchange="toggleQr(this.checked)"><span class="slider"></span></span>
+            </label>
+            <input type="url" id="qrUrlInput" class="ctrl-input" oninput="updateQrWidget()" data-i18n-placeholder="ed.qrPlaceholder" placeholder="https://linkedin.com/in/...">
+            <span style="font-size:11px;color:var(--text-3)" data-i18n="ed.qrHint">يمسح مسؤول التوظيف الرمز ليفتح حسابك مباشرةً</span>
+          </div>
+          <div class="ctrl-box">
+            <button type="button" class="btn-full" onclick="switchDocMode('cover')" data-i18n="ed.docCover">خطاب التقديم (Cover Letter)</button>
+            <button type="button" class="btn-full" onclick="syncCoverFromCv();showToast(window.siteLang==='ar'?'تمت المزامنة':'Synced!')" data-i18n="ed.coverSync">مزامنة بيانات خطاب التقديم من السيرة</button>
+          </div>
+          <button type="button" class="btn-full emerald" onclick="switchView('pdf',{tool:'pack'})" data-i18n="ed.careerPack">دمج مع شهاداتك (Career Pack)</button>
+        </div>
+
+        <!-- PANE 3: LIVE ATS SCORE -->
+        <div class="panel-pane" id="pane-score">
+          <div class="ctrl-box">
+            <div class="ctrl-lbl" data-i18n="ed.scoreTitle">فاحص قوة السيرة (ATS Score)</div>
+            <span style="font-size:11.5px;color:var(--text-3)" data-i18n="ed.scoreSub">يتحدث تلقائياً مع كل تعديل تكتبه</span>
+            <div class="score-ring-wrap">
+              <div class="score-ring" id="atsRing"><span class="score-val" id="atsScoreVal">95</span></div>
+            </div>
+            <div class="score-list" id="atsScoreList"></div>
+          </div>
+        </div>
+
+        <!-- PANE 4: TOOLS -->
+        <div class="panel-pane" id="pane-tools">
+          <button type="button" class="btn-full primary" onclick="openAI()" data-i18n="ed.quickFill">تعبئة سريعة من نص</button>
+          <button type="button" class="btn-full" onclick="exportCV()" data-i18n="ed.exportJson">تصدير نسخة JSON</button>
+          <input type="file" id="jsonUp" accept="application/json,.json" style="display:none" onchange="importCV(this)">
+          <button type="button" class="btn-full" onclick="document.getElementById('jsonUp').click()" data-i18n="ed.importJson">استيراد نسخة JSON</button>
+          <button type="button" class="btn-full emerald" onclick="switchView('pdf',{tool:'pack'})" data-i18n="ed.careerPack">حزمة التقديم (Career Pack)</button>
+          <button type="button" class="btn-full danger" onclick="clearSavedCV()" data-i18n="ed.reset">إعادة التعيين للافتراضي</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Live A4 Document Canvas Stage -->
+    <section class="studio-stage">
+      <!-- Sticky Mobile App Quick-Toolbar -->
+      <div class="mob-cv-bar">
+        <button type="button" class="mob-bar-btn accent" onclick="toggleMobileControls(true)">
+          <svg class="ico" viewBox="0 0 24 24"><circle cx="13.5" cy="6.5" r=".5"/><circle cx="17.5" cy="10.5" r=".5"/><circle cx="8.5" cy="7.5" r=".5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.9 0 1.6-.7 1.6-1.6 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.9.7-1.6 1.6-1.6H16c3.3 0 6-2.7 6-6 0-4.9-4.5-8.6-10-8.6z"/></svg>
+          <span data-i18n="mob.customize">تخصيص القالب</span>
+        </button>
+        <button type="button" class="mob-bar-btn" id="mobModeToggleBtn" onclick="toggleMobileCvMode()">
+          <svg class="ico" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+          <span id="mobModeToggleLbl" data-i18n="mob.viewEdit">تعديل مريح</span>
+        </button>
+        <button type="button" class="mob-bar-btn save" onclick="window.print()">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span>PDF</span>
+        </button>
+      </div>
+
+      <div class="stage-top">
+        <div class="doc-switch">
+          <button type="button" class="doc-btn active" data-doc="cv" onclick="switchDocMode('cv')" data-i18n="ed.docCv">السيرة الذاتية (CV)</button>
+          <button type="button" class="doc-btn" data-doc="cover" onclick="switchDocMode('cover')" data-i18n="ed.docCover">خطاب التقديم (Cover Letter)</button>
+        </div>
+        <span class="ed-hint-txt" style="font-size:12px;font-weight:700;color:var(--text-3)" data-i18n="ed.editHint">انقر على أي نص داخل الورقة للتعديل المباشر</span>
+        <button type="button" class="btn-primary desktop-pdf-btn" onclick="window.print()" data-i18n="ed.savePdf">حفظ / طباعة PDF</button>
+      </div>
+
+      <div id="atsNotice" class="ats-notice-banner"></div>
+
+      <div class="cv-sheet-wrap" id="cvSheetWrap">
+        <!-- CV SHEET -->
+        <div class="cvp cv-rtl" id="cvPageEl">
+          <aside class="cvsb">
+            <div class="phwrap" onclick="document.getElementById('imgUp').click()">
+              <img id="pImg" src="" alt="Profile Photo" style="display:none">
+              <div class="phph" id="pPh"><span style="font-size:32px">👤</span><br><span data-i18n="cv.uploadPhoto">اضغط لتحميل صورتك</span></div>
+            </div>
+            <div>
+              <h3 class="sbt" contenteditable="true" data-i18n="cv.skills">المهارات الأساسية</h3>
+              <div class="skl" id="skillsList"></div>
+              <button type="button" class="addb" onclick="addSkill()" data-i18n="cv.addSkill">+ إضافة مهارة</button>
+            </div>
+            <div>
+              <h3 class="sbt" contenteditable="true" data-i18n="cv.languages">اللغات</h3>
+              <div class="skl" id="languagesList"></div>
+            </div>
+            <div>
+              <h3 class="sbt" contenteditable="true" data-i18n="cv.contact">روابط التواصل</h3>
+              <div class="skl" id="contactList"></div>
+            </div>
+            <div class="qr-widget" id="cvQrWidget">
+              <img id="cvQrImg" src="" alt="QR Code">
+              <div class="qr-meta">
+                <strong data-i18n="cv.qrScan">امسح للوصول للملف</strong>
+                <span id="cvQrText">linkedin.com/in/sadoon</span>
+              </div>
+            </div>
+          </aside>
+
+          <main class="cvm">
+            <div class="hban">
+              <h1 class="cname eb" contenteditable="true">سعدون محسن عزيز</h1>
+              <div class="ctit eb" contenteditable="true">مشرف عمليات خدمة العملاء</div>
+              <div class="ccon eb" contenteditable="true"></div>
+            </div>
+
+            <div class="kpi-strip" id="kpiStrip"></div>
+
+            <div>
+              <h3 class="stit"><span>👤</span><span contenteditable="true" data-i18n="cv.summary">الملخص المهني</span></h3>
+              <div class="eb" id="sumEl" contenteditable="true" style="font-size:calc(13.5px * var(--cv-font-scale));line-height:1.75;color:#334155"></div>
+            </div>
+            <div>
+              <h3 class="stit"><span>💼</span><span contenteditable="true" data-i18n="cv.exp">الخبرات المهنية والمشاريع</span></h3>
+              <div class="expl" id="expList"></div>
+              <button type="button" class="addb" onclick="addExp()" data-i18n="cv.addExp">+ إضافة خبرة أو مشروع</button>
+            </div>
+            <div>
+              <h3 class="stit"><span>🎓</span><span contenteditable="true" data-i18n="cv.edu">التعليم والمؤهلات</span></h3>
+              <div class="expl" id="eduList"></div>
+              <button type="button" class="addb" onclick="addEdu()" data-i18n="cv.addEdu">+ إضافة مؤهل تعليمي</button>
+            </div>
+          </main>
+        </div>
+
+        <!-- MATCHING COVER LETTER SHEET -->
+        <div class="cl-sheet cv-rtl" id="coverLetterEl">
+          <div class="cl-head">
+            <h1 class="cname eb" id="clName" contenteditable="true"></h1>
+            <div class="ctit eb" id="clTitle" contenteditable="true"></div>
+            <div class="ccon eb" id="clContact" contenteditable="true"></div>
+          </div>
+          <div class="cl-body">
+            <div class="cl-meta">
+              <span class="eb" id="clCompany" contenteditable="true"></span>
+              <span class="eb" id="clDate" contenteditable="true"></span>
+            </div>
+            <div class="eb" id="clSubject" contenteditable="true" style="font-weight:900;color:var(--cv-primary);font-size:15px"></div>
+            <div class="eb" id="clTo" contenteditable="true" style="font-weight:800"></div>
+            <p class="eb" id="clP1" contenteditable="true"></p>
+            <p class="eb" id="clP2" contenteditable="true"></p>
+            <p class="eb" id="clP3" contenteditable="true"></p>
+            <div class="cl-sign">
+              <div class="eb" id="clSignOff" contenteditable="true" style="color:#475569"></div>
+              <div class="eb" id="clSigName" contenteditable="true" style="font-size:17px;font-weight:900;color:var(--cv-primary);margin-top:6px"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<!-- ==================== VIEW 3: ALL-IN-ONE CLIENT-SIDE PDF STUDIO ==================== -->
+<div id="view-pdf" class="app-view">
+  <div class="pdf-shell">
+    <div class="pdf-hero">
+      <div>
+        <h1 data-i18n="pdf.hero.h1">استوديو PDF الاحترافي</h1>
+        <p data-i18n="pdf.hero.p">حوّل الصور والملفات وادمج وقسّم ووقّع مستنداتك — كل المعالجة تتم داخل متصفحك مجاناً وبسرعة فائقة.</p>
+      </div>
+      <div class="privacy-chip">
+        <svg class="ico" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        <span data-i18n="pdf.privacy">خصوصية 100% — ملفاتك لا تُرفع لأي سيرفر</span>
+      </div>
+    </div>
+
+    <div class="pdf-tabs">
+      <button type="button" class="pdf-tab active" data-tool="img" onclick="switchPdfTab('img',this)" data-i18n="pdf.t.img">صور → PDF</button>
+      <button type="button" class="pdf-tab" data-tool="doc" onclick="switchPdfTab('doc',this)" data-i18n="pdf.t.doc">ملفات ونصوص → PDF</button>
+      <button type="button" class="pdf-tab" data-tool="merge" onclick="switchPdfTab('merge',this)" data-i18n="pdf.t.merge">دمج PDF</button>
+      <button type="button" class="pdf-tab" data-tool="split" onclick="switchPdfTab('split',this)" data-i18n="pdf.t.split">تقسيم وترتيب</button>
+      <button type="button" class="pdf-tab" data-tool="toimg" onclick="switchPdfTab('toimg',this)" data-i18n="pdf.t.toimg">PDF → صور</button>
+      <button type="button" class="pdf-tab" data-tool="sign" onclick="switchPdfTab('sign',this)" data-i18n="pdf.t.sign">توقيع PDF</button>
+      <button type="button" class="pdf-tab" data-tool="pack" onclick="switchPdfTab('pack',this)" data-i18n="pdf.t.pack">حزمة التقديم</button>
+    </div>
+
+    <!-- 1. IMAGES -> PDF -->
+    <div class="pdf-pane active" id="pdf-img">
+      <div class="dropzone" id="dropImg" onclick="document.getElementById('inpImgPdf').click()">
+        <input type="file" id="inpImgPdf" accept="image/*" multiple style="display:none" onchange="handleImgFiles(this.files);this.value=''">
+        <div class="dropzone-ico"><svg class="ico ico-lg" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></div>
+        <strong data-i18n="pdf.img.drop">اسحب وأفلت صورك هنا (JPG, PNG, WebP) أو اضغط للاختيار</strong>
+        <span data-i18n="pdf.img.hint">يمكنك اختيار عشرات الصور، إعادة ترتيبها، تدويرها، وتحويلها لملف PDF واحد</span>
+      </div>
+      <div class="pdf-options">
+        <div class="pdf-opt">
+          <label data-i18n="pdf.img.size">مقاس الصفحة</label>
+          <select id="imgPageSize" class="ctrl-select">
+            <option value="a4" data-i18n="pdf.opt.a4">A4 (عمودي قياسي)</option>
+            <option value="letter" data-i18n="pdf.opt.letter">US Letter</option>
+            <option value="fit" data-i18n="pdf.opt.fit">مقاس الصورة الأصلي</option>
+          </select>
+        </div>
+        <div class="pdf-opt">
+          <label data-i18n="pdf.img.margin">الهوامش</label>
+          <select id="imgMargin" class="ctrl-select">
+            <option value="0" data-i18n="pdf.opt.m0">بدون هوامش (0)</option>
+            <option value="20" selected data-i18n="pdf.opt.m20">هامش عادي (20)</option>
+            <option value="44" data-i18n="pdf.opt.m44">هامش واسع (44)</option>
+          </select>
+        </div>
+        <div class="pdf-opt" style="flex:1">
+          <label data-i18n="pdf.img.name">اسم ملف PDF</label>
+          <input type="text" id="imgPdfName" class="ctrl-input" value="my-images-document">
+        </div>
+      </div>
+      <div class="thumb-grid" id="imgThumbGrid"></div>
+      <div id="imgActionRow" style="display:none;gap:10px;flex-wrap:wrap">
+        <button type="button" id="btnBuildImgPdf" class="btn-primary" onclick="buildImagesPdf()" data-i18n="pdf.img.btn">تحويل وتحميل PDF الآن</button>
+        <button type="button" class="pill-btn" onclick="clearImgItems()" data-i18n="pdf.img.clear">مسح الكل</button>
+      </div>
+    </div>
+
+    <!-- 2. WORD / EXCEL / TEXT -> PDF -->
+    <div class="pdf-pane" id="pdf-doc">
+      <div class="dropzone" id="dropDoc" onclick="document.getElementById('inpDocPdf').click()">
+        <input type="file" id="inpDocPdf" accept=".docx,.xlsx,.xls,.csv,.txt,.md" style="display:none" onchange="handleDocFile(this.files);this.value=''">
+        <div class="dropzone-ico"><svg class="ico ico-lg" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
+        <strong data-i18n="pdf.doc.drop">ارفع ملف Word (.docx) أو Excel (.xlsx / .csv) أو نص (.txt / .md)</strong>
+        <span data-i18n="pdf.doc.hint">أو اكتب/الصق نصاً عربياً أو إنجليزياً في المحرر أدناه لتحويله لـ PDF أنيق</span>
+      </div>
+      <textarea id="docTextEditor" class="doc-editor-area" oninput="syncTextToDocPreview()" data-i18n-placeholder="pdf.doc.ph" placeholder="# عنوان المستند"></textarea>
+      <div id="docPreviewSheet" class="doc-preview-sheet"></div>
+      <div style="margin-top:16px">
+        <button type="button" id="btnExportDocPdf" class="btn-primary" onclick="exportDocToPdf()" data-i18n="pdf.doc.btn">تصدير المستند كـ PDF</button>
+      </div>
+    </div>
+
+    <!-- 3. MERGE PDF -->
+    <div class="pdf-pane" id="pdf-merge">
+      <div class="dropzone" id="dropMerge" onclick="document.getElementById('inpMergePdf').click()">
+        <input type="file" id="inpMergePdf" accept="application/pdf,.pdf" multiple style="display:none" onchange="handleMergeFiles(this.files);this.value=''">
+        <div class="dropzone-ico"><svg class="ico ico-lg" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></div>
+        <strong data-i18n="pdf.merge.drop">اختر ملفين PDF أو أكثر لدمجها في ملف واحد</strong>
+        <span data-i18n="pdf.merge.hint">رتّب الملفات بالأعلى والأسفل ثم اضغط دمج</span>
+      </div>
+      <div class="file-list" id="mergeFileList"></div>
+      <button type="button" id="btnMergePdf" class="btn-primary" style="display:none" onclick="runMergePdfs()" data-i18n="pdf.merge.btn">دمج وتحميل الملف الموحّد</button>
+    </div>
+
+    <!-- 4. SPLIT / ROTATE PDF -->
+    <div class="pdf-pane" id="pdf-split">
+      <div class="dropzone" id="dropSplit" onclick="document.getElementById('inpSplitPdf').click()">
+        <input type="file" id="inpSplitPdf" accept="application/pdf,.pdf" style="display:none" onchange="handleSplitFile(this.files);this.value=''">
+        <div class="dropzone-ico"><svg class="ico ico-lg" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/></svg></div>
+        <strong data-i18n="pdf.split.drop">اختر ملف PDF لمعاينة صفحاته وتقسيمها أو تدويرها</strong>
+        <span data-i18n="pdf.split.hint">انقر على الصفحات التي تريد الاحتفاظ بها ثم استخرجها كملف PDF جديد</span>
+      </div>
+      <div class="thumb-grid" id="splitPageGrid"></div>
+      <div id="splitActionRow" style="display:none;gap:10px">
+        <button type="button" class="btn-primary" onclick="runSplitPdf()" data-i18n="pdf.split.btn">استخراج الصفحات المحددة كـ PDF</button>
+      </div>
+    </div>
+
+    <!-- 5. PDF -> IMAGES -->
+    <div class="pdf-pane" id="pdf-toimg">
+      <div class="dropzone" id="dropToImg" onclick="document.getElementById('inpToImgPdf').click()">
+        <input type="file" id="inpToImgPdf" accept="application/pdf,.pdf" style="display:none" onchange="handlePdfToImg(this.files);this.value=''">
+        <div class="dropzone-ico"><svg class="ico ico-lg" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></div>
+        <strong data-i18n="pdf.toimg.drop">اختر ملف PDF لتحويل جميع صفحاته إلى صور PNG عالية الدقة</strong>
+        <span data-i18n="pdf.toimg.hint">مثالي لمشاركة السيرة الذاتية أو الشهادات كصور واضحة</span>
+      </div>
+      <div class="thumb-grid" id="pdfToImgGrid"></div>
+    </div>
+
+    <!-- 6. SIGN PDF -->
+    <div class="pdf-pane" id="pdf-sign">
+      <div class="dropzone" id="dropSign" onclick="document.getElementById('inpSignPdf').click()">
+        <input type="file" id="inpSignPdf" accept="application/pdf,.pdf" style="display:none" onchange="handleSignPdfFile(this.files);this.value=''">
+        <div class="dropzone-ico"><svg class="ico ico-lg" viewBox="0 0 24 24"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/></svg></div>
+        <strong data-i18n="pdf.sign.drop">اختر ملف PDF لإضافة توقيعك الإلكتروني عليه</strong>
+      </div>
+      <div class="sign-grid" id="signWorkspace" style="display:none">
+        <div class="ctrl-box">
+          <div class="ctrl-lbl" data-i18n="pdf.sign.draw">ارسم توقيعك هنا:</div>
+          <canvas id="sigPad" class="sig-pad" width="320" height="140"></canvas>
+          <div style="display:flex;gap:8px;align-items:center">
+            <select id="sigColor" class="ctrl-select" style="flex:1">
+              <option value="#0F172A" data-i18n="pdf.sign.inkBlack">حبر أسود</option>
+              <option value="#1E3A8A" data-i18n="pdf.sign.inkNavy">حبر كحلي</option>
+              <option value="#2563EB" data-i18n="pdf.sign.inkBlue">حبر أزرق</option>
+            </select>
+            <button type="button" class="mini-act" onclick="clearSigPad()" data-i18n="pdf.sign.clear">مسح</button>
+          </div>
+          <select id="signPageSelect" class="ctrl-select" onchange="renderSignPage(this.value)"></select>
+          <div class="ctrl-lbl"><span data-i18n="pdf.sign.size">حجم التوقيع</span></div>
+          <input type="range" min="90" max="280" value="160" oninput="resizeSigOverlay(this.value)" style="width:100%;accent-color:var(--accent)">
+          <button type="button" class="btn-full" onclick="placeSignatureOnPage()" data-i18n="pdf.sign.apply">وضع التوقيع على الصفحة</button>
+          <button type="button" class="btn-full primary" onclick="saveSignedPdf()" data-i18n="pdf.sign.save">حفظ وتحميل الـ PDF الموقّع</button>
+        </div>
+        <div style="overflow:auto;text-align:center">
+          <div class="sign-stage-wrap">
+            <canvas id="signPdfCanvas"></canvas>
+            <div class="sign-overlay-box" id="sigOverlayBox"><img id="sigOverlayImg" src="" alt="Signature"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 7. CAREER PACK BUNDLER -->
+    <div class="pdf-pane" id="pdf-pack">
+      <h2 style="font-size:19px;font-weight:900;margin-bottom:6px" data-i18n="pdf.pack.title">حزمة التقديم الذكية (Career Pack)</h2>
+      <p style="font-size:13.5px;color:var(--text-2);margin-bottom:16px" data-i18n="pdf.pack.desc">ارفع ملف الـ CV + خطاب التقديم + صور أو ملفات PDF لشهاداتك الجامعية والخبرة، وسنجمعها لك في ملف PDF واحد احترافي جاهز للإرسال!</p>
+      <div class="dropzone" id="dropPack" onclick="document.getElementById('inpPackFiles').click()">
+        <input type="file" id="inpPackFiles" accept="application/pdf,.pdf,image/*" multiple style="display:none" onchange="handlePackFiles(this.files);this.value=''">
+        <div class="dropzone-ico"><svg class="ico ico-lg" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></div>
+        <strong data-i18n="pdf.pack.drop">أضف ملفات الحزمة (PDF أو صور الشهادات JPG/PNG)</strong>
+      </div>
+      <div class="file-list" id="packFileList"></div>
+      <button type="button" id="btnBuildPack" class="btn-primary" style="display:none" onclick="buildCareerPackPdf()" data-i18n="pdf.pack.btn">إنشاء حزمة التقديم الموحدة (PDF)</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== MODAL 1: VISUAL 15-TEMPLATE BROWSER ==================== -->
+<div class="mov" id="tplModal" onclick="if(event.target.id==='tplModal')closeTplModal()" role="dialog" aria-modal="true">
+  <div class="mod wide">
+    <div class="mhd">
+      <div>
+        <h3 style="font-size:16px;font-weight:900" data-i18n="tpl.modal.title">تصفح القوالب (15 قالباً عالمياً)</h3>
+        <span style="font-size:12px;color:var(--text-3)" data-i18n="tpl.modal.sub">بدّل القالب فوراً بدون فقدان أي كلمة من بياناتك</span>
+      </div>
+      <button type="button" class="mclose" onclick="closeTplModal()">✕</button>
+    </div>
+    <div style="padding:12px 20px;background:var(--surface-2);border-bottom:1px solid var(--border);display:flex;gap:8px;flex-wrap:wrap">
+      <button type="button" class="pill-btn active" onclick="filterTpls('all',this,'tplModGrid')" data-i18n="tpl.filter.all">الكل (15)</button>
+      <button type="button" class="pill-btn" onclick="filterTpls('pro',this,'tplModGrid')" data-i18n="tpl.filter.pro">عالمي واحترافي (6)</button>
+      <button type="button" class="pill-btn" onclick="filterTpls('creative',this,'tplModGrid')" data-i18n="tpl.filter.creative">إبداعي وتقني (6)</button>
+      <button type="button" class="pill-btn" onclick="filterTpls('nophoto',this,'tplModGrid')" data-i18n="tpl.filter.nophoto">بدون صورة - ATS (3)</button>
+    </div>
+    <div class="mbody">
+      <div class="tpl-grid" id="tplModGrid"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== MODAL 2: QUICK-FILL ASSISTANT ==================== -->
+<div class="mov" id="aiOv" onclick="if(event.target.id==='aiOv')cAI()" role="dialog" aria-modal="true">
+  <div class="mod">
+    <div class="mhd">
+      <div>
+        <h3 style="font-size:16px;font-weight:900" data-i18n="ai.title">التعبئة الذكية من النص</h3>
+        <span style="font-size:12px;color:var(--text-3)" data-i18n="ai.sub">استخرج بياناتك واقترح مهارات ونبذة مهنية بثوانٍ</span>
+      </div>
+      <button type="button" class="mclose" onclick="cAI()">✕</button>
+    </div>
+    <div class="mtabs">
+      <button type="button" class="mtab active" onclick="swTab('p',this)" data-i18n="ai.tab1">ملء من نص</button>
+      <button type="button" class="mtab" onclick="swTab('s',this)" data-i18n="ai.tab2">اقتراح مهارات</button>
+      <button type="button" class="mtab" onclick="swTab('su',this)" data-i18n="ai.tab3">صياغة نبذة</button>
+    </div>
+    <div class="mbody" id="tP">
+      <p style="font-size:13px;color:var(--text-2)" data-i18n="ai.parse.hint">الصق أي نص عشوائي عنك لتنظيمه وتعبئة السيرة فوراً:</p>
+      <textarea class="ata" id="rawT" data-i18n-placeholder="ai.parse.ph" placeholder="مثال: اسمي علي حسن..."></textarea>
+      <button type="button" class="btn-full primary" onclick="pFill()" data-i18n="ai.parse.btn">تحليل وتعبئة الحقول الآن</button>
+    </div>
+    <div class="mbody" id="tS" style="display:none">
+      <p style="font-size:13px;color:var(--text-2)" data-i18n="ai.skills.hint">اختر مجالك المهني:</p>
+      <select id="domS" class="ctrl-select" onchange="sugSkl()">
+        <option value="cc" data-i18n="ai.dom.cc">خدمة العملاء (Customer Care)</option>
+        <option value="da" data-i18n="ai.dom.da">تحليل البيانات (Data &amp; BI)</option>
+        <option value="it" data-i18n="ai.dom.it">تقنية المعلومات (IT &amp; Tech)</option>
+        <option value="sm" data-i18n="ai.dom.sm">المبيعات والتسويق (Sales)</option>
+        <option value="mg" data-i18n="ai.dom.mg">الإدارة والقيادة (Management)</option>
+      </select>
+      <div class="pg" id="sGrid"></div>
+    </div>
+    <div class="mbody" id="tSU" style="display:none">
+      <p style="font-size:13px;color:var(--text-2)" data-i18n="ai.sum.hint">اختر أسلوب النبذة:</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button type="button" class="pill-btn" onclick="gSum('ex')" data-i18n="ai.sum.ex">تنفيذي قيادي</button>
+        <button type="button" class="pill-btn" onclick="gSum('rs')" data-i18n="ai.sum.rs">موجه للنتائج</button>
+        <button type="button" class="pill-btn" onclick="gSum('mo')" data-i18n="ai.sum.mo">عصري ومختصر</button>
+      </div>
+      <div id="sumOut" style="background:var(--surface-2);border:1px solid var(--border);padding:14px;border-radius:10px;font-size:13.5px;min-height:80px"></div>
+      <button type="button" class="btn-full primary" onclick="aSum()" data-i18n="ai.sum.apply">تطبيق في السيرة</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== NATIVE-STYLE MOBILE BOTTOM NAVIGATION ==================== -->
+<nav class="mob-bottom-nav" aria-label="Mobile Navigation">
+  <button type="button" class="mbn-btn active" data-view="landing" onclick="switchView('landing')">
+    <svg class="ico" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+    <span data-i18n="mob.navHome">الرئيسية</span>
+  </button>
+  <button type="button" class="mbn-btn" data-view="cv" onclick="switchView('cv')">
+    <svg class="ico" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+    <span data-i18n="mob.navCv">السيرة</span>
+  </button>
+  <button type="button" class="mbn-btn" data-view="pdf" onclick="switchView('pdf')">
+    <svg class="ico" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+    <span data-i18n="mob.navPdf">PDF</span>
+  </button>
+  <button type="button" class="mbn-btn" id="mobThemeBtn" onclick="toggleDarkUi()">
+    <span id="mobDarkIco" style="font-size:17px;line-height:1">🌙</span>
+    <span data-i18n="mob.navTheme">المظهر</span>
+  </button>
+</nav>
+
+<div class="toast" id="appToast"></div>
+
+<!-- Client-Side Libraries (100% Browser Local — Zero Server Cost) -->
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js" defer></script>
+
+<!-- App Modules -->
+<script src="js/i18n.js" defer></script>
+<script src="js/templates.js" defer></script>
+<script src="js/cv-editor.js" defer></script>
+<script src="js/pdf-studio.js" defer></script>
+</body>
+</html>

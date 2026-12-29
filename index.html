@@ -8,12 +8,13 @@
   <meta name="theme-color" content="#4F46E5">
   <link rel="manifest" href="/manifest.json">
   <link rel="canonical" href="https://cv.iraqrun.com/">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%234F46E5'/%3E%3Ctext x='50' y='67' font-size='48' font-weight='900' text-anchor='middle' fill='white' font-family='Arial'%3ECV%3C/text%3E%3C/svg%3E">
+  <link rel="icon" type="image/png" href="assets/app-icon-192.png">
+  <link rel="apple-touch-icon" href="assets/app-icon.png">
   <meta property="og:type" content="website">
   <meta property="og:title" content="CV & PDF Studio — Global Resume Builder & PDF Suite">
   <meta property="og:description" content="15 distinct color-themeable CV templates, Cover Letter, Live ATS Score, and 7 local PDF tools — 100% Free & Private.">
   <meta property="og:url" content="https://cv.iraqrun.com/">
-  <meta property="og:image" content="https://cv.iraqrun.com/assets/v2_landing_ar.png">
+  <meta property="og:image" content="https://cv.iraqrun.com/assets/v3_landing_light.png">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -27,7 +28,7 @@
 <!-- ==================== UNIFIED LIGHT/DARK TOP NAVIGATION ==================== -->
 <header class="top-nav">
   <div class="brand" onclick="switchView('landing')">
-    <div class="brand-mark">CV</div>
+    <div class="brand-mark"><img src="assets/app-icon-192.png" alt="CV & PDF Studio"></div>
     <span class="brand-name">CV <em>&amp; PDF Studio</em></span>
   </div>
 
@@ -47,6 +48,10 @@
   </nav>
 
   <div class="nav-actions">
+    <a class="apk-pill web-only-apk" href="assets/CV-PDF-Studio.apk" download="CV-PDF-Studio.apk">
+      <svg class="ico" viewBox="0 0 24 24"><path d="M5 12V7a7 7 0 0 1 14 0v5"/><rect x="4" y="11" width="16" height="10" rx="2"/><line x1="9" y1="3" x2="7" y2="1"/><line x1="15" y1="3" x2="17" y2="1"/></svg>
+      <span data-i18n="nav.apk">تطبيق APK</span>
+    </a>
     <button type="button" class="icon-pill" id="pwaInstallBtn" onclick="installPwa()" style="display:none"><span data-i18n="nav.install">تثبيت</span></button>
     <button type="button" class="icon-pill" id="darkToggleBtn" onclick="toggleDarkUi()" aria-label="Toggle Light/Dark Mode">
       <span id="darkModeIco">🌙</span>
@@ -56,7 +61,7 @@
       <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
       <span id="siteLangTxt">EN</span>
     </button>
-    <button type="button" class="btn-primary" onclick="switchView('cv')" data-i18n="nav.start">ابدأ مجاناً</button>
+    <button type="button" class="btn-primary nav-start-btn" onclick="switchView('cv')" data-i18n="nav.start">ابدأ مجاناً</button>
   </div>
 </header>
 
@@ -80,6 +85,10 @@
             <svg class="ico" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
             <span data-i18n="hero.ctaPdf">فتح استوديو PDF</span>
           </button>
+          <a class="btn-apk-hero web-only-apk" href="assets/CV-PDF-Studio.apk" download="CV-PDF-Studio.apk">
+            <svg class="ico" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span data-i18n="hero.ctaApk">تحميل تطبيق الأندرويد</span>
+          </a>
         </div>
         <div class="hero-metrics">
           <div class="hm-item"><strong data-i18n="hero.m1.v">15 قالباً</strong><span data-i18n="hero.m1.l">بتصاميم عالمية مختلفة كلياً</span></div>
@@ -194,6 +203,25 @@
     </div>
   </section>
 
+  <!-- OFFICIAL ANDROID APK DOWNLOAD CARD (AUTO-HIDDEN INSIDE APK) -->
+  <section class="sec apk-sec web-only-apk" style="padding-top:6px;padding-bottom:16px">
+    <div class="apk-banner">
+      <div class="apk-banner-left">
+        <img class="apk-icon-img" src="assets/app-icon.png" alt="CV & PDF Studio Android App">
+        <div>
+          <div class="apk-badge" data-i18n="apk.badge">تطبيق الأندرويد الرسمي • v3.1</div>
+          <h2 class="apk-title" data-i18n="apk.title">حمّل CV &amp; PDF Studio على هاتفك الأندرويد</h2>
+          <p class="apk-desc" data-i18n="apk.desc">واجهة هاتف فائقة السلاسة، معاينة قوالب A4 ملائمة لشاشة الجوال، حفظ ومشاركة PDF مباشرةً، ويعمل بدون إنترنت.</p>
+          <div class="apk-meta" data-i18n="apk.meta">يدعم Android 7 إلى 16 • مجاني 100% بدون إعلانات</div>
+        </div>
+      </div>
+      <a class="apk-dl-btn" href="assets/CV-PDF-Studio.apk" download="CV-PDF-Studio.apk">
+        <svg class="ico ico-lg" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        <span data-i18n="apk.btn">تحميل APK مجاناً</span>
+      </a>
+    </div>
+  </section>
+
   <!-- 15 GLOBAL TEMPLATES GALLERY -->
   <section class="sec" id="sec-tpl" style="padding-top:10px">
     <div class="sec-head">
@@ -218,8 +246,16 @@
 
 <!-- ==================== VIEW 2: CV & COVER LETTER STUDIO ==================== -->
 <div id="view-cv" class="app-view">
+  <div class="sheet-backdrop" id="sheetBackdrop" onclick="toggleMobileControls(false)"></div>
   <div class="studio-shell">
-    <aside class="studio-panel">
+    <aside class="studio-panel" id="studioPanel">
+      <div class="mob-sheet-hd">
+        <div class="mob-sheet-grab"></div>
+        <div class="mob-sheet-row">
+          <strong data-i18n="mob.customize">تخصيص القالب</strong>
+          <button type="button" class="mob-sheet-done" onclick="toggleMobileControls(false)" data-i18n="mob.done">تم ✓</button>
+        </div>
+      </div>
       <div class="panel-tabs">
         <button type="button" class="ptab active" onclick="switchPanelTab('design',this)">
           <svg class="ico" viewBox="0 0 24 24"><circle cx="13.5" cy="6.5" r=".5"/><circle cx="17.5" cy="10.5" r=".5"/><circle cx="8.5" cy="7.5" r=".5"/><circle cx="6.5" cy="12.5" r=".5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.9 0 1.6-.7 1.6-1.6 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.9.7-1.6 1.6-1.6H16c3.3 0 6-2.7 6-6 0-4.9-4.5-8.6-10-8.6z"/></svg>
@@ -351,18 +387,34 @@
 
     <!-- Live A4 Document Canvas Stage -->
     <section class="studio-stage">
+      <!-- Sticky Mobile App Quick-Toolbar -->
+      <div class="mob-cv-bar">
+        <button type="button" class="mob-bar-btn accent" onclick="toggleMobileControls(true)">
+          <svg class="ico" viewBox="0 0 24 24"><circle cx="13.5" cy="6.5" r=".5"/><circle cx="17.5" cy="10.5" r=".5"/><circle cx="8.5" cy="7.5" r=".5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.9 0 1.6-.7 1.6-1.6 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.9.7-1.6 1.6-1.6H16c3.3 0 6-2.7 6-6 0-4.9-4.5-8.6-10-8.6z"/></svg>
+          <span data-i18n="mob.customize">تخصيص القالب</span>
+        </button>
+        <button type="button" class="mob-bar-btn" id="mobModeToggleBtn" onclick="toggleMobileCvMode()">
+          <svg class="ico" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+          <span id="mobModeToggleLbl" data-i18n="mob.viewEdit">تعديل مريح</span>
+        </button>
+        <button type="button" class="mob-bar-btn save" onclick="window.print()">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span>PDF</span>
+        </button>
+      </div>
+
       <div class="stage-top">
         <div class="doc-switch">
           <button type="button" class="doc-btn active" data-doc="cv" onclick="switchDocMode('cv')" data-i18n="ed.docCv">السيرة الذاتية (CV)</button>
           <button type="button" class="doc-btn" data-doc="cover" onclick="switchDocMode('cover')" data-i18n="ed.docCover">خطاب التقديم (Cover Letter)</button>
         </div>
-        <span style="font-size:12px;font-weight:700;color:var(--text-3)" data-i18n="ed.editHint">انقر على أي نص داخل الورقة للتعديل المباشر</span>
-        <button type="button" class="btn-primary" onclick="window.print()" data-i18n="ed.savePdf">حفظ / طباعة PDF</button>
+        <span class="ed-hint-txt" style="font-size:12px;font-weight:700;color:var(--text-3)" data-i18n="ed.editHint">انقر على أي نص داخل الورقة للتعديل المباشر</span>
+        <button type="button" class="btn-primary desktop-pdf-btn" onclick="window.print()" data-i18n="ed.savePdf">حفظ / طباعة PDF</button>
       </div>
 
       <div id="atsNotice" class="ats-notice-banner"></div>
 
-      <div class="cv-sheet-wrap">
+      <div class="cv-sheet-wrap" id="cvSheetWrap">
         <!-- CV SHEET -->
         <div class="cvp cv-rtl" id="cvPageEl">
           <aside class="cvsb">
@@ -673,6 +725,26 @@
     </div>
   </div>
 </div>
+
+<!-- ==================== NATIVE-STYLE MOBILE BOTTOM NAVIGATION ==================== -->
+<nav class="mob-bottom-nav" aria-label="Mobile Navigation">
+  <button type="button" class="mbn-btn active" data-view="landing" onclick="switchView('landing')">
+    <svg class="ico" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+    <span data-i18n="mob.navHome">الرئيسية</span>
+  </button>
+  <button type="button" class="mbn-btn" data-view="cv" onclick="switchView('cv')">
+    <svg class="ico" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+    <span data-i18n="mob.navCv">السيرة</span>
+  </button>
+  <button type="button" class="mbn-btn" data-view="pdf" onclick="switchView('pdf')">
+    <svg class="ico" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+    <span data-i18n="mob.navPdf">PDF</span>
+  </button>
+  <button type="button" class="mbn-btn" id="mobThemeBtn" onclick="toggleDarkUi()">
+    <span id="mobDarkIco" style="font-size:17px;line-height:1">🌙</span>
+    <span data-i18n="mob.navTheme">المظهر</span>
+  </button>
+</nav>
 
 <div class="toast" id="appToast"></div>
 

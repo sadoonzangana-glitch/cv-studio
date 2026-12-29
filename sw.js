@@ -1,4 +1,4 @@
-const CACHE_NAME = 'cv-pdf-studio-v3';
+const CACHE_NAME = 'cv-pdf-studio-v4';
 const CORE_ASSETS = [
   '/',
   '/index.html',
@@ -26,7 +26,7 @@ self.addEventListener('activate', (e) => {
 self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET') return;
   const url = new URL(e.request.url);
-  if (url.origin !== location.origin) return;
+  if (url.origin !== location.origin || url.pathname.endsWith('.apk')) return;
   e.respondWith(
     fetch(e.request)
       .then((res) => {
